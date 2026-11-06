@@ -9,6 +9,8 @@ import {
   primaryTopics,
   services,
   SITE_DOMAIN,
+  BUSINESS_NAME,
+  BUSINESS_URL,
   SITE_NAME,
   SITE_UPDATED,
   SITE_URL,
@@ -145,14 +147,14 @@ export function personNode(knowsAbout: string[]): Record<string, unknown> {
   };
 }
 
-/** DenForge, the practice through which Den sells software builds and consulting. */
+/** Stackwise, the company through which Den sells software builds and consulting. */
 export function businessNode(): Record<string, unknown> {
   return {
     "@type": "ProfessionalService",
     "@id": BUSINESS_ID,
-    name: SITE_NAME,
-    alternateName: `${SITE_NAME} by ${person.name}`,
-    description: `${SITE_NAME} is the independent practice of ${person.name}, providing ${person.headline}: custom web platforms, Android and iOS apps, AI automation and software consulting.`,
+    name: BUSINESS_NAME,
+    alternateName: `${BUSINESS_NAME} by ${person.name}`,
+    description: `${BUSINESS_NAME} is a startup tech company in the Philippines run by ${person.name} as a sole proprietor, providing ${person.headline}: custom websites, Android and iOS apps, AI agents, SaaS products and software consulting.`,
     slogan: person.headline.charAt(0).toUpperCase() + person.headline.slice(1),
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon-512.png`,
@@ -168,10 +170,10 @@ export function businessNode(): Record<string, unknown> {
     },
     areaServed,
     knowsAbout: [...primaryTopics],
-    sameAs: [person.github, person.linkedin],
+    sameAs: [BUSINESS_URL, person.github, person.linkedin],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `${SITE_NAME} services`,
+      name: `${BUSINESS_NAME} services`,
       itemListElement: serviceOffers(),
     },
   };

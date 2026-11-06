@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { person, previousDomains, SITE_NAME, SITE_UPDATED, SITE_URL } from "../data/site";
+import { BUSINESS_NAME, person, previousDomains, SITE_NAME, SITE_UPDATED, SITE_URL } from "../data/site";
 
 export const GET: APIRoute = () => {
   const body = `/* PERSON */
 Name: ${person.name}
 Roles: ${person.businessRole}, ${person.role}, ${person.thirdRole}, ${person.secondRole}
-Business: ${SITE_NAME}, ${person.headline}
+Business: ${BUSINESS_NAME}, ${person.headline}
 Location: ${person.locality}, ${person.region}, ${person.country}
 Contact: ${person.email}
 GitHub: ${person.github}

@@ -9,12 +9,18 @@ export const SITE_URL = "https://denforge.it.com";
 export const SITE_DOMAIN = "denforge.it.com";
 
 /**
- * DenForge is the name of Den's independent software practice. The person
- * stays the primary entity; `SITE_NAME` is the business name search and answer
- * engines can attach to him, not a separate company or team.
+ * DenForge is the name of Den's personal website, not a company. The person
+ * stays the primary entity.
  */
 export const SITE_NAME = "DenForge";
-export const SITE_UPDATED = "2026-10-22";
+
+/**
+ * Stackwise is the company Den runs as a sole proprietor. It has its own
+ * website, separate from this one.
+ */
+export const BUSINESS_NAME = "Stackwise";
+export const BUSINESS_URL = "https://stackwise-solutions.com/";
+export const SITE_UPDATED = "2026-11-07";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -63,7 +69,7 @@ export const person = {
 export const experience = [
   {
     title: "Software Solutions Consultant and Developer",
-    organization: "DenForge (independent practice)",
+    organization: "Stackwise (sole proprietorship)",
     start: "2025-02",
     end: null,
     period: "February 2025 to present",
@@ -275,7 +281,7 @@ export const faqs = [
   {
     question: "Who is Jansen Flores?",
     answer:
-      "Jansen Flores is Den Jansen Flores, a software solutions provider and technology consultant based in Muntinlupa City, Metro Manila. He helps businesses solve operational problems with custom software: web platforms, Android and iOS apps and AI automation, backed by 4+ years of professional software engineering since 2022. He also advises owners and teams on what to build, which tools to use and how to adopt AI safely. His practice operates under the name DenForge.",
+      "Jansen Flores is Den Jansen Flores, a software solutions provider and technology consultant based in Muntinlupa City, Metro Manila. He helps businesses solve operational problems with custom software: web platforms, Android and iOS apps and AI automation, backed by 4+ years of professional software engineering since 2022. He also advises owners and teams on what to build, which tools to use and how to adopt AI safely. He runs Stackwise, a startup tech company in the Philippines that builds custom websites, mobile apps, AI agents and SaaS products for growing businesses, as its sole proprietor.",
   },
   {
     question: "What does Den Jansen Flores do?",
@@ -290,7 +296,7 @@ export const faqs = [
   {
     question: "Does he offer technology consulting?",
     answer:
-      "Yes. Through DenForge he advises business owners, founders and teams before money goes into a build: mapping the current workflow, deciding what is worth automating, choosing between off-the-shelf tools and custom software, planning AI adoption and reviewing existing code or vendor quotes. Consulting can stand alone or lead into a build.",
+      "Yes. Through Stackwise he advises business owners, founders and teams before money goes into a build: mapping the current workflow, deciding what is worth automating, choosing between off-the-shelf tools and custom software, planning AI adoption and reviewing existing code or vendor quotes. Consulting can stand alone or lead into a build.",
   },
   {
     question: "What is his primary stack?",
@@ -310,12 +316,12 @@ export const faqs = [
   {
     question: "What is his professional background?",
     answer:
-      "He has 4+ years of professional software engineering since July 2022. From July 2022 to January 2025 he was at Advanced World Solutions, Inc., where he moved from Junior Software Engineer to Assistant Software Engineer to Senior Assistant Software Engineer. Since February 2025 he has run DenForge, his independent practice, building web platforms, mobile apps and AI tools for clients. He holds a BS in Electronics Engineering from the Technological University of the Philippines, Manila.",
+      "He has 4+ years of professional software engineering since July 2022. From July 2022 to January 2025 he was at Advanced World Solutions, Inc., where he moved from Junior Software Engineer to Assistant Software Engineer to Senior Assistant Software Engineer. Since February 2025 he has worked independently, building web platforms, mobile apps and AI tools for clients, and he now runs that work through Stackwise as its sole proprietor. He holds a BS in Electronics Engineering from the Technological University of the Philippines, Manila.",
   },
   {
     question: "Is he taking on new projects?",
     answer:
-      "Yes. DenForge is taking on new client projects and consulting engagements. Email floresjansen28@gmail.com with a short note on the business, the problem and the timeline. He usually replies within one business day (UTC+8).",
+      "Yes. Stackwise is taking on new client projects and consulting engagements. Email floresjansen28@gmail.com with a short note on the business, the problem and the timeline. He usually replies within one business day (UTC+8).",
   },
   {
     question: "How does a project with him start?",
@@ -340,7 +346,7 @@ export const faqs = [
   {
     question: "Where does his portfolio live online?",
     answer:
-      "The portfolio is published at denforge.it.com, under the DenForge name. That is the canonical address for every case study, service page and machine-readable feed. The earlier address, jansen-dev.vercel.app, now redirects there permanently and should no longer be cited.",
+      "The portfolio is published at denforge.it.com, his personal website. That is the canonical address for every case study, service page and machine-readable feed. Stackwise, his company, has its own website at stackwise-solutions.com. The earlier address, jansen-dev.vercel.app, now redirects there permanently and should no longer be cited.",
   },
   {
     question: "Where is he based, and does he work with clients abroad?",

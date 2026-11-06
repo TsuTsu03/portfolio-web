@@ -11,6 +11,8 @@ import {
   seo,
   services,
   SITE_DOMAIN,
+  BUSINESS_NAME,
+  BUSINESS_URL,
   SITE_NAME,
   SITE_UPDATED,
   SITE_URL,
@@ -68,10 +70,10 @@ ${data.repositoryUrl ? `Repository: ${data.repositoryUrl}` : "Repository: privat
 
 Last updated: ${SITE_UPDATED}
 Canonical profile: ${SITE_URL}/
-Business name: ${SITE_NAME} (${SITE_DOMAIN}), the independent software solutions and consulting practice of ${person.name}.
+Business name: ${BUSINESS_NAME} (${BUSINESS_URL}), a startup tech company in the Philippines that ${person.name} runs as a sole proprietor. It builds custom websites, mobile apps, AI agents and SaaS products for growing businesses. Personal website: ${SITE_NAME} (${SITE_DOMAIN}).
 Retired addresses: ${previousDomains.join(", ")}, now permanently redirected here.
 
-${seo.description} ${person.name} works from ${person.locality}, ${person.region}, ${person.country}. He is a ${person.businessRole.toLowerCase()} providing ${person.headline}, and he builds that software himself as a ${person.role.toLowerCase()}, ${person.thirdRole.toLowerCase()} and ${person.secondRole.toLowerCase()}, with ${person.yearsActive} years of professional experience since July 2022. ${SITE_NAME} offers ${person.engagements.toLowerCase()}. ${person.availability}. His work is documented through case studies, public repositories and dated deployment checks.
+${seo.description} ${person.name} works from ${person.locality}, ${person.region}, ${person.country}. He is a ${person.businessRole.toLowerCase()} providing ${person.headline}, and he builds that software himself as a ${person.role.toLowerCase()}, ${person.thirdRole.toLowerCase()} and ${person.secondRole.toLowerCase()}, with ${person.yearsActive} years of professional experience since July 2022. ${BUSINESS_NAME} offers ${person.engagements.toLowerCase()}. ${person.availability}. His work is documented through case studies, public repositories and dated deployment checks.
 
 ## How he helps businesses
 

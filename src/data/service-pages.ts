@@ -28,7 +28,7 @@ export const servicePages: ServicePage[] = [
       "Den Jansen Flores helps businesses decide what software to build, buy or fix: workflow audits, architecture reviews, AI adoption plans and custom builds.",
     eyebrow: "Metro Manila · Advice before the build, ownership during it",
     answer:
-      "Den Jansen Flores is a software solutions consultant based in Muntinlupa City, Metro Manila. Through his independent practice, DenForge, he helps business owners, founders and operations teams decide what software to build, buy or fix, then builds it when a custom system is the right answer.",
+      "Den Jansen Flores is a software solutions consultant based in Muntinlupa City, Metro Manila. Through Stackwise, the software company he runs as a sole proprietor, he helps business owners, founders and operations teams decide what software to build, buy or fix, then builds it when a custom system is the right answer.",
     scopeHeading: "What does his consulting cover?",
     scopeIntro:
       "Most software money is lost before the first line of code, when the wrong problem gets solved. Consulting starts with how the business actually runs and ends with a decision the owner can act on.",
@@ -84,14 +84,14 @@ export const servicePages: ServicePage[] = [
       {
         title: "Build or hand over",
         description:
-          "Either build the first slice with DenForge or hand the plan to an internal team with the decisions and trade-offs written down.",
+          "Either build the first slice with Stackwise or hand the plan to an internal team with the decisions and trade-offs written down.",
       },
     ],
     faqs: [
       {
         question: "Does Den Jansen Flores offer software consulting?",
         answer:
-          "Yes. Den Jansen Flores offers software and technology consulting through DenForge, his independent practice in Metro Manila. He helps businesses audit workflows, choose between off-the-shelf tools and custom software, plan AI adoption and review existing systems or vendor proposals.",
+          "Yes. Den Jansen Flores offers software and technology consulting through Stackwise, the software company he runs as a sole proprietor in Metro Manila. He helps businesses audit workflows, choose between off-the-shelf tools and custom software, plan AI adoption and review existing systems or vendor proposals.",
       },
       {
         question: "Who is his consulting for?",
@@ -101,7 +101,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Does consulting lead to a build?",
         answer:
-          "It can, but it does not have to. Some clients take the recommendation to their own team or an existing vendor. Others ask DenForge to build the first slice, in which case the same person who gave the advice owns the delivery.",
+          "It can, but it does not have to. Some clients take the recommendation to their own team or an existing vendor. Others ask Stackwise to build the first slice, in which case the same person who gave the advice owns the delivery.",
       },
       {
         question: "Can he review an existing app or a vendor proposal?",
@@ -189,7 +189,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Who is Den Jansen Flores as a full-stack developer?",
         answer:
-          "Den is a senior full-stack developer and software solutions consultant based in Muntinlupa City, Metro Manila, building business systems through his independent practice, DenForge. He has 4+ years of experience building React, Next.js and TypeScript applications with Node.js, Supabase and PostgreSQL behind them.",
+          "Den is a senior full-stack developer and software solutions consultant based in Muntinlupa City, Metro Manila, building business systems through Stackwise, the company he runs as a sole proprietor. He has 4+ years of experience building React, Next.js and TypeScript applications with Node.js, Supabase and PostgreSQL behind them.",
       },
       {
         question: "Which full-stack technologies does he use?",

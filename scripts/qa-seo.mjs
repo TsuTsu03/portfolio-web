@@ -275,7 +275,7 @@ for (const insight of portfolio.insights) {
 
 const personSchema = homepageGraph.find((node) => node["@type"] === "Person");
 const types = (graph) => new Set(graph.map((node) => node["@type"]));
-/* The site presents DenForge, an independent practice selling builds and consulting. */
+/* The site presents Stackwise, Den's company, selling builds and consulting. */
 const business = homepageGraph.find((node) => node["@type"] === "ProfessionalService");
 assert(business, "schema: homepage is missing the ProfessionalService");
 assert(personSchema.worksFor?.["@id"] === business["@id"], "schema: Person should work for the business node");
