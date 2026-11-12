@@ -12,6 +12,7 @@ import {
   services,
   seo,
   previousDomains,
+  BUSINESS_NAME,
   SITE_DOMAIN,
   SITE_NAME,
   SITE_UPDATED,
@@ -35,7 +36,8 @@ export const GET: APIRoute = async () => {
     canonicalUrl: `${SITE_URL}/`,
     site: {
       name: `${person.name} portfolio`,
-      brand: SITE_NAME,
+      siteName: SITE_NAME,
+      business: BUSINESS_NAME,
       domain: SITE_DOMAIN,
       previousDomains: [...previousDomains],
       title: seo.title,

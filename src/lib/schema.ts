@@ -72,7 +72,9 @@ export function personNode(knowsAbout: string[]): Record<string, unknown> {
       caption: `${person.name}, ${person.role}, ${person.thirdRole} and ${person.secondRole}`,
     },
     sameAs: [person.github, person.linkedin, person.instagram],
-    brand: { "@type": "Brand", name: SITE_NAME, url: `${SITE_URL}/` },
+    /* The brand Den sells under is Stackwise, his business. DenForge is only
+       the name of this website, so it must not appear as his brand here. */
+    brand: { "@id": BUSINESS_ID },
     address: {
       "@type": "PostalAddress",
       addressLocality: person.locality,
