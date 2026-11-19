@@ -20,7 +20,7 @@ export const SITE_NAME = "DenForge";
  */
 export const BUSINESS_NAME = "Stackwise";
 export const BUSINESS_URL = "https://stackwise-solutions.com/";
-export const SITE_UPDATED = "2026-11-07";
+export const SITE_UPDATED = "2026-11-19";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -157,7 +157,7 @@ export const skillGroups = [
   { name: "Mobile", items: ["React Native", "Expo", "Flutter", "Dart", "Android", "iOS"] },
   { name: "Backend", items: ["Node.js", "Express.js", "NestJS", "REST APIs", "Serverless APIs"] },
   { name: "Databases", items: ["PostgreSQL", "Supabase", "MySQL", "MongoDB", "Firebase", "Redis"] },
-  { name: "Cloud and DevOps", items: ["AWS Lambda", "AWS S3", "Terraform", "Azure DevOps", "Docker", "GitHub Actions", "GitLab CI"] },
+  { name: "Cloud and DevOps", items: ["AWS Lambda", "DynamoDB", "Step Functions", "API Gateway", "AWS IoT Core", "Amazon Bedrock", "AWS S3", "CloudFront", "Terraform", "Azure DevOps", "Docker", "GitHub Actions", "GitLab CI"] },
   { name: "AI engineering", items: ["OpenAI API", "Claude API", "Tool calling", "Retrieval", "Structured output"] },
   { name: "Testing and tools", items: ["Jest", "Vitest", "Postman", "ESLint", "SonarQube", "Zod", "Yup"] },
 ] as const;
@@ -286,7 +286,7 @@ export const faqs = [
   {
     question: "What does Den Jansen Flores do?",
     answer:
-      "Den Jansen Flores helps businesses run better with software. He builds custom web platforms, mobile apps and AI-assisted tools for work that has outgrown spreadsheets, chat threads and disconnected apps, and he offers technology consulting before and during the build. His documented work covers clinic management, dental records, courier logistics, workforce operations and AI-assisted business analysis. He owns the system from database to screen, so a business deals with one accountable person.",
+      "Den Jansen Flores helps businesses run better with software. He builds custom web platforms, mobile apps and AI-assisted tools for work that has outgrown spreadsheets, chat threads and disconnected apps, and he offers technology consulting before and during the build. His documented work covers clinic management, dental records, courier logistics, workforce operations, short-stay booking, flood monitoring, ride-hailing, crop health and AI-assisted business analysis. He owns the system from database to screen, so a business deals with one accountable person.",
   },
   {
     question: "What services does he offer businesses?",
@@ -311,7 +311,7 @@ export const faqs = [
   {
     question: "Is Den Jansen Flores a mobile app developer?",
     answer:
-      "Yes. Den Jansen Flores builds Android and iOS apps with React Native and Expo, and with Flutter and Dart. His mobile work covers on-device data, camera and media pipelines, offline behaviour and release checks. Two mobile case studies are published on this site: Kwagi, a React Native study app, and Tuklas, a Flutter camera field guide.",
+      "Yes. Den Jansen Flores builds Android and iOS apps with React Native and Expo, and with Flutter and Dart. His mobile work covers on-device data, camera and media pipelines, offline behaviour and release checks. Four mobile case studies are published on this site: Hatid, a ride-hailing app with a serverless AWS backend; Ani, a crop health app with an Amazon Bedrock diagnosis pipeline; Kwagi, a React Native study app; and Tuklas, a Flutter camera field guide.",
   },
   {
     question: "What is his professional background?",
@@ -331,7 +331,7 @@ export const faqs = [
   {
     question: "What industries has he built software for?",
     answer:
-      "His documented work covers education technology, healthcare operations, dental practice management, courier dispatch, workforce systems, e-commerce and AI-assisted business intelligence. Each sector links to a case study with the problem, architecture, ownership, source status and deployment status stated plainly.",
+      "His documented work covers education technology, healthcare operations, dental practice management, courier dispatch, workforce systems, e-commerce, travel booking, public safety, transport, agriculture and AI-assisted business intelligence. Each sector links to a case study with the problem, architecture, ownership, source status and deployment status stated plainly.",
   },
   {
     question: "What does working with him look like?",

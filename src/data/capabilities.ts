@@ -132,8 +132,8 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "React Native and Expo",
-        proof: "A study app for Android and iOS: Expo Router navigation, NativeWind interface system and a release pipeline that runs type checks, tests, Expo Doctor and clean platform exports.",
-        provenBy: ["Kwagi"],
+        proof: "A study app, a ride-hailing app and a crop health app for Android and iOS: Expo Router navigation, live trip state over WebSocket and a release pipeline that runs type checks, tests, Expo Doctor and clean platform exports.",
+        provenBy: ["Kwagi", "Hatid", "Ani"],
       },
       {
         name: "Flutter and Dart",
@@ -142,13 +142,13 @@ export const capabilityGroups: CapabilityGroup[] = [
       },
       {
         name: "Offline-first mobile storage",
-        proof: "A local SQLite schema with versioned migrations, so notes, cards and review history survive without an account or a network.",
-        provenBy: ["Kwagi"],
+        proof: "A local SQLite schema with versioned migrations, so notes, cards and review history survive without an account or a network, and a photo queue that sends field reports once signal returns.",
+        provenBy: ["Kwagi", "Ani"],
       },
       {
         name: "Device camera and media pipelines",
         proof: "Capture, gallery import, tap-to-focus and flash, with file type, size, orientation, resize and blur checks before a photo leaves the phone.",
-        provenBy: ["Tuklas"],
+        provenBy: ["Tuklas", "Ani"],
       },
       {
         name: "Mobile release engineering",
@@ -178,6 +178,11 @@ export const capabilityGroups: CapabilityGroup[] = [
         provenBy: ["Data Analysis Platform"],
       },
       {
+        name: "Amazon Bedrock and grounded answers",
+        proof: "A vision diagnosis pipeline on Step Functions whose advice must cite a licensed source from a Bedrock Knowledge Base, screened by Guardrails, with a technician reviewing unsure cases.",
+        provenBy: ["Ani"],
+      },
+      {
         name: "Claude API and tool use",
         proof: "Used in client and internal work. The evidence sits outside this portfolio, so the capability remains unverified here.",
         provenBy: [],
@@ -196,8 +201,13 @@ export const capabilityGroups: CapabilityGroup[] = [
         thisSite: true,
       },
       {
+        name: "AWS serverless with Terraform",
+        proof: "Four stacks on Lambda, DynamoDB, Step Functions, API Gateway, IoT Core and CloudFront, all defined in Terraform and built to cost about nothing while idle.",
+        provenBy: ["Tuloy", "Bantay Baha", "Hatid", "Ani"],
+      },
+      {
         name: "Public repositories",
-        proof: "Six builds have public source. The private repository is labelled without ambiguity.",
+        proof: "Six builds have public source. Private repositories are labelled without ambiguity.",
         provenBy: ["Smiley", "Biyahero Express", "ShiftDesk", "Data Analysis Platform", "Career Path", "The Thrift Store"],
       },
       {

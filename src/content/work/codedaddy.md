@@ -46,7 +46,7 @@ repositoryUrl: "https://github.com/TsuTsu03/interactive-career-academy"
 repositoryVisibility: "public"
 status: "Deployed"
 featured: true
-order: 1
+order: 5
 lastVerified: 2026-09-09
 ---
 

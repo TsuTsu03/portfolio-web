@@ -42,7 +42,7 @@ repositoryUrl: "https://github.com/TsuTsu03/logistics-system"
 repositoryVisibility: "public"
 status: "Deployed"
 featured: true
-order: 6
+order: 10
 lastVerified: 2026-08-15
 ---
 
