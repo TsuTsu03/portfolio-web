@@ -132,7 +132,7 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "React Native and Expo",
-        proof: "A study app, a ride-hailing app and a crop health app for Android and iOS: Expo Router navigation, live trip state over WebSocket and a release pipeline that runs type checks, tests, Expo Doctor and clean platform exports.",
+        proof: "A study app, a ride-hailing app and a crop health app built on Expo Router. The study app adds a NativeWind interface system and a release pipeline that runs type checks, tests, Expo Doctor and clean platform exports.",
         provenBy: ["Kwagi", "Hatid", "Ani"],
       },
       {
@@ -148,11 +148,11 @@ export const capabilityGroups: CapabilityGroup[] = [
       {
         name: "Device camera and media pipelines",
         proof: "Capture, gallery import, tap-to-focus and flash, with file type, size, orientation, resize and blur checks before a photo leaves the phone.",
-        provenBy: ["Tuklas", "Ani"],
+        provenBy: ["Tuklas"],
       },
       {
         name: "Mobile release engineering",
-        proof: "EAS build profiles, store listing assets and a documented Google Play submission and rollback procedure. Neither app is published yet, so store release stays unproven here.",
+        proof: "EAS build profiles, store listing assets and a documented Google Play submission and rollback procedure. No app here is published yet, so store release stays unproven here.",
         provenBy: ["Kwagi"],
       },
     ],
@@ -196,13 +196,13 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "Vercel deployment",
-        proof: "Six live deployments, each linked and status-checked on its project page.",
-        provenBy: ["ClinicFlow", "Smiley", "Biyahero Express", "ShiftDesk", "Data Analysis Platform", "The Thrift Store"],
+        proof: "Ten live deployments, each linked and status-checked on its project page. Four of them are mock-data demos.",
+        provenBy: ["ClinicFlow", "Smiley", "Biyahero Express", "ShiftDesk", "Data Analysis Platform", "The Thrift Store", "Tuloy", "Bantay Baha", "Hatid", "Ani"],
         thisSite: true,
       },
       {
         name: "AWS serverless with Terraform",
-        proof: "Four stacks on Lambda, DynamoDB, Step Functions, API Gateway, IoT Core and CloudFront, all defined in Terraform and built to cost about nothing while idle.",
+        proof: "Four stacks defined in Terraform and deployed to a development account, using Lambda, DynamoDB, Step Functions, API Gateway, IoT Core and CloudFront between them. Built to cost about nothing while idle.",
         provenBy: ["Tuloy", "Bantay Baha", "Hatid", "Ani"],
       },
       {

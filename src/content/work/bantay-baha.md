@@ -2,7 +2,7 @@
 caseNumber: "012"
 title: "Bantay Baha: Flood Watch Site and IoT Backend"
 shortTitle: "Bantay Baha"
-summary: "Flood watch website that tells residents in plain words whether the river near them is safe, fed by simulated river sensors over AWS IoT Core, with alert rules that do not flap and pages built to survive a storm night."
+summary: "Flood watch website that tells residents in plain words whether the river near them is safe, fed by simulated river sensors over AWS IoT Core, with alert rules that do not flap and pages built to survive a storm night. The live link is a demo with mock data."
 metaDescription: "AWS IoT case study: a Next.js flood watch site with per-device certificates, hysteresis alerts, live MQTT gauges and Parquet history on S3."
 category: "Operations"
 sector: "Public safety and local government"
@@ -46,13 +46,13 @@ capabilities:
   - "Accessible status levels"
 screenshot: "../../assets/projects/bantay-baha.png"
 screenshotAlt: "Bantay Baha Marikina page during the storm demo: station cards with flood levels beside a map of the river stations."
-liveUrl: null
+liveUrl: "https://bantay-baha-demo.vercel.app/"
 repositoryUrl: null
 repositoryVisibility: "private"
-status: "In development"
+status: "Deployed"
 featured: false
 order: 4
-lastVerified: 2026-11-19
+lastVerified: 2026-11-23
 ---
 
 A resident opens the site, picks a barangay and gets one answer in plain words. An LGU
@@ -76,6 +76,7 @@ over MQTT with guest credentials that can only read public topics.
 
 ### Evidence in the build
 
-The site, the IoT backend and the analytics stack are deployed to AWS in the Singapore
-region through Terraform. The live stack has no stations registered yet, so the
-screenshot shows the storm demo, which plays a four-hour typhoon in about a minute.
+The live link opens a demo where a simulator runs in the browser. Its storm button plays
+a four-hour typhoon in about a minute. The demo is not connected to AWS. The IoT backend
+is defined in Terraform and was deployed separately to an AWS development account in the
+Singapore region, with no stations registered there.

@@ -2,7 +2,7 @@
 caseNumber: "014"
 title: "Ani: Crop Health Helper for Filipino Farmers"
 shortTitle: "Ani"
-summary: "Expo app that lets a farmer photograph one sick leaf and get a possible diagnosis, a plain confidence level and next steps quoted from license-checked crop guides, with a farm technician reviewing every unsure case."
+summary: "Expo app that lets a farmer photograph one sick leaf and get a possible diagnosis, a plain confidence level and next steps quoted from license-checked crop guides, with a farm technician reviewing every unsure case. The live link is a demo with mock data."
 metaDescription: "AI mobile case study: an Expo crop health app with a Bedrock diagnosis pipeline, cited advice, Guardrails, technician review and an offline photo queue."
 category: "Mobile"
 sector: "Agriculture"
@@ -46,13 +46,13 @@ capabilities:
   - "Infrastructure as code"
 screenshot: "../../assets/projects/ani.png"
 screenshotAlt: "Three Ani phone screens: the farmer home with a weather tip, a tomato result reading possible early blight with high confidence, and the technician review queue."
-liveUrl: null
+liveUrl: "https://ani-crop-demo.vercel.app/"
 repositoryUrl: null
 repositoryVisibility: "private"
-status: "In development"
+status: "Deployed"
 featured: false
 order: 2
-lastVerified: 2026-11-19
+lastVerified: 2026-11-23
 ---
 
 A farmer takes a photo of one sick leaf. Ani says what the problem possibly is, how
@@ -77,6 +77,8 @@ gets a push notification when the reviewed answer is ready.
 
 ### Evidence in the build
 
-The diagnosis backend is deployed to AWS in the Singapore region through Terraform. The
-crop guide knowledge base has not been synced yet, so live advice is not claimed here.
-The app runs on Android in demo mode and is not yet published to an app store.
+The live link runs the app in a browser with made-up results, so it does not diagnose the
+photo it is given. It is not connected to AWS. The backend is defined in Terraform and was
+deployed separately to an AWS development account in the Singapore region. The crop guide
+knowledge base has not been synced yet, so live advice is not claimed here. The app is not
+published to an app store.

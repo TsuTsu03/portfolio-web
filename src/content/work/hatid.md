@@ -2,7 +2,7 @@
 caseNumber: "013"
 title: "Hatid: Motorcycle Ride-Hailing App and AWS Backend"
 shortTitle: "Hatid"
-summary: "Expo ride-hailing app for Philippine cities with a serverless AWS backend: the nearest free rider gets 15 seconds to take a trip, then both phones follow it live until drop-off."
+summary: "Expo ride-hailing app for Philippine cities with a serverless AWS backend: the nearest free rider gets 15 seconds to take a trip, then both phones follow it live until drop-off. The live link is a demo with mock data."
 metaDescription: "React Native case study: a ride-hailing app with geohash rider matching on Step Functions, live WebSocket trips and a backend that idles at zero cost."
 category: "Mobile"
 sector: "Transport"
@@ -46,13 +46,13 @@ capabilities:
   - "Infrastructure as code"
 screenshot: "../../assets/projects/hatid.png"
 screenshotAlt: "Three Hatid phone screens: the passenger asking where to be picked up, a live trip with the rider's plate number and a rider's 145 peso trip offer."
-liveUrl: null
+liveUrl: "https://hatid-ride-demo.vercel.app/"
 repositoryUrl: null
 repositoryVisibility: "private"
-status: "In development"
+status: "Deployed"
 featured: false
 order: 1
-lastVerified: 2026-11-19
+lastVerified: 2026-11-23
 ---
 
 A passenger books a motorcycle ride. The nearest free rider gets 15 seconds to take it.
@@ -77,6 +77,7 @@ settled by a single conditional DynamoDB write or an idempotency key.
 
 ### Evidence in the build
 
-The backend is deployed to AWS in the Singapore region through Terraform. The app runs
-on Android in demo mode, with the same screens and trip states, and is not yet published
-to an app store.
+The live link runs the app in a browser with mock riders, a mock location and simulated
+trips, for both the passenger and the rider. It is not connected to AWS, and SOS never
+dials. The backend is defined in Terraform and was deployed separately to an AWS
+development account in the Singapore region. The app is not published to an app store.

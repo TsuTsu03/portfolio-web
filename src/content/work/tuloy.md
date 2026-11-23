@@ -2,8 +2,8 @@
 caseNumber: "011"
 title: "Tuloy: Short-Stay Booking on Serverless AWS"
 shortTitle: "Tuloy"
-summary: "Short-stay booking website for the Philippines with a serverless AWS backend that cannot sell the same night twice, a payment saga that survives bad timing, and hosts whose homes stay private."
-metaDescription: "AWS case study: a Next.js booking site with per-night DynamoDB rows, a Step Functions payment saga and zero idle cost, live on CloudFront."
+summary: "Short-stay booking website for the Philippines with a serverless AWS backend that cannot sell the same night twice, a payment saga that survives bad timing, and hosts whose homes stay private. The live link is a demo with mock data."
+metaDescription: "AWS case study: a Next.js booking site with per-night DynamoDB rows, a Step Functions payment saga and zero idle cost, with a live mock-data demo."
 category: "Commerce"
 sector: "Travel and hospitality"
 role: "Full-stack and cloud engineer, Terraform through interface"
@@ -46,13 +46,13 @@ capabilities:
   - "Zero idle cost"
 screenshot: "../../assets/projects/tuloy.png"
 screenshotAlt: "Tuloy home page in dark mode: the greeting Tuloy po kayo, a sentence-style search and listing cards for Baguio."
-liveUrl: "https://d2uchme7f387a.cloudfront.net/"
+liveUrl: "https://tuloy-stays-demo.vercel.app/"
 repositoryUrl: null
 repositoryVisibility: "private"
 status: "Deployed"
 featured: true
 order: 3
-lastVerified: 2026-11-19
+lastVerified: 2026-11-23
 ---
 
 The name comes from "tuloy po kayo", the welcome at the door of a Filipino home. The
@@ -78,6 +78,6 @@ is released only on a confirmed trip, and uploaded photos are stripped of locati
 
 ### Evidence in the build
 
-The site and its backend are deployed to AWS in the Singapore region, with 18 seeded
-sample listings. Both stacks are defined in Terraform and cost about nothing while
-nobody is using them.
+The live link opens a demo with mock listings and mock payments that keeps its data in
+the browser tab. It is not connected to AWS. The full stack is defined in Terraform and
+was deployed separately to an AWS development account in the Singapore region.

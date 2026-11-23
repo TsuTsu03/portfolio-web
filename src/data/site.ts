@@ -20,7 +20,7 @@ export const SITE_NAME = "DenForge";
  */
 export const BUSINESS_NAME = "Stackwise";
 export const BUSINESS_URL = "https://stackwise-solutions.com/";
-export const SITE_UPDATED = "2026-11-19";
+export const SITE_UPDATED = "2026-11-23";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
