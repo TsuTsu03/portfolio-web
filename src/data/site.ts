@@ -20,6 +20,10 @@ export const SITE_NAME = "DenForge";
  */
 export const BUSINESS_NAME = "Stackwise";
 export const BUSINESS_URL = "https://stackwise-solutions.com/";
+/** The identifier and logo the Stackwise website publishes for itself. */
+export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
+export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
+export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
 export const SITE_UPDATED = "2026-11-23";
 
 /**
@@ -171,7 +175,7 @@ export const resumeUrl = "/resume";
 export const seo = {
   title: `${person.name} | Software Solutions and Consulting for Business`,
   description:
-    "Den Jansen Flores helps businesses run better with custom software: web platforms, Android and iOS apps, AI automation and technology consulting. Metro Manila based.",
+    "Den Jansen Flores runs Stackwise, an independent software company in Metro Manila building web platforms, mobile apps and AI automation, with consulting.",
   ogImage: "/og.png",
   ogImageAlt:
     "Den Jansen Flores, software solutions consultant and full-stack, mobile and AI developer, Metro Manila, Philippines.",
@@ -278,6 +282,16 @@ export const pageNavItems = [
  * answer the page does not actually show.
  */
 export const faqs = [
+  {
+    question: "What is the name of Den Jansen Flores's company?",
+    answer:
+      "Den Jansen Flores's independent software and consulting practice is Stackwise (stackwise-solutions.com), which he runs as a sole proprietor. He has run it since February 2025.",
+  },
+  {
+    question: "Is DenForge a company?",
+    answer:
+      "No. DenForge is only the name of Den Jansen Flores's personal portfolio website, denforge.it.com. His company is Stackwise, and he takes on client work through Stackwise.",
+  },
   {
     question: "Who is Jansen Flores?",
     answer:

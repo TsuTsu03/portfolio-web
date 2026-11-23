@@ -9,6 +9,9 @@ import {
   primaryTopics,
   services,
   SITE_DOMAIN,
+  BUSINESS_EMAIL,
+  BUSINESS_ID,
+  BUSINESS_LOGO,
   BUSINESS_NAME,
   BUSINESS_URL,
   SITE_NAME,
@@ -19,7 +22,6 @@ import {
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const BUSINESS_ID = `${SITE_URL}/#business`;
 
 const areaServed = [
   { "@type": "AdministrativeArea", name: `${person.region}, ${person.country}` },
@@ -158,10 +160,11 @@ export function businessNode(): Record<string, unknown> {
     alternateName: `${BUSINESS_NAME} by ${person.name}`,
     description: `${BUSINESS_NAME} is a startup tech company in the Philippines run by ${person.name} as a sole proprietor, providing ${person.headline}: custom websites, Android and iOS apps, AI agents, SaaS products and software consulting.`,
     slogan: person.headline.charAt(0).toUpperCase() + person.headline.slice(1),
-    url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/icon-512.png`,
-    image: `${SITE_URL}${seo.ogImage}`,
-    email: `mailto:${person.email}`,
+    /* Stackwise has its own website. Pointing url or logo at this portfolio
+       makes search engines merge the company with the DenForge site name. */
+    url: BUSINESS_URL,
+    logo: BUSINESS_LOGO,
+    email: `mailto:${BUSINESS_EMAIL}`,
     telephone: person.phoneE164,
     founder: { "@id": PERSON_ID },
     address: {
@@ -172,7 +175,6 @@ export function businessNode(): Record<string, unknown> {
     },
     areaServed,
     knowsAbout: [...primaryTopics],
-    sameAs: [BUSINESS_URL, person.github, person.linkedin],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: `${BUSINESS_NAME} services`,

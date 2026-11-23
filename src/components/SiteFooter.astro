@@ -1,5 +1,5 @@
 ---
-import { navItems, pageNavItems, person, SITE_UPDATED } from "../data/site";
+import { BUSINESS_NAME, BUSINESS_URL, navItems, pageNavItems, person, SITE_NAME, SITE_UPDATED } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
     </div>
-    <div class="footer-colophon"><p>© {year} {person.name}</p><p>Built with Astro · Last reviewed <time datetime={SITE_UPDATED}>{SITE_UPDATED}</time></p></div>
+    <div class="footer-colophon"><p>© {year} {person.name}</p><p>{SITE_NAME} is a personal portfolio. Client work is through <a class="tap-target" href={BUSINESS_URL}>{BUSINESS_NAME}</a>.</p><p>Built with Astro · Last reviewed <time datetime={SITE_UPDATED}>{SITE_UPDATED}</time></p></div>
   </div>
 </footer>
 
@@ -29,5 +29,6 @@ const year = new Date().getFullYear();
   .footer-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   .footer-nav a { color: var(--text-dim); font-size: .75rem; transition: color 180ms ease; }
   .footer-nav a:hover { color: var(--accent); }
+  .footer-colophon a { color: var(--text-dim); text-decoration: underline; }
   .footer-colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .65rem; color: var(--text-faint); }
 </style>

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { person, SITE_NAME, SITE_URL } from "../data/site";
+import { person, SITE_URL } from "../data/site";
 import { sortInsights } from "../lib/insights";
 
 const escapeXml = (value: string) =>
@@ -36,7 +36,7 @@ export const GET: APIRoute = async () => {
     <link>${SITE_URL}/insights</link>
     <description>${escapeXml(`Engineering notes connected to documented builds by ${person.name}.`)}</description>
     <language>en-PH</language>
-    <generator>${SITE_NAME}</generator>
+    <generator>Astro</generator>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>

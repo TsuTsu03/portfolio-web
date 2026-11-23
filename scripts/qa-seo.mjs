@@ -278,6 +278,12 @@ const types = (graph) => new Set(graph.map((node) => node["@type"]));
 /* The site presents Stackwise, Den's company, selling builds and consulting. */
 const business = homepageGraph.find((node) => node["@type"] === "ProfessionalService");
 assert(business, "schema: homepage is missing the ProfessionalService");
+/* The portfolio must not claim the company's url or logo, or search engines
+   merge Stackwise with the DenForge site name. */
+assert(business.name === "Stackwise", "schema: business should be Stackwise");
+for (const key of ["@id", "url", "logo"]) {
+  assert(String(business[key]).startsWith("https://stackwise-solutions.com/"), `schema: business ${key} should belong to Stackwise`);
+}
 assert(personSchema.worksFor?.["@id"] === business["@id"], "schema: Person should work for the business node");
 assert(personSchema.makesOffer?.length === portfolio.services.length, "schema: Person offers do not match the visible services");
 assert(business.hasOfferCatalog?.itemListElement?.length === portfolio.services.length, "schema: business catalog does not match the visible services");

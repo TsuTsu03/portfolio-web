@@ -13,7 +13,7 @@ LinkedIn: ${person.linkedin}
 Instagram: ${person.instagram}
 
 /* SITE */
-Name: ${SITE_NAME}
+Name: ${SITE_NAME} (personal portfolio, not a company)
 Canonical: ${SITE_URL}/
 Previous addresses: ${previousDomains.join(", ")} (redirected)
 Language: English (Philippines)
