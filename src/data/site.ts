@@ -166,11 +166,7 @@ export const skillGroups = [
   { name: "Testing and tools", items: ["Jest", "Vitest", "Postman", "ESLint", "SonarQube", "Zod", "Yup"] },
 ] as const;
 
-/**
- * Résumé route. Kept on the canonical domain so recruiters and crawlers can
- * read the same current, source-backed professional profile.
- */
-export const resumeUrl = "/resume";
+export const resumePdfUrl = "/CV_Den%20Jansen%20Flores_2026-11.pdf";
 
 export const seo = {
   title: `${person.name} | Software Solutions and Consulting for Business`,
@@ -273,7 +269,7 @@ export const navItems = [
 /** Standalone pages that remain useful from any route. */
 export const pageNavItems = [
   { path: "/insights", label: "Insights", accessibleName: "engineering insights" },
-  { path: "/resume", label: "Résumé", accessibleName: "professional résumé" },
+  { path: resumePdfUrl, label: "Résumé", accessibleName: "view PDF" },
 ] as const;
 
 /**

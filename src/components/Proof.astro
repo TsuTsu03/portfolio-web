@@ -1,6 +1,5 @@
 ---
-import Icon from "./Icon.astro";
-import { person, resumeUrl } from "../data/site";
+import { person, resumePdfUrl } from "../data/site";
 
 interface Props {
   projectCount: number;
@@ -23,7 +22,7 @@ const figures = [
   <div class="shell">
     <div class="proof-top">
       <h2 id="proof-heading" class="meta">A record you can inspect</h2>
-      {resumeUrl ? <a href={resumeUrl} class="link tap-target proof-resume">Read my résumé <Icon name="arrow-up-right" class="h-4 w-4" /></a> : <a href={`mailto:${person.email}`} class="link tap-target proof-resume">Request my résumé <Icon name="arrow-up-right" class="h-4 w-4" /></a>}
+      <a href={resumePdfUrl} class="link tap-target proof-resume" download>Download résumé (PDF)</a>
     </div>
     <dl class="proof-figures">
       {figures.map((figure) => (
@@ -41,7 +40,7 @@ const figures = [
   .proof-section { padding-block: 2rem; }
   .proof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
   .proof-top h2 { color: var(--accent); }
-  .proof-resume { display: inline-flex; align-items: center; gap: .75rem; font-size: .8rem; }
+  .proof-resume { display: inline-flex; align-items: center; font-size: .8rem; }
   .proof-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-block: 2rem; }
   .proof-figures > div { display: flex; flex-direction: column-reverse; align-items: flex-start; }
   .proof-figures dt { font-size: .8rem; margin-top: .8rem; color: var(--text-dim); }
