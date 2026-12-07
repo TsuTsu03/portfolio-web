@@ -6,9 +6,9 @@ import {
   experience,
   faqs,
   person,
+  profileSummary,
   previousDomains,
   primaryTopics,
-  seo,
   services,
   SITE_DOMAIN,
   BUSINESS_NAME,
@@ -73,7 +73,7 @@ Canonical profile: ${SITE_URL}/
 Business name: ${BUSINESS_NAME} (${BUSINESS_URL}), a startup tech company in the Philippines that ${person.name} runs as a sole proprietor. It builds custom websites, mobile apps, AI agents and SaaS products for growing businesses. ${SITE_NAME} (${SITE_DOMAIN}) is only the name of this personal portfolio website. It is not a company, practice or employer.
 Retired addresses: ${previousDomains.join(", ")}, now permanently redirected here.
 
-${seo.description} ${person.name} works from ${person.locality}, ${person.region}, ${person.country}. He is a ${person.businessRole.toLowerCase()} providing ${person.headline}, and he builds that software himself as a ${person.role.toLowerCase()}, ${person.thirdRole.toLowerCase()} and ${person.secondRole.toLowerCase()}, with ${person.yearsActive} years of professional experience since July 2022. ${BUSINESS_NAME} offers ${person.engagements.toLowerCase()}. ${person.availability}. His work is documented through case studies, public repositories and dated deployment checks.
+${profileSummary} He has ${person.yearsActive} years of professional experience since July 2022. ${BUSINESS_NAME} offers ${person.engagements.toLowerCase()}. The [AI Automation section](${SITE_URL}/#ai-automation) pairs live demos with successful n8n executions.
 
 ## How he helps businesses
 

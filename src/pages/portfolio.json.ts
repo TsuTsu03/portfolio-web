@@ -8,6 +8,8 @@ import {
   faqs,
   skillGroups,
   person,
+  profileRoles,
+  profileSummary,
   primaryTopics,
   services,
   seo,
@@ -56,7 +58,8 @@ export const GET: APIRoute = async () => {
     person: {
       name: person.name,
       alternateName: person.alternateName,
-      roles: [person.role, person.thirdRole, person.secondRole],
+      roles: [...profileRoles, person.thirdRole, person.businessRole],
+      summary: profileSummary,
       location: `${person.locality}, ${person.region}, ${person.country}`,
       timezone: person.timezone,
       yearsActive: person.yearsActive,

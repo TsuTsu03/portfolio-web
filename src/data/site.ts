@@ -41,8 +41,9 @@ export const person = {
   /** The business positioning: what he does for clients, ahead of job titles. */
   headline: "software solutions and technology consulting for businesses",
   businessRole: "Software Solutions Consultant",
-  role: "Senior Full-Stack Developer",
-  secondRole: "Agentic AI Engineer",
+  role: "Full-Stack Developer",
+  secondRole: "Agentic AI Developer",
+  automationRole: "AI Automation Specialist",
   /** Named on its own so answer engines see mobile as a role, not only a topic. */
   thirdRole: "Mobile App Developer",
   locality: "Muntinlupa City",
@@ -61,6 +62,9 @@ export const person = {
   availability: "Taking on new client projects",
   engagements: "Custom software, mobile apps, AI automation and technology consulting for businesses",
 } as const;
+
+export const profileRoles = [person.role, person.secondRole, person.automationRole] as const;
+export const profileSummary = `${person.name} is a ${person.role}, ${person.secondRole}, and ${person.automationRole} based in ${person.locality}, ${person.region}. He builds web and mobile apps, AI agents that work with business tools, and n8n workflows for lead follow-up, support triage, and invoice review. He runs Stackwise, an independent software company in the Philippines.`;
 
 /**
  * Professional history as the website presents it. Rendered on the résumé
@@ -163,18 +167,19 @@ export const skillGroups = [
   { name: "Databases", items: ["PostgreSQL", "Supabase", "MySQL", "MongoDB", "Firebase", "Redis"] },
   { name: "Cloud and DevOps", items: ["AWS Lambda", "DynamoDB", "Step Functions", "API Gateway", "AWS IoT Core", "Amazon Bedrock", "AWS S3", "CloudFront", "Terraform", "Azure DevOps", "Docker", "GitHub Actions", "GitLab CI"] },
   { name: "AI engineering", items: ["OpenAI API", "Claude API", "Tool calling", "Retrieval", "Structured output"] },
+  { name: "AI automation", items: ["n8n", "Webhooks", "API integrations", "Workflow routing", "Human review"] },
   { name: "Testing and tools", items: ["Jest", "Vitest", "Postman", "ESLint", "SonarQube", "Zod", "Yup"] },
 ] as const;
 
 export const resumePdfUrl = "/CV_Den%20Jansen%20Flores_2026-11.pdf";
 
 export const seo = {
-  title: `${person.name} | Software Solutions and Consulting for Business`,
+  title: `${person.name} | Full-Stack Developer & AI Automation Specialist`,
   description:
-    "Den Jansen Flores runs Stackwise, an independent software company in Metro Manila building web platforms, mobile apps and AI automation, with consulting.",
+    "Den Jansen Flores is a Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist who builds apps, AI agents, and n8n workflows in Metro Manila.",
   ogImage: "/og.png",
   ogImageAlt:
-    "Den Jansen Flores, software solutions consultant and full-stack, mobile and AI developer, Metro Manila, Philippines.",
+    "Den Jansen Flores, Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila.",
 } as const;
 
 /** Search topics and audience language used in visible copy and machine feeds. */
@@ -183,6 +188,7 @@ export const primaryTopics = [
   "Software and technology consulting",
   "Business process digitization",
   "AI automation for businesses",
+  "n8n workflow automation",
   "Full-stack web development",
   "Operational SaaS development",
   "Agentic AI engineering",
@@ -291,8 +297,7 @@ export const faqs = [
   },
   {
     question: "Who is Jansen Flores?",
-    answer:
-      "Jansen Flores is Den Jansen Flores, a software solutions provider and technology consultant based in Muntinlupa City, Metro Manila. He helps businesses solve operational problems with custom software: web platforms, Android and iOS apps and AI automation, backed by 4+ years of professional software engineering since 2022. He also advises owners and teams on what to build, which tools to use and how to adopt AI safely. He runs Stackwise, a startup tech company in the Philippines that builds custom websites, mobile apps, AI agents and SaaS products for growing businesses, as its sole proprietor.",
+    answer: profileSummary,
   },
   {
     question: "What does Den Jansen Flores do?",

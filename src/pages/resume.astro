@@ -8,6 +8,7 @@ import {
   education,
   experience,
   person,
+  profileRoles,
   resumePdfUrl,
   services,
   skillGroups,
@@ -20,6 +21,7 @@ const entries = (await getCollection("work")).sort((a, b) => a.data.order - b.da
 const selected = [
   ...entries.filter((entry) => entry.data.featured && entry.data.category !== "Mobile").slice(0, 4),
   ...entries.filter((entry) => entry.data.category === "Mobile"),
+  ...entries.filter((entry) => entry.data.category === "AI Automation"),
 ];
 const knowsAbout = [
   ...new Set(entries.flatMap((entry) => [...entry.data.technologies, ...entry.data.capabilities])),
@@ -38,8 +40,8 @@ const jsonLd = [
 
 <BaseLayout
   path={path}
-  title={`${person.name} résumé | Software solutions consultant and developer`}
-  description="Résumé of Den Jansen Flores, a software solutions consultant and full-stack, mobile and AI developer in Metro Manila: experience, skills, certifications and projects."
+  title={`${person.name} résumé | Full-stack development and AI automation`}
+  description="Experience and projects by Den Jansen Flores, Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila."
   dateModified={SITE_UPDATED}
   jsonLd={jsonLd}
 >
@@ -58,11 +60,11 @@ const jsonLd = [
           <p class="meta mb-5">Professional profile</p>
           <h1 class="display text-[clamp(3rem,8vw,6.5rem)]">{person.name}</h1>
           <p class="mt-6 text-xl leading-relaxed text-text">
-            {person.businessRole}. {person.role}, {person.thirdRole} and {person.secondRole}
+            {profileRoles.join(" · ")}
           </p>
           <p class="lede mt-5">
             I help businesses replace manual work with software, and advise them on what is worth building. {person.yearsActive} years
-            of experience building web platforms, Android and iOS apps, and controlled AI workflows. I work across React, Next.js, Vue and TypeScript on the front end, Node.js, Express.js
+            of experience building web platforms, Android and iOS apps, and AI workflows. I use n8n to automate lead follow-up, support triage, and invoice review. I work across React, Next.js, Vue and TypeScript on the front end, Node.js, Express.js
             and NestJS behind it, React Native, Expo and Flutter on mobile, and PostgreSQL, Supabase, MySQL, MongoDB and
             Firebase for data.
           </p>

@@ -123,6 +123,12 @@ for (const [path, html] of htmlDocuments) {
       assert(types.has(type), `${path}: missing ${type} schema`);
     }
     const profile = graph.find((node) => node["@type"] === "ProfilePage");
+    const person = graph.find((node) => node["@type"] === "Person");
+    for (const role of ["Full-Stack Developer", "Agentic AI Developer", "AI Automation Specialist"]) {
+      assert(person.jobTitle.includes(role), `index.html: missing ${role} in Person job titles`);
+      assert(person.hasOccupation.some((occupation) => occupation.name === role), `index.html: missing ${role} occupation`);
+      assert(html.includes(`<li class="`) && html.includes(`>${role}</li>`), `index.html: missing visible ${role}`);
+    }
     const website = graph.find((node) => node["@type"] === "WebSite");
     const itemList = graph.find((node) => node["@type"] === "ItemList");
     assert(website.name === PERSON_NAME, "index.html: WebSite name must match the public personal name");
@@ -233,6 +239,7 @@ for (const endpoint of ["llms.txt", "llms-full.txt", "portfolio.json", "humans.t
   await access(new URL(endpoint, dist));
 }
 const portfolio = JSON.parse(await read("portfolio.json"));
+assert(portfolio.person.roles.includes("AI Automation Specialist"), "portfolio.json: missing AI Automation Specialist role");
 await access(new URL("agent-demos/front-desk/index.html", dist));
 assert(portfolio.projects.length === projectDirs.length, "portfolio.json: project count mismatch");
 assert(portfolio.insights.length === insightDirs.length, "portfolio.json: insight count mismatch");

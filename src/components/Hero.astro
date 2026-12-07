@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { person } from "../data/site";
+import { person, profileRoles } from "../data/site";
 interface Props { projectCount: number; agentCount: number }
 const { projectCount, agentCount } = Astro.props;
 ---
@@ -40,8 +40,10 @@ const { projectCount, agentCount } = Astro.props;
     <div class="night-intro">
       <p class="night-eyebrow stagger" style="--i:0"><span></span> Software solutions &amp; consulting</p>
       <h1 id="identity-heading" class="night-name stagger" style="--i:1">Den Jansen <span>Flores<span class="name-period">.</span></span></h1>
-      <p class="night-profession stagger" style="--i:2">{person.businessRole}<br /><span>Full-stack, mobile &amp; AI engineering for businesses</span></p>
-      <p class="night-description stagger" style="--i:3">I help businesses replace slow, manual work with software that fits how they actually run. Custom web platforms, mobile apps and AI automation, plus straight advice on what is worth building.</p>
+      <ul class="night-profession stagger" style="--i:2" role="list" aria-label="Professional roles">
+        {profileRoles.map((role) => <li>{role}</li>)}
+      </ul>
+      <p class="night-description stagger" style="--i:3">I build web and mobile apps, AI agents that work with your tools, and n8n workflows that take repetitive work off your team’s plate.</p>
       <div class="night-actions stagger" style="--i:4">
         <a href="#contact" class="btn btn-primary">Start a project <Icon name="arrow-right" class="h-4 w-4" /></a>
         <a href="#work" class="night-resume">Explore my work <span aria-hidden="true">↓</span></a>
@@ -78,7 +80,8 @@ const { projectCount, agentCount } = Astro.props;
   .night-eyebrow>span{width:24px;height:1px;background:currentColor}
   .night-name{color:var(--text);font-family:var(--font-display);font-variation-settings:"wdth" 78;font-weight:750;font-size:clamp(4rem,7.6vw,7.4rem);line-height:.91;letter-spacing:-.055em;text-transform:uppercase;margin-left:-.035em}
   .night-name>span{display:block;color:var(--accent)}.name-period{color:var(--text)}
-  .night-profession{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.6;margin-top:30px;font-weight:550}.night-profession>span{color:var(--text-dim)}
+  .night-profession{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:30px 0 0;font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.5;font-weight:600}
+  .night-profession li{white-space:nowrap}
   .night-description{font-size:15px;line-height:1.75;max-width:43ch;color:var(--text-dim);margin-top:16px}
   .night-actions{display:flex;align-items:center;gap:28px;margin-top:30px}.night-actions .btn{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-size:13px;gap:25px;min-height:50px}.night-actions .btn:hover{background:var(--btn-primary-hover)}
   .night-resume{display:flex;gap:20px;align-items:center;min-height:44px;font-size:13px;color:var(--text)}.night-resume:hover{color:var(--accent)}

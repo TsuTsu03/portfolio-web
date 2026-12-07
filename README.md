@@ -1,7 +1,7 @@
 # Den Jansen Flores — Portfolio
 
-Personal portfolio of Den Jansen Flores, Senior Full-Stack Developer and Agentic AI
-Engineer. A static Astro site: no client-side framework, no hydration, and small
+Personal portfolio of Den Jansen Flores, Full-Stack Developer, Agentic AI Developer,
+and AI Automation Specialist. A static Astro site with small
 progressive-enhancement scripts.
 
 Live: https://denforge.it.com
