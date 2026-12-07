@@ -27,7 +27,7 @@ const work = defineCollection({
          * better in a result page than a cut-off sentence.
          */
         metaDescription: z.string().min(60).max(158).optional(),
-        category: z.enum(["SaaS", "AI Systems", "Operations", "Commerce", "Mobile"]),
+        category: z.enum(["SaaS", "AI Systems", "AI Automation", "Operations", "Commerce", "Mobile"]),
         sector: z.string(),
 
         role: z.string(),
@@ -44,6 +44,12 @@ const work = defineCollection({
 
         screenshot: image(),
         screenshotAlt: z.string().min(12),
+        automationEvidence: z.object({
+          screenshot: image(),
+          executionId: z.string().regex(/^\d+$/),
+          executionUrl: z.url(),
+          outcome: z.string().min(12),
+        }).optional(),
 
         liveUrl: z.url().nullable(),
         repositoryUrl: z.url().nullable(),
@@ -63,6 +69,10 @@ const work = defineCollection({
         published: z.coerce.date().optional(),
       })
       .strict()
+      .refine((entry) => entry.category !== "AI Automation" || entry.automationEvidence !== undefined, {
+        message: "Automation case studies must include an n8n execution screenshot.",
+        path: ["automationEvidence"],
+      })
       .refine((entry) => entry.status !== "Deployed" || entry.liveUrl !== null, {
         message: "A project marked Deployed must carry a liveUrl.",
         path: ["liveUrl"],

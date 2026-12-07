@@ -24,7 +24,7 @@ export const BUSINESS_URL = "https://stackwise-solutions.com/";
 export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
 export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
 export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
-export const SITE_UPDATED = "2026-11-23";
+export const SITE_UPDATED = "2026-12-07";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -262,6 +262,7 @@ export const navItems = [
   { id: "about", label: "About", accessibleName: "who Den is and how he works" },
   { id: "work", label: "Web Apps", accessibleName: "web application case studies" },
   { id: "mobile", label: "Mobile Apps", accessibleName: "Android and iOS app case studies" },
+  { id: "ai-automation", label: "AI Automation", accessibleName: "n8n automation demos and workflow evidence" },
   { id: "agents", label: "AI Agents", accessibleName: "interactive AI agent demos" },
   { id: "contact", label: "Contact", accessibleName: "email, phone and profiles" },
 ] as const;

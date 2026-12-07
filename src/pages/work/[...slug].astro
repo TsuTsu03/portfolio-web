@@ -42,6 +42,10 @@ interface Props {
 
 const { entry, previous, next, relatedInsights } = Astro.props;
 const { data } = entry;
+const evidence = data.automationEvidence;
+const projectGroup = evidence
+  ? { name: "AI Automation", path: "/#ai-automation" }
+  : { name: "Projects", path: "/#work" };
 const { Content } = await render(entry);
 
 const path = `/work/${entry.id}`;
@@ -77,7 +81,7 @@ const jsonLd = [
   caseStudyArticleNode(entry, socialUrl),
   breadcrumbNode([
     { name: "Home", path: "/" },
-    { name: "Projects", path: "/#work" },
+    projectGroup,
     { name: data.shortTitle, path },
   ]),
 ];
@@ -111,7 +115,7 @@ const facts = [
         <ol class="meta flex flex-wrap items-center gap-2">
           <li><a href="/" class="transition-colors hover:text-accent">Home</a></li>
           <li aria-hidden="true" class="text-line-control">/</li>
-          <li><a href="/#work" class="transition-colors hover:text-accent">Projects</a></li>
+          <li><a href={projectGroup.path} class="transition-colors hover:text-accent">{projectGroup.name}</a></li>
           <li aria-hidden="true" class="text-line-control">/</li>
           <li class="text-text" aria-current="page">{data.shortTitle}</li>
         </ol>
@@ -175,8 +179,8 @@ const facts = [
       </div>
     </header>
 
-    <div class="case-media shell-wide mt-12">
-      <figure class="frame bracket">
+    <figure id="app-screenshot" class="case-media shell-wide mt-12 scroll-mt-24">
+      <div class="frame bracket">
         <Picture
           src={data.screenshot}
           alt={data.screenshotAlt}
@@ -188,9 +192,25 @@ const facts = [
           fetchpriority="high"
           class="w-full object-cover object-top"
         />
-      </figure>
+      </div>
       <figcaption class="mt-3 text-sm text-text-dim">{data.screenshotAlt}</figcaption>
-    </div>
+    </figure>
+
+    {evidence && (
+      <section id="workflow-proof" class="shell mt-16 scroll-mt-24" aria-labelledby="workflow-proof-heading">
+        <h2 id="workflow-proof-heading" class="display-tight mb-4 text-2xl">n8n workflow proof</h2>
+        <p class="mb-5 max-w-[65ch] text-text-dim">{evidence.outcome} The screenshot shows successful execution {evidence.executionId} for the fictional sample above.</p>
+        <figure>
+          <div class="frame">
+            <Picture src={evidence.screenshot} alt={`n8n execution ${evidence.executionId} succeeded. The green path shows the steps that ran for ${data.shortTitle}.`} widths={[480, 800, 1200, 1528]} sizes="(min-width: 1280px) 1150px, 94vw" formats={["webp"]} loading="lazy" class="w-full" />
+          </div>
+          <figcaption class="mt-3 flex flex-wrap gap-x-5 text-sm text-text-dim">
+            <a class="tap-target underline" href={evidence.screenshot.src}>Open full-size workflow screenshot</a>
+            <a class="tap-target underline" href={evidence.executionUrl}>Open run {evidence.executionId} in n8n (sign-in required)</a>
+          </figcaption>
+        </figure>
+      </section>
+    )}
 
     <div class="case-body shell mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">

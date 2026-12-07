@@ -1,0 +1,67 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props { entries: CollectionEntry<"work">[] }
+const { entries } = Astro.props;
+---
+
+<section id="ai-automation" class="section rule-top" aria-labelledby="automation-heading">
+  <div class="shell">
+    <div class="section-heading-row">
+      <h2 id="automation-heading" class="display">AI Automation</h2>
+      <p class="section-intro">Try three live apps built with n8n. Each example shows what the app received, what the workflow did, and what a person reviews next.</p>
+    </div>
+    <ul class="automation-list" role="list">
+      {entries.map(({ id, data }) => data.automationEvidence && (
+        <li class="automation-item">
+          <div class="automation-copy">
+            <h3 class="display-tight">{data.shortTitle}</h3>
+            <p>{data.summary}</p>
+            <div class="automation-links">
+              {data.liveUrl && <a href={data.liveUrl} class="btn btn-primary">Open {data.shortTitle}</a>}
+              <a href={`/work/${id}`} class="btn btn-ghost">Case study<span class="sr-only"> for {data.shortTitle}</span></a>
+            </div>
+          </div>
+          <div class="automation-media">
+            <figure>
+              <a href={`/work/${id}#app-screenshot`} aria-label={`View the full ${data.shortTitle} screenshot`}>
+                <Picture src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024]} sizes="(min-width: 1000px) 34vw, 92vw" formats={["webp"]} loading="lazy" />
+              </a>
+              <figcaption>Live app</figcaption>
+            </figure>
+            <figure>
+              <a href={`/work/${id}#workflow-proof`} aria-label={`View ${data.shortTitle} n8n workflow proof`}>
+                <Picture src={data.automationEvidence.screenshot} alt={`Successful n8n execution ${data.automationEvidence.executionId} for ${data.shortTitle}`} widths={[400, 720, 1024]} sizes="(min-width: 1000px) 34vw, 92vw" formats={["webp"]} loading="lazy" />
+              </a>
+              <figcaption>n8n run {data.automationEvidence.executionId} <span>· {data.automationEvidence.outcome}</span></figcaption>
+            </figure>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .automation-list { padding: 0; margin: 2rem 0 0; }
+  .automation-item { list-style: none; border-top: 1px solid var(--line-strong); padding: clamp(1.5rem, 4vw, 3rem) 0; }
+  .automation-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto; align-items: start; gap: 1rem 1.5rem; }
+  .automation-copy h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  .automation-copy p { color: var(--text-dim); max-width: 54ch; }
+  .automation-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .automation-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .automation-media figure { min-width: 0; margin: 0; }
+  .automation-media a { display: block; border: 1px solid var(--line-strong); }
+  .automation-media a:hover { border-color: var(--accent); }
+  .automation-media img { display: block; width: 100%; aspect-ratio: 2.2; object-fit: contain; background: var(--ink-deep); }
+  .automation-media figcaption { margin-top: .55rem; font-size: .9rem; color: var(--text); }
+  .automation-media figcaption span { color: var(--text-dim); }
+  @media (max-width: 1000px) {
+    .automation-copy { grid-template-columns: 1fr; }
+    .automation-media img { aspect-ratio: auto; }
+  }
+  @media (max-width: 640px) {
+    .automation-media { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>
