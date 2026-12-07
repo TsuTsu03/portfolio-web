@@ -221,10 +221,10 @@ export const servicePages: ServicePage[] = [
     title: "Agentic AI Developer in Metro Manila",
     metaTitle: "Agentic AI Developer in Metro Manila | Den Jansen Flores",
     metaDescription:
-      "Den Jansen Flores is a Metro Manila agentic AI developer building controlled workflows with typed tools, grounded context and validated outputs.",
-    eyebrow: "Metro Manila · Applied AI systems, not demo chat boxes",
+      "Den Jansen Flores is an Agentic AI Developer and AI Automation Specialist in Metro Manila. He builds AI agents and n8n workflows for business teams.",
+    eyebrow: "Metro Manila · AI agents and workflow automation",
     answer:
-      "Den Jansen Flores is an agentic AI engineer and full-stack developer in Metro Manila. He builds AI features that perform bounded work inside real applications: calling typed tools, retrieving grounded context, returning schema-validated output and carrying state across guarded steps.",
+      "Den Jansen Flores is a Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila. He builds agents that pull information and use tools within set permissions, and n8n workflows that handle routine work before handing decisions back to a person.",
     scopeHeading: "What does agentic AI engineering include?",
     scopeIntro:
       "The model is one component. The engineering value sits around it: authority, tools, state, evaluation, observability, recovery and cost control.",
@@ -250,6 +250,11 @@ export const servicePages: ServicePage[] = [
         description:
           "Ingestion, normalization, validation and analysis pipelines that turn uploaded or operational data into dependable decision support.",
       },
+      {
+        title: "n8n workflow automation",
+        description:
+          "Connect apps so a new inquiry, support ticket, or invoice starts the right workflow. The workflow checks the details, drafts the next step, and sends exceptions to someone who can review them.",
+      },
     ],
     fitHeading: "When should a team use an AI agent?",
     fit: [
@@ -258,9 +263,9 @@ export const servicePages: ServicePage[] = [
       "A human needs evidence, approval or recovery controls around automated work.",
       "The business can measure success, latency and cost per completed task.",
     ],
-    evidenceIds: ["data-analysis-platform", "career-path", "clinicflow"],
+    evidenceIds: ["lead-crm", "support-desk", "invoice-review", "data-analysis-platform"],
     proofIntro:
-      "The published work covers AI-assisted business analysis, assessment workflows and operational software prepared for controlled automation. Claims stay tied to case studies, source status and dated deployment checks.",
+      "Try the Lead CRM, Support Desk, and Invoice Review demos. Their case studies pair app screenshots with successful n8n runs, so you can see what happened before a person reviewed the result.",
     process: [
       {
         title: "Define the bounded job",
@@ -287,7 +292,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "What AI work has Den Jansen Flores built?",
         answer:
-          "His published AI work includes an AI-assisted data analysis platform and three agent demos with typed tools and validated output. Each one links to a case study or a public demo that states what it does and what it does not do.",
+          "He has published three AI agent demos and built n8n workflows that qualify leads, prepare support replies, and check invoice totals. Each automation case study includes a live demo and an n8n execution screenshot.",
       },
       {
         question: "What is the difference between an AI agent and a chatbot?",
@@ -311,6 +316,7 @@ export const servicePages: ServicePage[] = [
       "AI agent developer Philippines",
       "AI engineer Metro Manila",
       "agentic workflow developer",
+      "n8n automation specialist Philippines",
     ],
   },
   {
