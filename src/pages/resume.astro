@@ -40,8 +40,8 @@ const jsonLd = [
 
 <BaseLayout
   path={path}
-  title={`${person.name} résumé | Full-stack development and AI automation`}
-  description="Experience and projects by Den Jansen Flores, Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila."
+  title={`${person.name} résumé | Forward Deployed Engineer`}
+  description={`Experience and projects by ${person.name}, ${person.secondRole} and ${person.automationRole} in Metro Manila.`}
   dateModified={SITE_UPDATED}
   jsonLd={jsonLd}
 >
@@ -63,7 +63,7 @@ const jsonLd = [
             {profileRoles.join(" · ")}
           </p>
           <p class="lede mt-5">
-            I help businesses replace manual work with software, and advise them on what is worth building. {person.yearsActive} years
+            I work with business teams to understand what slows them down, scope the solution, and build software they can use. {person.yearsActive} years
             of experience building web platforms, Android and iOS apps, and AI workflows. I use n8n to automate lead follow-up, support triage, and invoice review. I work across React, Next.js, Vue and TypeScript on the front end, Node.js, Express.js
             and NestJS behind it, React Native, Expo and Flutter on mobile, and PostgreSQL, Supabase, MySQL, MongoDB and
             Firebase for data.

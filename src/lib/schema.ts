@@ -114,9 +114,9 @@ export function personNode(knowsAbout: string[]): Record<string, unknown> {
       {
         "@type": "Occupation",
         name: person.secondRole,
-        description: "Build AI agents that use business tools within defined permissions and approval steps.",
+        description: "Work with client teams to map their workflows, build and deploy software, and connect AI agents to their existing tools.",
         occupationLocation: { "@type": "Country", name: person.country },
-        skills: "Tool calling, retrieval, structured output, human approval",
+        skills: "Client discovery, technical scoping, full-stack development, API integrations, AI agents, deployment",
       },
       {
         "@type": "Occupation",

@@ -54,7 +54,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
 
   <rect x="72" y="440" width="64" height="3" fill="${ACCENT}"/>
 
-  <text x="72" y="487" font-family="${SANS}" font-size="29" font-weight="600" letter-spacing="-0.4" fill="${TEXT_DIM}">Full-Stack Developer / Agentic AI Developer</text>
+  <text x="72" y="487" font-family="${SANS}" font-size="29" font-weight="600" letter-spacing="-0.4" fill="${TEXT_DIM}">Forward Deployed Engineer</text>
   <text x="72" y="524" font-family="${SANS}" font-size="29" font-weight="600" letter-spacing="-0.4" fill="${TEXT_DIM}">AI Automation Specialist</text>
 
   <line x1="72" y1="548" x2="1000" y2="548" stroke="${LINE}" stroke-width="1"/>

@@ -124,7 +124,7 @@ for (const [path, html] of htmlDocuments) {
     }
     const profile = graph.find((node) => node["@type"] === "ProfilePage");
     const person = graph.find((node) => node["@type"] === "Person");
-    for (const role of ["Full-Stack Developer", "Agentic AI Developer", "AI Automation Specialist"]) {
+    for (const role of ["Forward Deployed Engineer", "AI Automation Specialist", "Full-Stack Developer"]) {
       assert(person.jobTitle.includes(role), `index.html: missing ${role} in Person job titles`);
       assert(person.hasOccupation.some((occupation) => occupation.name === role), `index.html: missing ${role} occupation`);
       assert(html.includes(`<li class="`) && html.includes(`>${role}</li>`), `index.html: missing visible ${role}`);

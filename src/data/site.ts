@@ -24,7 +24,7 @@ export const BUSINESS_URL = "https://stackwise-solutions.com/";
 export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
 export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
 export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
-export const SITE_UPDATED = "2026-12-07";
+export const SITE_UPDATED = "2026-12-11";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -42,7 +42,7 @@ export const person = {
   headline: "software solutions and technology consulting for businesses",
   businessRole: "Software Solutions Consultant",
   role: "Full-Stack Developer",
-  secondRole: "Agentic AI Developer",
+  secondRole: "Forward Deployed Engineer",
   automationRole: "AI Automation Specialist",
   /** Named on its own so answer engines see mobile as a role, not only a topic. */
   thirdRole: "Mobile App Developer",
@@ -63,8 +63,8 @@ export const person = {
   engagements: "Custom software, mobile apps, AI automation and technology consulting for businesses",
 } as const;
 
-export const profileRoles = [person.role, person.secondRole, person.automationRole] as const;
-export const profileSummary = `${person.name} is a ${person.role}, ${person.secondRole}, and ${person.automationRole} based in ${person.locality}, ${person.region}. He builds web and mobile apps, AI agents that work with business tools, and n8n workflows for lead follow-up, support triage, and invoice review. He runs Stackwise, an independent software company in the Philippines.`;
+export const profileRoles = [person.secondRole, person.automationRole, person.role] as const;
+export const profileSummary = `${person.name} is a ${person.secondRole} and ${person.automationRole} based in ${person.locality}, ${person.region}. He works with business teams to map workflows, build and deploy full-stack apps, integrate APIs, and automate tasks such as lead follow-up, support triage, and invoice review. He runs Stackwise, an independent software company in the Philippines.`;
 
 /**
  * Professional history as the website presents it. Rendered on the résumé
@@ -174,12 +174,12 @@ export const skillGroups = [
 export const resumePdfUrl = "/CV_Den%20Jansen%20Flores_2026-11.pdf";
 
 export const seo = {
-  title: `${person.name} | Full-Stack Developer & AI Automation Specialist`,
+  title: `${person.name} | Forward Deployed Engineer & AI Automation`,
   description:
-    "Den Jansen Flores is a Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist who builds apps, AI agents, and n8n workflows in Metro Manila.",
+    `${person.name} is a ${person.secondRole} and ${person.automationRole} in Metro Manila. See his full-stack apps, AI agents, and n8n workflows.`,
   ogImage: "/og.png",
   ogImageAlt:
-    "Den Jansen Flores, Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila.",
+    `${person.name}, ${person.secondRole} and ${person.automationRole} in Metro Manila.`,
 } as const;
 
 /** Search topics and audience language used in visible copy and machine feeds. */
@@ -187,6 +187,7 @@ export const primaryTopics = [
   "Custom software solutions for businesses",
   "Software and technology consulting",
   "Business process digitization",
+  "Forward deployed engineering",
   "AI automation for businesses",
   "n8n workflow automation",
   "Full-stack web development",

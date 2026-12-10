@@ -221,10 +221,10 @@ export const servicePages: ServicePage[] = [
     title: "Agentic AI Developer in Metro Manila",
     metaTitle: "Agentic AI Developer in Metro Manila | Den Jansen Flores",
     metaDescription:
-      "Den Jansen Flores is an Agentic AI Developer and AI Automation Specialist in Metro Manila. He builds AI agents and n8n workflows for business teams.",
+      "Den Jansen Flores is a Forward Deployed Engineer and AI Automation Specialist in Metro Manila. He builds AI agents and n8n workflows for business teams.",
     eyebrow: "Metro Manila · AI agents and workflow automation",
     answer:
-      "Den Jansen Flores is a Full-Stack Developer, Agentic AI Developer, and AI Automation Specialist in Metro Manila. He builds agents that pull information and use tools within set permissions, and n8n workflows that handle routine work before handing decisions back to a person.",
+      "Den Jansen Flores works with business teams to scope, build, and deploy AI agents and n8n workflows. The agents use tools within set permissions, and the workflows hand decisions back to a person when approval is needed.",
     scopeHeading: "What does agentic AI engineering include?",
     scopeIntro:
       "The model is one component. The engineering value sits around it: authority, tools, state, evaluation, observability, recovery and cost control.",
