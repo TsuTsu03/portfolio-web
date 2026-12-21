@@ -6,6 +6,7 @@ import "../styles/global.css";
 import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import instrumentLatin from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
+import PixelLandscape from "../components/PixelLandscape.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
@@ -54,7 +55,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 
 <!doctype html>
-<html lang="en-PH" data-theme="light">
+<html lang="en-PH" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     {/* viewport-fit=cover is what makes env(safe-area-inset-*) report real
@@ -96,7 +97,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <meta name="geo.placename" content={`${person.locality}, ${person.region}`} />
     <meta name="geo.country" content={person.countryCode} />
     <meta name="language" content="en-PH" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="format-detection" content="telephone=yes" />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
@@ -106,7 +107,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <link rel="manifest" href="/site.webmanifest" />
     {/* Tints the browser chrome to match. Kept in sync by the toggle so the
         address bar does not stay black over a paper-coloured page. */}
-    <meta name="theme-color" content="#fafaf8" data-theme-color />
+    <meta name="theme-color" content="#111111" data-theme-color />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${person.name} engineering insights`} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable portfolio summary" />
@@ -163,6 +164,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <PixelLandscape />
     <SiteHeader path={path} />
 
     <main id="main" class:list={["relative", { "inner-page": path !== "/" }]}>

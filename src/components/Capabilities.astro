@@ -65,7 +65,7 @@ import Icon from "./Icon.astro";
   .cap-description { max-width: 42ch; color: var(--text-dim); line-height: 1.7; }
   .service-section { margin-top: 3rem; }
   .service-grid { display: grid; margin-top: 1rem; border-top: 1px solid var(--line-strong); }
-  .service-item { display: flex; flex-direction: column; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .service-item { display: flex; flex-direction: column; padding: 1.75rem 1.5rem; border-bottom: 1px solid var(--line); }
   .service-number { color: var(--accent); }
   .service-item h4 { font-size: 1.5rem; line-height: 1.1; margin-top: 1.5rem; max-width: 20ch; }
   .service-item p { font-size: .9rem; line-height: 1.65; margin-top: 1rem; margin-bottom: 1.5rem; color: var(--text-dim); }
@@ -84,15 +84,11 @@ import Icon from "./Icon.astro";
   .cap-proof { display: block; margin-top: .6rem; font-size: .6rem; }
   @media (min-width: 640px) {
     .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .service-item { padding-inline: 1.5rem; border-left: 1px solid var(--line); }
-    .service-item:nth-child(odd) { padding-left: 0; border-left: 0; }
     .cap-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1000px) {
     .cap-intro { grid-template-columns: 1.4fr 1fr; gap: 4rem; }
-    .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .service-item:nth-child(3) { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-    .service-item:last-child { padding-right: 0; }
+    .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cap-evidence { grid-template-columns: 1fr 2fr; gap: 4rem; }
   }
 </style>

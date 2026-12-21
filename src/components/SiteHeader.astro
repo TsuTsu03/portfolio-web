@@ -18,7 +18,7 @@ const links = [
       {links.map(([text, href]) => <a href={href} aria-current={path === href ? "page" : undefined}>{text}</a>)}
     </nav>
     <div class="actions">
-      <button type="button" class="theme-toggle" hidden aria-label="Switch to dark theme">
+      <button type="button" class="theme-toggle" hidden aria-label="Switch to light theme">
         <Icon name="moon" class="moon size-5" /><Icon name="sun" class="sun size-5" />
       </button>
       <a class="btn btn-primary" href={home + "#contact"}>Let’s talk <Icon name="arrow-up-right" class="size-5" /></a>

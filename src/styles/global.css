@@ -67,7 +67,7 @@
 
 @layer base {
   html { scroll-padding-top: 90px; }
-  body { font-family: var(--font-sans); color: var(--text); background: var(--ink); }
+  body { isolation: isolate; font-family: var(--font-sans); color: var(--text); background: var(--ink); }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   button, summary { cursor: pointer; }
   summary { list-style: none; }
@@ -109,16 +109,6 @@
   #menu a { display: block; }
 
   /* Introduction */
-  .intro-scene { position: relative; isolation: isolate; }
-  .landscape { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: clamp(85px, 11.67vw, 205px); pointer-events: none; }
-  .intro-scene .intro { padding-bottom: clamp(90px, 9vw, 152px); }
-  @media (max-width: 700px) {
-    .intro-scene .intro { padding-bottom: 64px; }
-    .landscape { height: 15vw; }
-  }
-  @media print, (forced-colors: active) {
-    .landscape { display: none; }
-  }
   .intro { display: grid; grid-template-columns: 56% 44%; align-items: center; padding-block: clamp(64px, 6vw, 94px); }
   .availability, .meta, .window, .project-info, .section-label { font: 500 .77rem/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .availability { display: flex; gap: 12px; align-items: center; }
@@ -226,8 +216,30 @@
   .filters button:hover:not([aria-pressed=true]) { background: var(--surface); }
   .projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 42px 24px; }
   .projects a { display: block; }
-  .project-shot { border: 1px solid var(--text); background: var(--surface); overflow: hidden; }
-  .window { display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--text); padding: 9px 12px; font-size: .68rem; }
+  .project-shot { border: 1px solid var(--line-strong); background: var(--surface); overflow: hidden; }
+  /* Two rows of square pixels run along the inside edges of each frame. */
+  :is(.project-shot, .frame, .plate, .automation-media a, .agent-list img, .border.bg-surface, .bg-ink, .service-item) {
+    --pixel-edge: repeating-conic-gradient(var(--line-strong) 0 25%, var(--surface) 0 50%);
+    background-image: var(--pixel-edge), var(--pixel-edge);
+    background-size: 6px 6px;
+    background-position: left top, right top;
+    background-repeat: repeat-y;
+  }
+  :is(.project-shot, .frame, .automation-media a, .agent-list img, .border.bg-surface) {
+    padding-inline: 6px;
+  }
+  :is(.service-item, .bg-ink, .plate) {
+    background-size: 4px 4px;
+  }
+  .projects a:is(:hover, :focus-visible) .project-shot { border-color: var(--text); }
+  .window::after {
+    content: "";
+    margin-left: auto;
+    flex: 0 0 36px;
+    height: 8px;
+    background: var(--pixel-edge) 0 0 / 4px 4px;
+  }
+  .window { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-strong); padding: 9px 12px; font-size: .68rem; }
   .window span { width: 6px; height: 6px; margin-right: 20px; background: currentColor; box-shadow: 10px 0,20px 0; }
   .project-shot img { width: 100%; aspect-ratio: 1.7; object-fit: cover; object-position: top; }
   .projects h3, .agent-list h3 { font: 660 1.5rem/1.2 var(--font-display); letter-spacing: -.04em; }

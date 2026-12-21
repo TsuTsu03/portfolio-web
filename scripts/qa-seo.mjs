@@ -113,6 +113,8 @@ for (const [path, html] of htmlDocuments) {
 
   const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert(match, `${path}: missing JSON-LD graph`);
+  assert(html.includes('data-theme="dark"'), `${path}: dark theme must be the default`);
+  assert(html.includes('class="pixel-world"'), `${path}: missing shared pixel background`);
   const graph = JSON.parse(match[1])["@graph"];
   assert(Array.isArray(graph), `${path}: JSON-LD graph is not an array`);
 

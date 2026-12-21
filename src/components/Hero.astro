@@ -1,9 +1,8 @@
 ---
-import PixelLandscape from "./PixelLandscape.astro";
 import Icon from "./Icon.astro";
 import { person } from "../data/site";
 ---
-<section id="identity" class="intro-scene" aria-labelledby="identity-heading">
+<section id="identity" aria-labelledby="identity-heading">
   <div class="shell intro">
     <div>
       <p class="availability"><span aria-hidden="true"></span>{person.availability}</p>
@@ -18,5 +17,4 @@ import { person } from "../data/site";
       <img src="/computer.png" width="196" height="156" fetchpriority="high" alt="" />
     </div>
   </div>
-  <PixelLandscape />
 </section>
