@@ -17,6 +17,20 @@ const trees = [
     </defs>
     <rect width="100%" height="100%" fill="url(#stars)" />
   </svg>
+  <div class="sky-motion">
+    {[[4, 32], [21, 16], [35, 72], [54, 41], [63, 13], [83, 76], [95, 54], [9, 80]].map(([x, y], i) => (
+      <svg class="spark" style={`left:${x}%;top:${y}%;--delay:-${i * .73}s`} viewBox="0 0 9 9" fill="currentColor">
+        <path d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z" />
+      </svg>
+    ))}
+    {[[58, 14], [98, 39], [24, 54]].map(([x, y], i) => (
+      <svg class="meteor" style={`left:${x}%;top:${y}%;--delay:${i * 4}s`} viewBox="0 0 32 17" fill="currentColor">
+        <path d="M0 15h1v-2h1v2h2v1H2v1H1v-1H0zM3 14h2v1H3zM5 13h2v1H5zM7 12h2v1H7z" />
+        <path opacity=".65" d="M9 11h2v1H9zM11 10h2v1h-2zM13 9h2v1h-2zM15 8h2v1h-2z" />
+        <path opacity=".35" d="M17 7h2v1h-2zM20 6h2v1h-2zM24 4h2v1h-2zM30 1h2v1h-2z" />
+      </svg>
+    ))}
+  </div>
   <svg class="landscape" aria-hidden="true" viewBox="0 0 480 56" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges">
     <defs>
       <pattern id="pixels" width="2" height="2" patternUnits="userSpaceOnUse">
@@ -27,10 +41,12 @@ const trees = [
       <path id="cloud" d="M0 8h4V6h4V4h3V2h4V0h7v2h4v3h5v2h5v2h4v1H0z" />
     </defs>
     <g opacity=".32">
-      <use href="#cloud" transform="translate(2 11) scale(.62)" />
-      <use href="#cloud" transform="translate(96 27) scale(.55)" />
-      <use href="#cloud" transform="translate(397 13) scale(.72)" />
-      <use href="#cloud" x="451" y="4" />
+      <g class="clouds">
+        <use href="#cloud" transform="translate(2 11) scale(.62)" />
+        <use href="#cloud" transform="translate(96 27) scale(.55)" />
+        <use href="#cloud" transform="translate(397 13) scale(.72)" />
+        <use href="#cloud" x="451" y="4" />
+      </g>
       <use href="#ridge" />
       <use href="#ridge" transform="translate(480 0) scale(-1 1)" />
     </g>
@@ -58,6 +74,31 @@ const trees = [
     opacity: .45;
     mask-image: linear-gradient(to right, #000, #0004 var(--gutter), #0004 calc(100% - var(--gutter)), #000);
   }
+  .sky-motion {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(to right, #000, #0006 12%, #0006 88%, #000);
+  }
+  .spark, .meteor { position: absolute; opacity: 0; }
+  .spark { width: 18px; }
+  .meteor { width: 96px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-sky]) .spark { animation: twinkle 4.6s steps(4) var(--delay) infinite; }
+    :global([data-sky]) .meteor { animation: streak 12s var(--delay) infinite; }
+    :global([data-sky]) .clouds { animation: drift 18s steps(42) infinite alternate; }
+    :global([data-sky="paused"]) :is(.spark, .meteor, .clouds) { animation-play-state: paused; }
+  }
+  @keyframes twinkle {
+    0%, 70%, 100% { opacity: .1; transform: scale(.45); }
+    34% { opacity: .95; transform: scale(1); }
+  }
+  @keyframes streak {
+    0% { opacity: 0; transform: translate(0, 0); animation-timing-function: steps(4); }
+    3% { opacity: .95; transform: translate(-4vw, 2vw); animation-timing-function: steps(16); }
+    15% { opacity: .75; transform: translate(-20vw, 10vw); animation-timing-function: steps(4); }
+    18%, 100% { opacity: 0; transform: translate(-24vw, 12vw); }
+  }
+  @keyframes drift { to { transform: translateX(32px); } }
   .landscape {
     position: absolute;
     bottom: 0;

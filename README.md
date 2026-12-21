@@ -52,7 +52,7 @@ Run this command to redraw the pixel computer, social preview, favicon and touch
 
 ## Design system
 
-DenForge opens in dark mode. The header switch saves the chosen theme when browser storage is available. A pixel sky and mountains stay behind every page while the content scrolls. Card borders use a two-tone checker pattern. The colors, typography and shared controls live in `src/styles/global.css`. Full case studies keep the original product screenshots.
+DenForge opens in dark mode. The header switch saves the chosen theme when browser storage is available. A pixel sky and mountains stay behind every page while the content scrolls. The pause button beside the theme switch stops the twinkling stars, meteors and drifting clouds. The browser saves this choice when storage is available. The sky stays still without JavaScript or when reduced motion is enabled. Card borders use a two-tone checker pattern. The colors, typography and shared controls live in `src/styles/global.css`. Full case studies keep the original product screenshots.
 
 The project gallery renders all web and mobile projects in HTML. JavaScript adds filters and a six-project preview. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
 
