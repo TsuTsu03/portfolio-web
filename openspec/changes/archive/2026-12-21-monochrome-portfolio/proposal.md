@@ -1,0 +1,2 @@
+# Monochrome portfolio
+Visitors need a quick way to understand Den's work and find a relevant project. Use a custom pixel computer as the identity, ink on paper by default, and an optional inverse theme. Retain DenForge, the public URLs, factual claims and existing downloads. Put work immediately after the introduction. Keep workflow evidence next to automation demos. Reuse Astro and existing fonts.

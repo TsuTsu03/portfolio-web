@@ -24,7 +24,7 @@ export const BUSINESS_URL = "https://stackwise-solutions.com/";
 export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
 export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
 export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
-export const SITE_UPDATED = "2026-12-11";
+export const SITE_UPDATED = "2026-12-21";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -179,7 +179,7 @@ export const seo = {
     `${person.name} is a ${person.secondRole} and ${person.automationRole} in Metro Manila. See his full-stack apps, AI agents, and n8n workflows.`,
   ogImage: "/og.png",
   ogImageAlt:
-    `${person.name}, ${person.secondRole} and ${person.automationRole} in Metro Manila.`,
+    `${person.name}, ${person.role} and ${person.automationRole}, with a smiling pixel computer.`,
 } as const;
 
 /** Search topics and audience language used in visible copy and machine feeds. */
@@ -267,7 +267,7 @@ export const audiences = [
  */
 export const navItems = [
   { id: "about", label: "About", accessibleName: "who Den is and how he works" },
-  { id: "work", label: "Web Apps", accessibleName: "web application case studies" },
+  { id: "work", label: "Projects", accessibleName: "web and mobile case studies" },
   { id: "mobile", label: "Mobile Apps", accessibleName: "Android and iOS app case studies" },
   { id: "ai-automation", label: "AI Automation", accessibleName: "n8n automation demos and workflow evidence" },
   { id: "agents", label: "AI Agents", accessibleName: "interactive AI agent demos" },

@@ -1,13 +1,13 @@
 {
   "name": "Den Jansen Flores | Portfolio",
   "id": "/",
-  "short_name": "Den Flores",
+  "short_name": "DenForge",
   "description": "The portfolio of Den Jansen Flores, who runs the software company Stackwise.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0d0e",
-  "theme_color": "#0b0d0e",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -4,7 +4,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Work from "../components/Work.astro";
-import MobileWork from "../components/MobileWork.astro";
 import AutomationWork from "../components/AutomationWork.astro";
 import Agents from "../components/Agents.astro";
 import Approach from "../components/Approach.astro";
@@ -22,13 +21,11 @@ import {
   websiteNode,
 } from "../lib/schema";
 import { sortInsights } from "../lib/insights";
-import { agents } from "../data/agents";
 
 const entries = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 
-const mobileEntries = entries.filter((entry) => entry.data.category === "Mobile");
 const automationEntries = entries.filter((entry) => entry.data.category === "AI Automation");
-const webEntries = entries.filter((entry) => !["Mobile", "AI Automation"].includes(entry.data.category));
+const projects = entries.filter((entry) => entry.data.category !== "AI Automation");
 const insights = sortInsights(await getCollection("insights"));
 
 const liveCount = entries.filter((entry) => entry.data.status === "Deployed").length;
@@ -60,12 +57,10 @@ const jsonLd = [
 ];
 ---
 
-{/* Introduce the person before presenting projects and agent demos. */}
 <BaseLayout path="/" jsonLd={jsonLd}>
-  <Hero projectCount={entries.length} agentCount={agents.length} />
+  <Hero />
+  <Work entries={projects} />
   <About />
-  <Work entries={webEntries} />
-  <MobileWork entries={mobileEntries} />
   <AutomationWork entries={automationEntries} />
   <Agents />
   <Capabilities />

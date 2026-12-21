@@ -32,7 +32,7 @@ The portfolio should feel like the work of someone who has shipped production sy
 
 1. **Ship first, polish second** — every section should communicate shipped, real, production-grade work. Screenshots over mockups. Live links over "coming soon".
 2. **Seniority is shown, not told** — architectural decisions, business context, and real outcomes in project descriptions. Never just "built a web app".
-3. **Dark and deliberate** — dark palette is committed, not trendy. Every color and contrast choice should be intentional.
+3. **Monochrome by default.** Use black and white with pixel illustrations, readable type, and an optional dark theme. Keep the original colors in project evidence.
 4. **AI identity is native, not bolted on** — Agentic AI development appears throughout the portfolio naturally, not as a badge added at the end.
 5. **Copy converts** — the portfolio is sales material. Every section heading and description should move a visitor toward contact.
 

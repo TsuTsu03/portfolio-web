@@ -1,128 +1,32 @@
 ---
-import { Picture } from "astro:assets";
+import { Image } from "astro:assets";
 import portrait from "../assets/portrait/den-jansen-flores.png";
 import manga from "../assets/portrait/den-manga-vigilante.png";
-import { person } from "../data/site";
+import { person, profileRoles, BUSINESS_URL, resumePdfUrl } from "../data/site";
 ---
-
-<section id="about" class="section rule-top relative overflow-hidden" aria-labelledby="about-heading">
-  <div class="shell profile-grid">
-    <div class="reveal profile-image">
-      <button
-        type="button"
-        class="identity frame group/id w-full"
-        aria-label="Switch between the color portrait and black-and-white manga panel"
-        aria-pressed="false"
-        data-identity
-      >
-        <span class="identity-state identity-state-base">
-          <Picture
-            src={portrait}
-            alt={`${person.name} in a black polo shirt, cap and sunglasses, seated inside a dark architectural frame.`}
-            widths={[420, 640, 900, 1086]}
-            sizes="(min-width: 1024px) 46vw, 100vw"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            quality={95}
-            loading="lazy"
-          />
-        </span>
-
-        <span class="identity-state identity-state-manga" aria-hidden="true">
-          <Picture
-            src={manga}
-            alt=""
-            widths={[420, 640, 900, 1086]}
-            sizes="(min-width: 1024px) 46vw, 100vw"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            quality={92}
-            loading="lazy"
-          />
-        </span>
-
-        <span class="identity-ink" aria-hidden="true"></span>
-        <span class="identity-scan" aria-hidden="true"></span>
-
-        <span class="identity-hint" aria-hidden="true">Switch view</span>
-      </button>
-
-      <div class="profile-caption">
-        <p class="meta">{person.locality}, Philippines</p>
-        <p class="meta">Portrait / Alter ego</p>
-      </div>
+<section id="about" class="section rule-top" aria-labelledby="about-heading">
+  <div class="shell bio">
+    <div class="portrait">
+      <Image src={portrait} alt={person.name} width={640} loading="lazy" />
+      <Image src={manga} alt="Illustrated portrait of Den" width={640} loading="lazy" hidden />
+      <button class="btn btn-primary" hidden aria-pressed="false">Illustrated view</button>
     </div>
-
-    <div class="reveal profile-copy">
-      <p class="meta profile-label">01 / About</p>
-      <h2 id="about-heading" class="display profile-heading">
-        The person<br />behind the build.
-      </h2>
-
-      <p class="profile-name">{person.name}</p>
-      <div class="prose-body profile-body text-text-dim">
-        <p>
-          I’m a forward deployed engineer and AI automation specialist based in Muntinlupa City, Metro Manila. Through
-          <a class="link" href="https://stackwise-solutions.com/">Stackwise</a>, the independent
-          software company I run, I work with the people who own a workflow to find bottlenecks,
-          decide what to build, and deploy software they can use in their day-to-day work.
-        </p>
-        <p>
-          For AI work, I build <a class="link" href="#agents">agents that can use business tools</a>
-          and <a class="link" href="#ai-automation">n8n workflows</a> for lead follow-up,
-          support replies, and invoice checks. I build in a person’s review where the job calls for it,
-          like approving a customer reply or an invoice.
-        </p>
-        <p>
-          Before I suggest a build, I ask who does the work, what gets handed off, and where it gets stuck.
-          Sometimes an existing tool is enough. Sometimes a custom app or a small workflow solves the problem.
-        </p>
+    <div>
+      <h2 class="display" id="about-heading">About me</h2>
+      <div class="prose-body">
+        <p>I’m Den, based in {person.locality}, {person.region}. I run <a href={BUSINESS_URL} class="link">Stackwise</a>, where I build software with the people who use it every day.</p>
+        <p>I start by watching how work moves between people. Where do requests pile up? Who checks an invoice before it gets paid? Those answers shape the apps and <a class="link" href="#ai-automation">automations</a> I build.</p>
       </div>
-
-      <dl class="profile-facts">
-        <div><dt class="meta">Focus</dt><dd>Software solutions &amp; consulting</dd></div>
-        <div><dt class="meta">Builds</dt><dd>Web platforms, mobile apps &amp; AI automation</dd></div>
-        <div><dt class="meta">Experience</dt><dd>{person.yearsActive} years · since 2022</dd></div>
-        <div><dt class="meta">Based in</dt><dd>{person.locality} · {person.timezone}</dd></div>
-      </dl>
+      <ul class="roles">{profileRoles.map(role => <li class="role">{role}</li>)}</ul>
+      <a class="link tap-target" href={resumePdfUrl} download>Download résumé (PDF)</a>
     </div>
   </div>
 </section>
-
-<style>
-  .profile-grid { display: grid; gap: 2.5rem; align-items: center; }
-  .profile-image { min-width: 0; }
-  .profile-image .identity { border: 1px solid var(--line-strong); }
-  .profile-caption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
-  .profile-label { margin-bottom: 1.75rem; color: var(--accent); }
-  .profile-heading { font-size: clamp(2.75rem, 5vw, 4.7rem); line-height: 1; }
-  .profile-name { margin-top: 2rem; font-weight: 600; font-size: 1.1rem; }
-  .profile-body { margin-top: 1rem; font-size: 1rem; }
-  .profile-facts { margin-top: 2rem; border-top: 1px solid var(--line); }
-  .profile-facts > div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
-  .profile-facts dd { font-size: .85rem; text-align: right; }
-  @media (min-width: 900px) {
-    .profile-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); }
-  }
-</style>
-
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-identity]").forEach((identity) => {
-    identity.addEventListener("click", () => {
-      const next = identity.getAttribute("aria-pressed") !== "true";
-      identity.setAttribute("aria-pressed", String(next));
-    });
-
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    identity.addEventListener(
-      "pointermove",
-      (event) => {
-        const rect = identity.getBoundingClientRect();
-        identity.style.setProperty("--ix", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-        identity.style.setProperty("--iy", `${((event.clientY - rect.top) / rect.height) * 100}%`);
-      },
-      { passive: true }
-    );
+  const button = document.querySelector<HTMLButtonElement>(".portrait button")!;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    document.querySelectorAll<HTMLImageElement>(".portrait img").forEach(img => img.hidden = !img.hidden);
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
   });
 </script>

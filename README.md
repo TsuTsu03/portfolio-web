@@ -48,72 +48,15 @@ npm test
 node scripts/generate-assets.mjs
 ```
 
-Regenerates `public/og.png`, `favicon.svg` and the icon set. Run it after any
-change to the palette or the monogram.
-
-```bash
-node scripts/generate-portrait.mjs
-```
-
-Regenerates the archival `src/assets/portrait/den-mono.webp` derivative from the
-original photograph. The live About state now uses the original full-colour source.
-
-`src/assets/portrait/den-manga-vigilante.png` is the composition-matched counterpart
-used by the About interaction. Astro converts it into responsive AVIF/WebP variants,
-while the live CSS treatment locks it to black-and-white manga ink and screentone.
+Run this command to redraw the pixel computer, social preview, favicon and touch icons. The source uses an integer grid and the existing Sharp dependency.
 
 ## Design system
 
-Art direction: a nocturne editorial layout that defaults to deep charcoal,
-graphite, ivory type and one tungsten-amber accent. A restrained light theme is
-available from the header switch. Both palettes live in `src/styles/global.css`.
+DenForge uses black ink on warm white paper. The header switch saves the inverse theme when browser storage is available. The colors, typography and shared controls live in `src/styles/global.css`. Full case studies keep the original product screenshots.
 
-Rules that keep it coherent:
+The project gallery renders all web and mobile projects in HTML. JavaScript adds filters and a six-project preview. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
 
-- **One accent.** If something is amber, it is either the primary action, a live
-  deployment, or a proven capability.
-- **Two type cuts.** `.display` is Archivo at expanded width for openers,
-  `.display-tight` is the narrower cut for long headings. `.meta` is monospace
-  and reserved for technical metadata — never as a decorative eyebrow.
-- **A different composition per section.** Hero is a centred full-viewport
-  title card; About is one large portrait against the copy; Work runs lead, feature,
-  counter, pair and index; Approach is typographic; Capabilities is grouped
-  lists; Contact is a single large statement. No section repeats another's
-  layout family.
-- **Component classes live in `@layer components`** so Tailwind utilities can
-  still override them.
-
-### Motion
-
-Motion stays purposeful: a page-entry stagger, viewport reveals, section ticks,
-sparse rain, two slow fog banks, pointer-tracked practical light, a small bat-flight
-accent around the centred name and a CSS scroll-timeline progress line. Project
-evidence gets a local inspection light; the About portrait carries the only major
-transformation sequence. There is no
-animation library, scroll listener, scroll hijacking or parallax.
-`prefers-reduced-motion: reduce` parks the weather and resolves all reveals and
-the identity transformation immediately, so nothing is hidden as a side effect.
-
-**One trap worth knowing:** `body` must keep `background-color: transparent`. A
-block-level descendant's background paints after negative-z-index children, so
-an opaque body sits on top of the light shaft, the architectural rules and the
-vignette and hides all three. `<html>` carries the base colour.
-
-### The portrait
-
-The About section shows the original photograph uncropped, in full colour, with
-responsive Astro output at high image quality.
-
-On hover, focus or tap it becomes a cinematic **black-and-white manga panel**. The
-alternate portrait preserves the face, physique, pose and civilian clothing while the
-setting becomes a rain-soaked industrial night city with wet steel, fog, a distant
-searchlight and a loose flight of bats. A pointer-origin circular reveal, deep vignette,
-ink texture, screentone and pale page sweep handle the transition. The interaction has
-no visible instruction or active-state tag. Astro supplies responsive AVIF/WebP output
-and lazy-loads the manga image.
-
-The control is a real `<button>` with `aria-pressed`, so pointer, keyboard and
-touch all reach it.
+The portrait button switches between the original photograph and an illustration. Both are shown in grayscale. The computer moves on hover only when the visitor allows motion.
 
 ## Content
 
@@ -172,29 +115,6 @@ requires publication dates, topics, keywords and at least one related case study
   (now including services and working principles), `/portfolio.json`,
   `/humans.txt`, and `/rss.xml` for engineering article updates.
 
-## Verified
+## Verification
 
-Measured against the local Astro preview on 2026-08-18 after the voice,
-typography and SEO/AEO/GEO pass:
-
-- The August 2026 baseline passed `astro check`, ESLint and Vitest across ten
-  indexable pages. Current verification results are reported with each release
-  rather than frozen in this README.
-- axe-core: 0 violations on the home page. Composited colour contrast remains a
-  manual-review item because the atmospheric layers prevent a conclusive automated
-  result.
-- The home page and an AI case study were checked at 390px, 768px and 1440px with
-  no horizontal overflow. The hero contains no featured-project markup.
-- No failed requests, browser console errors or page errors.
-- Seven decorative bats render on desktop and four on mobile. Their motion stops
-  under reduced motion, and forced colors removes them while retaining the H1.
-- Portrait click and `aria-pressed` state passed in the final browser run. The
-  idle portrait retains the original colour, while the active panel changes the
-  complete setting rather than applying a monochrome filter.
-- Reduced motion: rain parked, all reveal content visible and the manga state
-  immediate.
-- Forced colors: atmosphere, manga layer, ink treatment and interaction hint are
-  removed; the unchanged source portrait remains.
-
-The earlier Lighthouse mobile baseline was Performance 99, Accessibility 100,
-Best Practices 100 and SEO 100. Lighthouse was not rerun for this image-only pass.
+Run npm run lint, npm test, npm run build and npm run qa:seo in order. Check both themes, the mobile menu, project filters, portrait switch, demo links and résumé download in a browser.

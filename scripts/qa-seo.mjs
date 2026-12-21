@@ -142,6 +142,12 @@ for (const [path, html] of htmlDocuments) {
       "index.html: Open Graph site name must match WebSite name"
     );
     assert(profile.dateModified === SITE_UPDATED, `${path}: stale profile dateModified`);
+    for (const slug of projectDirs) {
+      assert(html.includes(`href="/work/${slug}"`), `index.html: missing case study link for ${slug}`);
+    }
+    for (const id of ["work", "mobile", "about", "ai-automation", "contact"]) {
+      assert(html.includes(`id="${id}"`), `index.html: missing navigation target #${id}`);
+    }
     assert(profile.hasPart.length === projectDirs.length, `${path}: profile/project relationship mismatch`);
     assert(itemList.numberOfItems === projectDirs.length, `${path}: ItemList count mismatch`);
     assert(html.includes('id="services"'), `${path}: visible services section missing`);

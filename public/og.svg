@@ -1,36 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="warm" cx="0.82" cy="0.18" r="0.55">
-      <stop offset="0%" stop-color="#d7b46a" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#d7b46a" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <rect width="1200" height="630" fill="#0b0d0e"/>
-  <rect width="1200" height="630" fill="url(#warm)"/>
-
-  <!-- Architectural frame: two posts and a header, the way the portrait is framed -->
-  <rect x="0" y="0" width="1200" height="72" fill="#111416"/>
-  <line x1="0" y1="72" x2="1200" y2="72" stroke="#23282d" stroke-width="1"/>
-  <rect x="1046" y="72" width="26" height="558" fill="#111416"/>
-  <rect x="1128" y="72" width="10" height="558" fill="#111416"/>
-
-  <!-- Monogram plate -->
-  <g transform="translate(72 20)">
-    <rect x="0" y="0" width="34" height="34" fill="none" stroke="#5c656d" stroke-width="1.5"/>
-    <text x="17" y="23" text-anchor="middle" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.4" fill="#eceae4">DF</text>
-  </g>
-  <text x="122" y="43" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#9ba6ae">denforge.it.com</text>
-
-  <text x="72" y="290" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="110" font-weight="800" letter-spacing="-5" fill="#eceae4">Den Jansen</text>
-  <text x="72" y="392" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="110" font-weight="800" letter-spacing="-5" fill="#eceae4">Flores</text>
-
-  <rect x="72" y="440" width="64" height="3" fill="#d7b46a"/>
-
-  <text x="72" y="487" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="29" font-weight="600" letter-spacing="-0.4" fill="#9ba6ae">Forward Deployed Engineer</text>
-  <text x="72" y="524" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="29" font-weight="600" letter-spacing="-0.4" fill="#9ba6ae">AI Automation Specialist</text>
-
-  <line x1="72" y1="548" x2="1000" y2="548" stroke="#23282d" stroke-width="1"/>
-  <text x="72" y="586" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" letter-spacing="2" fill="#9ba6ae">SOFTWARE ENGINEERING / APPLIED AI</text>
-  <text x="1000" y="586" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" font-weight="600" letter-spacing="2" fill="#d7b46a">METRO MANILA / UTC+8</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+<path fill="#fafaf8" d="M0 0h1200v630H0z"/>
+<g fill="#121212" font-family="Arial" font-weight="bold">
+<text x="72" y="106" font-size="34">DenForge</text>
+<text x="65" y="288" font-size="102" letter-spacing="-6">Den Jansen</text>
+<text x="65" y="391" font-size="102" letter-spacing="-6">Flores.</text>
+<text x="72" y="532" font-size="30" font-weight="normal">Full-Stack Developer · AI Automation Specialist</text></g>
+<image x="660" y="120" width="490" height="390" image-rendering="pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMQAAACcCAYAAAAgewTxAAAACXBIWXMAAAsTAAALEwEAmpwYAAAJgUlEQVR4nO2cC3LlKAxFvQbtfwXeU69lpjIzrmZoPkJIIMQ9Va4XEj8bg46veen08wAAAAAAAAAAAAdDRH/9bLv7AYALIAQACRACgAQIAUAmA6QAV0OZCBADXAd1JIAc4CoIQsQBk6kLUuEiCfBYwAdrB+eslADi/MsVnzCddJEjhTkKpIlVK2Ev0lKCE6TxNDfkrD/XXKQnCSREFYcc1ooKuwd2tD8zEuT7z7Y1iSLK8XgYwNNTYBWQYjFRJNBOgt3tUQhJoVuk1sdHEqyF8Pg0V7CnSLD7zu25TVhT+AEpsAfCItsXVo9Cnu683trElOB93/+94lOnjTIAfYghQC5BLsOqD1Cuw0oCT3diL20SSoCE2CgE0EPyOPQyZUBCXCKDhzv5bHtWAsIaYg/eZDgVCwmos6BGQlwghGY/rJNgZF0wKgF1JIIQlwjBYXdfd0nwIiHsOVEIDjPXJEmCVATJYxENLrC9JISnviwVIp+4CPSuxZsEr8OE8NQXFThFzpnU0nYav379civBi4TwIUSpENKCmNlOkqJ07asleB0mRDhaBdoqCM42K8wuaXIpPEjwOk2IK4WQyLBKmhVSeJWBIEQ8ITylTLpvKSU4UlhJ8CIhzhCidXf0Kox2QqyS4EVC+BVC4869U5paMnxtbkLseiU8MvkRQkOGndJwkoKTELtlIKwh9guxUgZLaXpJgYS4lAhCjIjy0UsKJMSljAghvUN7kaJ2faWkQEJciqYQuxOhttVAQgBVITwlgUSK/Gfp10iIw/gm04MQu4tdKgUSIhAQYl6K1vejJQQp3UDdAiH0hLjhUyaCEGMDdcMjU36dN60hKLIQ0rtE71i3CxEtIagzDs/pWFzgCiFqx/UiRN7Hn3aEhKCIQkgnfYUQowXoVYioCZFytAQpEEJfrpoQ6dcREiKkECm9iZ495u1CICEORUOE0rFuFSI/7k87WkKER2tAIMSfkv3IEG0NER4Iof/I9H2dC+FBghcJASFWPTIhIQKAhMAagvDIZCeW5aJac0NCENYQlkAIrCHAwUJopgzWEGCpELOL31VClPqKT5ku5VQhZo6NhABVIATWEGCDENpJgYSgf8YBxXyQEBaPThqSYQ0B3AihVcxICFqeEDvOGVKImWLWlKmWEGn7B/xbpjIQYoEQM2gL8YF/7VoGQigLoSGI5nlrfflp4/cQfwIhMiG0pVgpARJijnwMn6jsFMJ6q/U5v760/QPWEL/pjfETDQiBNUSO9Ab03CiExSPM7oTIr/32NQRBCJ4Qls/1O4XIwadMv+mN8RMNrhAlognxfY01xJ+EF2FUiFJKeJMi7WfrAwAkhIwlMuy2jiNEqdg8SsIRotbP/Ps3ryFqXC9ErbhbctQk2S1LS/gcrCHKQIjBIpZKskqWnhAe1hDEPF/YhNhNq2A0C1cqiZYwreN5SwjqnHeXEFcgEUKzaGcl6Z2X+578+6sTggrj4i0hrkBbCCtRLPu0KyGoIgES4gIhWkhF0Tpv2rZeQ1BHAiTEZjwIoZkqkmOvSgiuBIQ1BISwlKUnQ77PT1srIUYlIKwh/CeE5xTRFMUqIUYloIGE+LbNZXSvENyi8kiv35prCKkENJgQEGSjEL3vRUGaEFoSkGANATkGCr0VrxBibg2xSoJ34PcQkGPijzoghDwhtCSgiSSS3hifyIxe8KgUEolORLKGWCXBq/Cb6ivEmL04CPF/PhlWJMSr8KmVxpyHEUPjYkbv9hETIr2OTwSrhHgnF+gzCdGa++Ol0LoIr8W9q1+WCaEtAykVcQgpbhKitlmcsyTETEJIJSDmeXWqKYAUEMJGFIuEsJKBlIv3aCmiCzGaFjOJYrGG0JbgrbxPp5r+rIfnNG4SooaFHDMJsVoGghD6UnAL5SSkQnzJsOPvIV4HMqT18JyIxuCM3kFPRjshdiQCLZDhWCF+mB0o7iNGWkh5QZ0u0MwaYmUiEGSwK+zSVntc4IoSAY2EsEgEWvQfGz/R0JZiRhIvScKVtnW9kR6PaKFwx9GTgrt5TpSR80sSQirBuzAZIMHkQPWSgtuWiGKVLJzkmv09hEYiUEeOniSrJAuLRkJESRTJ7yG0E4EMtt01FjIpSkWt3Z4RZVacVn9mZdghABX+OnJbgZ2EZMBXpMiORNH4lMmDDGCAdNBKdxXptjJJrNYoo2sIjzJQ5bU0/5J2WDh3FY1JWp0mM4mikRC7tqchQ02Oq0kHozWYpf3TttYEcop6xxqFs4bwIsMzIEFPDuu2S3bewTQkWZEoowmxa3smiv8qSqaWttKnLF63lUkykhAnSECLk8C1fBwRepwqilZq7JbhUZDgClpmckSYEWW3CBqi5PuV2rkUq7fnoCRwKaFEhHS/GUm8iyJdU5y0VrgCjplcEUYKmfOziKJYn69E/nOJHCP1YtnexogItf16Bd56z6wkrWNF3UpI5s5NEVrCNXGmIDlFDUnWCUED89eTYnV7O9K7DqfAe+/hHqckVu14o0SQgCZvZjUZQlMyc7TAOcUpvSvVztF7f+t4388k7C54zbGlzg0uXeC36kWz7QbJgM0Wp6Ykvb6MHE+CVxFK9G4UnwwlIcLyXaRUhNpAzkqS7ss5zs2SaECF434y5B8Bl+pHq+0CjUFeVZz5fhb9aB2rdjwJXmT4KIlwTUKkF9cbbOmErJKEexzOdeXnXCGJByGoIYPFGsI1GneqkQKflaRXSKWf9d7P6d/oNXGuy2qcR6CGCK3HpZDkA1wahNWicIvJQpJ0P+7xuH3p9bM37t98pfM2A3VSoSRDLkWvndfZcwIlIXqD0yv61ZKMFKZUOgtJ8nHvSZDP18jNIqU336V+aNTY45W0c1whVkrCKarWMfP9dkjCOSf3jtySojcfOb15LomQF3OvfTScibIQJJ0gD5KU3ts7Hgfu+Epk4MwVMffP93tuZKQYvUrSK/Da8Urn4hT1iCQWMtTmTTo/b0OGXIyrRBktQmtJuHdbyTEsJJkVYUQGznzNiAAqeBLEUpLWsXryaIjAlSCdF8k8vUwZIEcwSTRF2S2D5dwQUiG+JD00JNEQ4Rs3zms6zty2RAiCIPEFmSns0fRYnQjgYDxJMos0FSySQKMNnHCaJFIRvmstvQJwhCC5JBaJgGQAx0syKwMAoSThivT1M31N+7+yDS7EUpDSe5EI4NoUyfcrpcF3zrwPK9sALJGktQ+mAFwtSUmE3W0ATBmRAQDwH0gCAAAAc2BNAAAAAAAAHt/8DYxDlKiJ+czDAAAAAElFTkSuQmCC"/></svg>

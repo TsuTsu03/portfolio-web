@@ -2,14 +2,13 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/instrument-sans";
 import "../styles/global.css";
-import "../styles/rebrand.css";
 
 import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import instrumentLatin from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import Atmosphere from "../components/Atmosphere.astro";
+
 import { person, seo, SITE_URL } from "../data/site";
 
 interface Props {
@@ -55,20 +54,14 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 
 <!doctype html>
-<html lang="en-PH" data-theme="dark">
+<html lang="en-PH" data-theme="light">
   <head>
     <meta charset="utf-8" />
     {/* viewport-fit=cover is what makes env(safe-area-inset-*) report real
         numbers, so the gutters can clear a notch in landscape. */}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    {/*
-      Runs before the first paint, on purpose. Reading the stored choice
-      after hydration would show the dark ground for a frame and then
-      repaint the whole page white, which is worse than having no light
-      theme at all. Dark stays the default: the night identity is the
-      brand, and light is somewhere a visitor chooses to go.
-    */}
+    {/* Apply the saved preference before first paint. */}
     <script is:inline>
       (function () {
         try {
@@ -103,9 +96,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <meta name="geo.placename" content={`${person.locality}, ${person.region}`} />
     <meta name="geo.country" content={person.countryCode} />
     <meta name="language" content="en-PH" />
-    {/* Both schemes are supported; the dark one is what an unset visitor gets,
-        which is why it is named first. */}
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=yes" />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
@@ -115,7 +106,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <link rel="manifest" href="/site.webmanifest" />
     {/* Tints the browser chrome to match. Kept in sync by the toggle so the
         address bar does not stay black over a paper-coloured page. */}
-    <meta name="theme-color" content="#0c0e10" data-theme-color />
+    <meta name="theme-color" content="#fafaf8" data-theme-color />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${person.name} engineering insights`} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable portfolio summary" />
@@ -172,11 +163,6 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    {/* Fixed grain. Never animated. */}
-    <div class="grain" aria-hidden="true"></div>
-    <Atmosphere />
-
-    <span class="top-sentinel" aria-hidden="true"></span>
     <SiteHeader path={path} />
 
     <main id="main" class:list={["relative", { "inner-page": path !== "/" }]}>
@@ -185,101 +171,5 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 
     <SiteFooter />
 
-    <script>
-      // Content stays visible by default. Entrance animations only start when
-      // the observer sees a section, including after a long pause at the hero.
-      const root = document.documentElement;
-      root.classList.add("js");
-
-      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const targets = Array.from(document.querySelectorAll<HTMLElement>(
-        ".reveal, .section-heading-row, .work-card, .profile-heading, .cap-intro, .method-intro, .method-row, .notes-heading, .faq-heading, .contact-grid > div"
-      ));
-      const showAll = () => targets.forEach((el) => {
-        el.classList.add("is-in");
-        el.classList.remove("is-revealing");
-      });
-
-      if (motionPreference.matches || !("IntersectionObserver" in window)) {
-        showAll();
-      } else {
-        // Anything already on screen is shown immediately rather than waiting
-        // for the observer's first callback.
-        const observer = new IntersectionObserver(
-          (entries) => {
-            let order = 0;
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              observer.unobserve(entry.target);
-              const element = entry.target as HTMLElement;
-              element.classList.add("is-in");
-              if (motionPreference.matches || element.contains(document.activeElement)) return;
-              element.style.setProperty("--d", `${Math.min(order++, 2) * 80}ms`);
-              element.classList.add("is-revealing");
-              element.addEventListener("animationend", () => element.classList.remove("is-revealing"), { once: true });
-            });
-          },
-          { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
-        );
-        targets.forEach((el) => {
-          el.classList.add("reveal");
-          if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
-            el.classList.add("is-in");
-          } else {
-            observer.observe(el);
-          }
-          // Keyboard navigation never waits for a decorative entrance.
-          el.addEventListener("focusin", () => {
-            observer.unobserve(el);
-            el.classList.add("is-in");
-            el.classList.remove("is-revealing");
-          });
-        });
-        motionPreference.addEventListener("change", () => {
-          if (!motionPreference.matches) return;
-          showAll();
-          observer.disconnect();
-        });
-      }
-
-      // Header state is observer-driven. Reading progress is handled by a CSS
-      // scroll timeline where supported, so there is no hot-path scroll work.
-      const header = document.querySelector<HTMLElement>(".site-header");
-      const sentinel = document.querySelector<HTMLElement>(".top-sentinel");
-      if (header && sentinel && "IntersectionObserver" in window) {
-        const headerObserver = new IntersectionObserver(([entry]) => {
-          header.classList.toggle("is-scrolled", !entry.isIntersecting);
-        });
-        headerObserver.observe(sentinel);
-      }
-
-      // Cold light that follows the pointer across the hero and the closing
-      // section. Pointer-fine only, and it writes two custom properties.
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        document.querySelectorAll<HTMLElement>(".stage").forEach((stage) => {
-          stage.addEventListener(
-            "pointermove",
-            (event) => {
-              const rect = stage.getBoundingClientRect();
-              stage.style.setProperty("--px", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-              stage.style.setProperty("--py", `${((event.clientY - rect.top) / rect.height) * 100}%`);
-            },
-            { passive: true }
-          );
-        });
-
-        document.querySelectorAll<HTMLElement>("[data-project-light]").forEach((frame) => {
-          frame.addEventListener(
-            "pointermove",
-            (event) => {
-              const rect = frame.getBoundingClientRect();
-              frame.style.setProperty("--lx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-              frame.style.setProperty("--ly", `${((event.clientY - rect.top) / rect.height) * 100}%`);
-            },
-            { passive: true }
-          );
-        });
-      }
-    </script>
   </body>
 </html>
