@@ -5,7 +5,7 @@ interface Props { path: string }
 const { path } = Astro.props;
 const home = path === "/" ? "" : "/";
 const links = [
-  ["Work", home + "#work"], ["About", home + "#about"],
+  ["About", home + "#about"], ["Work", home + "#work"],
   ["Automation", home + "#ai-automation"], ["AI Agents", home + "#agents"], ["Insights", "/insights"],
 ];
 ---

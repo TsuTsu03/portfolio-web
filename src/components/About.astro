@@ -1,15 +1,17 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait/den-jansen-flores.png";
-import manga from "../assets/portrait/den-manga-vigilante.png";
+import pixelPortrait from "../assets/portrait/den-pixel.png";
 import { person, profileRoles, BUSINESS_URL, resumePdfUrl } from "../data/site";
 ---
 <section id="about" class="section rule-top" aria-labelledby="about-heading">
   <div class="shell bio">
     <div class="portrait">
-      <Image src={portrait} alt={person.name} width={640} loading="lazy" />
-      <Image src={manga} alt="Illustrated portrait of Den" width={640} loading="lazy" hidden />
-      <button class="btn btn-primary" hidden aria-pressed="false">Illustrated view</button>
+      <Image src={portrait} alt={person.name} width={840} quality={90} loading="eager" />
+      <button type="button" aria-label="Keep 8-bit portrait visible" aria-pressed="false" hidden>
+        <Image src={pixelPortrait} alt="" width={840} quality={92} loading="lazy" />
+        <span aria-hidden="true">8-bit</span>
+      </button>
     </div>
     <div>
       <h2 class="display" id="about-heading">About me</h2>
@@ -23,10 +25,14 @@ import { person, profileRoles, BUSINESS_URL, resumePdfUrl } from "../data/site";
   </div>
 </section>
 <script>
-  const button = document.querySelector<HTMLButtonElement>(".portrait button")!;
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    document.querySelectorAll<HTMLImageElement>(".portrait img").forEach(img => img.hidden = !img.hidden);
-    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+  const toggle = document.querySelector<HTMLButtonElement>(".portrait button")!;
+  toggle.hidden = false;
+  toggle.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") toggle.dataset.preview = "";
+  });
+  toggle.addEventListener("pointerleave", () => delete toggle.dataset.preview);
+  toggle.addEventListener("click", () => {
+    delete toggle.dataset.preview;
+    toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
   });
 </script>

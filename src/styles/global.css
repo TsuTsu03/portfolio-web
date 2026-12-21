@@ -109,6 +109,16 @@
   #menu a { display: block; }
 
   /* Introduction */
+  .intro-scene { position: relative; isolation: isolate; }
+  .landscape { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: clamp(85px, 11.67vw, 205px); pointer-events: none; }
+  .intro-scene .intro { padding-bottom: clamp(90px, 9vw, 152px); }
+  @media (max-width: 700px) {
+    .intro-scene .intro { padding-bottom: 64px; }
+    .landscape { height: 15vw; }
+  }
+  @media print, (forced-colors: active) {
+    .landscape { display: none; }
+  }
   .intro { display: grid; grid-template-columns: 56% 44%; align-items: center; padding-block: clamp(64px, 6vw, 94px); }
   .availability, .meta, .window, .project-info, .section-label { font: 500 .77rem/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .availability { display: flex; gap: 12px; align-items: center; }
@@ -220,17 +230,19 @@
   .window { display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--text); padding: 9px 12px; font-size: .68rem; }
   .window span { width: 6px; height: 6px; margin-right: 20px; background: currentColor; box-shadow: 10px 0,20px 0; }
   .project-shot img { width: 100%; aspect-ratio: 1.7; object-fit: cover; object-position: top; }
-  .project-shot img, .portrait img, .automation-media img, .agent-list img { filter: grayscale(1); }
   .projects h3, .agent-list h3 { font: 660 1.5rem/1.2 var(--font-display); letter-spacing: -.04em; }
   .projects h3 { display: flex; justify-content: space-between; margin-block: 19px 10px; }
   .projects p, .agent-list p { color: var(--text-dim); font-size: .95rem; line-height: 1.6; }
   .project-info { color: var(--text-faint); margin-top: 15px; font-size: .72rem; }
   .more { display: flex; margin: 40px auto 0; }
   .bio { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 8%; }
-  .portrait { position: relative; }
+  .portrait { position: relative; border: 2px solid var(--text); box-shadow: 6px 6px 0 var(--text); }
   .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .portrait .btn { position: absolute; left: 12px; bottom: 12px; }
-  .portrait .btn[aria-pressed=true] { color: var(--text); background: var(--ink); }
+  .portrait button { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portrait button img { opacity: 0; image-rendering: pixelated; }
+  .portrait button:is([data-preview], [aria-pressed="true"]) img { opacity: 1; }
+  .portrait button span { position: absolute; bottom: 14px; left: 14px; padding: 6px 10px; font: 600 .82rem var(--font-mono); color: white; background: black; border: 1px solid white; }
+  .portrait button[aria-pressed="true"] span { background: white; color: black; border-color: black; }
   .roles { display: flex; flex-wrap: wrap; gap: 7px 20px; font: .84rem/1.5 var(--font-mono); }
   .role::before { content: "▪ "; }
   .bio .prose-body, .roles { margin-block: 24px; }
@@ -274,7 +286,7 @@
   .filters { width: 100%; justify-content: space-between; }
   .filters button { font-size: .8rem; padding: 0 2vw; min-height: 42px; }
   .bio { gap: 28px; }
-  .portrait { max-width: 360px; }
+  .portrait { width: min(100% - 6px, 360px); margin-inline: auto; }
   .brand { font-size: 1.18rem; gap: 6px; }
   .brand img { width: 29px; }
   .actions .btn { font-size: .8rem; padding: 6px 10px; gap: 4px; min-height: 38px; }

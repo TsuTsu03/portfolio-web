@@ -1,18 +1,22 @@
 ---
+import PixelLandscape from "./PixelLandscape.astro";
 import Icon from "./Icon.astro";
 import { person } from "../data/site";
 ---
-<section id="identity" class="shell intro" aria-labelledby="identity-heading">
-  <div>
-    <p class="availability"><span aria-hidden="true"></span>{person.availability}</p>
-    <h1 id="identity-heading">Den Jansen <br />Flores<span aria-hidden="true"></span></h1>
-    <p class="intro-copy">Full-stack developer based in the {person.country}. I build web apps, mobile products, and AI automations.</p>
-    <div class="intro-actions">
-      <a href="#work" class="btn btn-primary">View work <Icon name="arrow-right" class="size-5 rotate-90" /></a>
-      <a href="/resume" class="btn btn-ghost">Résumé <Icon name="arrow-up-right" class="size-5" /></a>
+<section id="identity" class="intro-scene" aria-labelledby="identity-heading">
+  <div class="shell intro">
+    <div>
+      <p class="availability"><span aria-hidden="true"></span>{person.availability}</p>
+      <h1 id="identity-heading">Den Jansen <br />Flores<span aria-hidden="true"></span></h1>
+      <p class="intro-copy">Full-stack developer based in the {person.country}. I build web apps, mobile products, and AI automations.</p>
+      <div class="intro-actions">
+        <a href="#work" class="btn btn-primary">View work <Icon name="arrow-right" class="size-5 rotate-90" /></a>
+        <a href="/resume" class="btn btn-ghost">Résumé <Icon name="arrow-up-right" class="size-5" /></a>
+      </div>
+    </div>
+    <div class="machine" aria-hidden="true">
+      <img src="/computer.png" width="196" height="156" fetchpriority="high" alt="" />
     </div>
   </div>
-  <div class="machine" aria-hidden="true">
-    <img src="/computer.png" width="196" height="156" fetchpriority="high" alt="" />
-  </div>
+  <PixelLandscape />
 </section>

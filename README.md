@@ -56,7 +56,7 @@ DenForge uses black ink on warm white paper. The header switch saves the inverse
 
 The project gallery renders all web and mobile projects in HTML. JavaScript adds filters and a six-project preview. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
 
-The portrait button switches between the original photograph and an illustration. Both are shown in grayscale. The computer moves on hover only when the visitor allows motion.
+About comes before the gallery. The original color photo appears first. Hover to preview a color pixel portrait or click, tap or use the keyboard to toggle it. Project and demo screenshots keep their original colors in both themes. The computer moves on hover only when the visitor allows motion.
 
 ## Content
 

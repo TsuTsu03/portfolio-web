@@ -150,6 +150,7 @@ for (const [path, html] of htmlDocuments) {
     }
     assert(profile.hasPart.length === projectDirs.length, `${path}: profile/project relationship mismatch`);
     assert(itemList.numberOfItems === projectDirs.length, `${path}: ItemList count mismatch`);
+    assert(html.indexOf('id="about"') < html.indexOf('id="work"'), "index.html: About must precede the project gallery");
     assert(html.includes('id="services"'), `${path}: visible services section missing`);
     assert(html.includes('id="agents"'), `${path}: visible AI agents section missing`);
   } else if (path === "agents/index.html") {

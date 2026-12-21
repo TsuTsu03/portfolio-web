@@ -1,0 +1,33 @@
+---
+const trees = [
+  [0, 28], [8, 19], [15, 23], [22, 13], [28, 16], [33, 9], [47, 11],
+  [53, 8], [60, 6], [77, 6], [101, 5], [129, 4], [332, 4], [347, 6],
+  [356, 5], [390, 8], [397, 12], [404, 8], [415, 10], [422, 13], [429, 8],
+  [447, 16], [454, 12], [461, 19], [469, 27], [477, 22],
+];
+---
+<svg class="landscape" aria-hidden="true" viewBox="0 0 480 56" preserveAspectRatio="none" fill="currentColor" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="pixels" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0zM1 1h1v1H1z" />
+    </pattern>
+    <path id="pine" d="M-1 0h2v3h1v2h1v2H2v2h2v2h1v2H3v2h2v2h1v2H1v4h-2v-4h-5v-2h1v-2h2v-2h-2v-2h1V9h2V7h-1V5h1V3h1z" />
+    <path id="ridge" d="M0 42h12v-4h7v-3h6v-3h6v-4h4v-3h5v-3h6v3h5v3h4v3h5v3h6v-2h4v-3h5v3h5v4h5v3h7v3h6v2h9v2h13v2h10v-2h9v-3h7v-2h8v3h6v2h9v3h13v2h20v2h14v1h12v1h12v1H0z" />
+    <path id="cloud" d="M0 8h4V6h4V4h3V2h4V0h7v2h4v3h5v2h5v2h4v1H0z" />
+  </defs>
+  <g opacity=".13">
+    <use href="#cloud" transform="translate(2 11) scale(.62)" />
+    <use href="#cloud" transform="translate(96 27) scale(.55)" />
+    <use href="#cloud" transform="translate(397 13) scale(.72)" />
+    <use href="#cloud" x="451" y="4" />
+    <use href="#ridge" />
+    <use href="#ridge" transform="translate(480 0) scale(-1 1)" />
+  </g>
+  <g opacity=".35" fill="url(#pixels)">
+    <path d="M0 31h8v3h8v3h8v2h9v3h9v2h14v2h8v3h17v3h27v2h42v2H0zM480 32h-8v2h-10v3h-10v4h-9v2h-8v2h-11v2h-8v2h-14v1h-12v2h-21v2h-61v2h172z" />
+  </g>
+  <g opacity=".48">
+    {trees.map(([x, height]) => <use href="#pine" transform={`translate(${x} ${56-height}) scale(${height/23})`} />)}
+    <path d="M0 52h19v1h15v1h20v1h37v1H0zM480 51h-12v1h-16v1h-15v1h-33v1h-24v1h100z" />
+  </g>
+</svg>
