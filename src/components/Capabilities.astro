@@ -36,7 +36,7 @@ import Icon from "./Icon.astro";
           <details class="disclosure cap-disclosure">
             <summary>
               <span><span class="cap-title">{group.title}</span><span class="cap-role">{group.role}</span></span>
-              <Icon name="plus" class="chev size-5 shrink-0 text-accent" />
+              <Icon name="plus" class="chev size-5 shrink-0" />
             </summary>
             <ul class="cap-items">
               {group.items.map((item) => (
@@ -69,7 +69,7 @@ import Icon from "./Icon.astro";
   .cap-evidence-intro p { margin-top: 1rem; max-width: 34ch; color: var(--text-dim); }
   .cap-disclosure + .cap-disclosure { border-top: 3px solid var(--line); }
   .cap-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 18px 12px; }
-  .cap-disclosure summary:hover { color: var(--ink); background: var(--text); }
+  @media (hover: hover) { .cap-disclosure summary:hover { color: var(--ink); background: var(--text); } }
   .cap-title { display: block; font: 1.75rem/1 var(--font-display); }
   .cap-role { display: block; margin-top: .4rem; opacity: .86; }
   .cap-items { display: grid; gap: 1.75rem 2rem; padding: 14px 12px 32px; }

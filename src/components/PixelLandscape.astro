@@ -10,7 +10,8 @@ const { home } = Astro.props;
 </script>
 
 <style>
-  .pixel-world { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  canvas { display: block; height: auto; max-width: none; image-rendering: pixelated; }
+  /* 100vh is the height with mobile toolbars hidden; the ground stays on the visible bottom edge. */
+  .pixel-world { position: fixed; inset: auto 0 0; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; }
+  canvas { position: absolute; bottom: 0; display: block; height: auto; max-width: none; image-rendering: pixelated; }
   @media print, (forced-colors: active) { .pixel-world { display: none; } }
 </style>

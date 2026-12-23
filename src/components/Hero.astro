@@ -79,6 +79,8 @@ import { person } from "../data/site";
   const ctx = canvas.getContext("2d")!;
   const notice = arcade.querySelector<HTMLElement>(".notice")!;
   const CELL = 8;
+  const touch = matchMedia("(hover: none)").matches;
+  const press = touch ? "Tap" : "Press Enter or tap";
   const turns: Record<string, Point> = {
     ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 }, KeyS: { x: 0, y: 1 },
     ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, KeyD: { x: 1, y: 0 },
@@ -123,7 +125,7 @@ import { person } from "../data/site";
       try { localStorage.setItem("snake", String(best)); } catch { /* The score lasts for this visit. */ }
     }
     paint();
-    if (game.over) halt(`Game over. You scored ${score()}. Press Enter or tap to play again.`);
+    if (game.over) halt(`Game over. You scored ${score()}. ${press} to play again.`);
     else timer = window.setTimeout(loop, Math.max(70, 150 - score() * 3));
   }
   function resume() {
@@ -151,10 +153,12 @@ import { person } from "../data/site";
     game = newGame(game.cols, game.rows);
     paint();
     canvas.focus({ preventScroll: true });
-    resume();
+    // A thumb needs time to reach the board, so touch play waits for the first tap or swipe.
+    if (touch) halt("Swipe to steer. Tap to start.");
+    else resume();
   });
   arcade.querySelector(".quit")!.addEventListener("click", quit);
-  canvas.addEventListener("blur", () => { if (timer) halt("Paused. Press Enter or tap to keep playing."); });
+  canvas.addEventListener("blur", () => { if (timer) halt(`Paused. ${press} to keep playing.`); });
   canvas.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.code === "Escape") quit();
@@ -198,7 +202,7 @@ import { person } from "../data/site";
   .arcade-bar { display: flex; align-items: center; gap: 22px; padding: 6px 12px; border-top: 3px solid var(--text); }
   .arcade-bar b { display: inline-block; min-width: 1.4em; font-weight: 400; }
   .quit { margin-left: auto; min-height: 40px; padding: 0 12px; }
-  .quit:hover { color: var(--ink); background: var(--text); }
+  @media (hover: hover) { .quit:hover { color: var(--ink); background: var(--text); } }
   @media (max-width: 700px) {
     .computer { width: min(86%, 340px); }
   }

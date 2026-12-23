@@ -13,7 +13,7 @@ import { faqs } from "../data/site";
     <div class="faq-list">
       {faqs.map((faq, i) => (
         <details class="disclosure faq-item" open={i === 0}>
-          <summary><span>{faq.question}</span><Icon name="plus" class="chev size-5 shrink-0 text-accent" /></summary>
+          <summary><span>{faq.question}</span><Icon name="plus" class="chev size-5 shrink-0" /></summary>
           <p>{faq.answer}</p>
         </details>
       ))}
@@ -26,7 +26,7 @@ import { faqs } from "../data/site";
   .faq-intro { margin-block: 1.5rem 1rem; max-width: 30ch; color: var(--text-dim); }
   .faq-item + .faq-item { border-top: 3px solid var(--line); }
   .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 18px 12px; }
-  .faq-item summary:hover { color: var(--ink); background: var(--text); }
+  @media (hover: hover) { .faq-item summary:hover { color: var(--ink); background: var(--text); } }
   .faq-item > p { padding: 4px 12px 28px; color: var(--text-dim); max-width: 68ch; }
   @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.65fr; gap: 5rem; } }
 </style>

@@ -35,12 +35,13 @@ import Sprite from "./Sprite.astro";
   /* Each agent peeks over the top of its own window. */
   .agent-stage { height: 90px; overflow: hidden; padding-left: 26px; }
   .agent-stage :global(.sprite) { transform: translateY(26px); transition: transform .24s steps(4); }
-  .agent-list a:is(:hover, :focus-visible) :global(.sprite) { transform: translateY(10px); }
+  .agent-list a:focus-visible :global(.sprite) { transform: translateY(10px); }
+  @media (hover: hover) { .agent-list a:hover :global(.sprite) { transform: translateY(10px); } }
   .agent-list img { aspect-ratio: 1.6; object-fit: cover; object-position: top; }
   .agent-list h3 { margin-block: 22px 12px; }
   .agent-list p { color: var(--text-dim); }
   .agent-go { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: auto; padding: 20px 10px 0 0; }
-  .agent-list a:hover .window-bar { color: var(--ink); background: var(--text); }
+  @media (hover: hover) { .agent-list a:hover .window-bar { color: var(--ink); background: var(--text); } }
   .agent-go :global(svg) { transition: transform .2s steps(3); }
-  .agent-list a:hover .agent-go :global(svg) { transform: translateX(8px); }
+  @media (hover: hover) { .agent-list a:hover .agent-go :global(svg) { transform: translateX(8px); } }
 </style>

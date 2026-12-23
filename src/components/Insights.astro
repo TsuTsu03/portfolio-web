@@ -35,8 +35,10 @@ const { entries } = Astro.props;
   .notes-title { font-size: 2.1rem; }
   .notes-summary { grid-column: 1; color: var(--text-dim); }
   .notes-arrow { grid-column: 2; grid-row: 1; }
-  .notes-link:is(:hover, :focus-visible) { background: var(--text); }
-  .notes-link:is(:hover, :focus-visible) > * { color: var(--ink); }
+  .notes-link:focus-visible { background: var(--text); }
+  @media (hover: hover) { .notes-link:hover { background: var(--text); } }
+  .notes-link:focus-visible > * { color: var(--ink); }
+  @media (hover: hover) { .notes-link:hover > * { color: var(--ink); } }
   @media (min-width: 1000px) {
     .notes-link { grid-template-columns: 1.1fr 1fr 20px; gap: 2.5rem; }
     .notes-summary { grid-column: 2; }

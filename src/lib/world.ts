@@ -20,7 +20,18 @@ function seeded(seed: number) {
 
 const FRAME = 90; // ms, so motion lands in visible steps
 const LAND = 84; // landscape height in art pixels
+const PEAK = 66; // the tallest summit in it
+const LOW = LAND - 13; // dropped this far, only a strip of ground is left
 const SPARE = 24; // extra width that lets layers slide without showing an edge
+
+/**
+ * How far the landscape has dropped below the bottom edge. It falls away as the
+ * page scrolls, returns at the end, and starts lower on a short screen, where
+ * only `room` art pixels are free under the opening copy.
+ */
+export function drop(scroll: number, end: number, room: number, pace: number) {
+  return Math.round(Math.max(0, Math.min(LOW, Math.max(scroll * pace, PEAK - room), (end - scroll) * pace)));
+}
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number };
 
@@ -29,10 +40,11 @@ export function startWorld(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d");
   if (!context) return;
   const ctx = context;
+  const stage = canvas.parentElement!;
   const home = canvas.hasAttribute("data-home");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let scale = 4, W = 0, H = 0, column = 0;
+  let scale = 4, W = 0, H = 0, column = 0, width = 0, height = 0;
   let tones = ["", "", "", ""];
   let layers: { image: HTMLCanvasElement; depth: number }[] = [];
   let moon: HTMLCanvasElement | undefined;
@@ -177,15 +189,17 @@ export function startWorld(canvas: HTMLCanvasElement) {
     const style = getComputedStyle(root);
     tones = ["--ink", "--tone-1", "--tone-2", "--text"].map((name) => style.getPropertyValue(name).trim());
     scale = innerWidth < 700 ? 3 : 4;
-    W = canvas.width = Math.ceil(innerWidth / scale);
-    H = canvas.height = Math.ceil(innerHeight / scale);
+    width = innerWidth;
+    height = stage.clientHeight;
+    W = canvas.width = Math.ceil(width / scale);
+    H = canvas.height = Math.ceil(height / scale);
     canvas.style.width = `${W * scale}px`;
     const gutter = Math.min(96, Math.max(20, innerWidth * 0.06));
     column = Math.min(innerWidth - gutter * 2, 1160) / 2 / scale + 4;
     layers = [{ image: mountains(), depth: 4 }, { image: hills(), depth: 9 }, { image: foreground(), depth: 16 }];
     moon = fullMoon(home ? 27 : 17);
     clouds = [[62, 3, 0.1, 0.012], [44, 8, 0.2, 0.02], [78, 14, 0.3, 0.008]].map(([width, seed, y, speed]) => ({
-      image: cloud(width, seed), x: seeded(seed)() * W, y: Math.round(y * H), speed,
+      image: cloud(width, seed), x: seeded(seed)() * W, y, speed,
     }));
     const random = seeded(3);
     stars = Array.from({ length: Math.round((W * H) / 520) }, () => ({ x: Math.floor(random() * W), y: Math.floor(random() * H), big: random() > 0.8, phase: Math.floor(random() * 60) }));
@@ -193,32 +207,35 @@ export function startWorld(canvas: HTMLCanvasElement) {
     dirty = true;
   }
 
-  /** How far the landscape has dropped below the bottom edge. */
-  function drop() {
-    const low = LAND - 13;
-    if (!home) return low;
-    const end = root.scrollHeight - innerHeight;
-    const pace = calm.matches ? 1 : 0.42;
-    return Math.round(Math.min(low, (Math.min(scrollY, Math.max(0, end - scrollY)) * pace) / scale));
+  /** The canvas hangs from the bottom edge, so its top can sit above the visible page. */
+  const artY = (y: number) => H - (innerHeight - y) / scale;
+
+  function fallen() {
+    if (!home) return LOW;
+    const copy = document.querySelector(".intro-actions")!.getBoundingClientRect().bottom + scrollY;
+    return drop(scrollY, root.scrollHeight - innerHeight, (innerHeight - copy) / scale, (calm.matches ? 1 : 0.42) / scale);
   }
 
   function moonSpot() {
     const machine = home && document.querySelector(".machine")?.getBoundingClientRect();
-    if (machine) return { x: (machine.right - machine.width * 0.16) / scale, y: (machine.top + machine.height * 0.18) / scale };
+    if (machine) return { x: (machine.right - machine.width * 0.16) / scale, y: artY(machine.top + machine.height * 0.18) };
     return { x: W - (W / 2 - column) * 0.4, y: H * 0.26 };
   }
 
   function draw() {
     ctx.fillStyle = tones[0];
     ctx.fillRect(0, 0, W, H);
-    const down = drop();
+    const down = fallen();
+    const spot = moonSpot();
+    // Phones have no open sky beside the copy, so clouds and meteors stay around the computer.
+    const phone = scale === 3;
     const lift = Math.round(scrollY * (calm.matches ? 0 : 0.03));
 
     for (const star of stars) {
       const y = (((star.y - lift) % H) + H) % H;
       const behindText = Math.abs(star.x - W / 2) < column;
       // Copy sits on a clear sky; narrow screens keep a few faint stars behind it.
-      if (behindText && (down > 20 || star.x < W / 2) && !(scale === 3 && star.big)) continue;
+      if (behindText && (down > 20 || star.x < W / 2) && !(phone && star.big)) continue;
       const beat = (tick + star.phase) % 60;
       const tone = behindText ? 1 : beat < 6 ? 3 : beat < 12 ? 2 : star.big ? 2 : 1;
       ctx.fillStyle = tones[tone];
@@ -232,21 +249,21 @@ export function startWorld(canvas: HTMLCanvasElement) {
 
     // Inner pages show the moon only where the margin can hold it clear of the text.
     if (moon && (home || W / 2 - column > 28)) {
-      const spot = moonSpot();
       ctx.drawImage(moon, Math.round(spot.x - moon.width / 2 - pointer), Math.round(spot.y - moon.height / 2));
     }
 
     for (const item of home ? clouds : []) {
       const span = W + item.image.width;
       const x = (item.x + tick * item.speed * 4) % span;
-      ctx.drawImage(item.image, Math.floor(x) - item.image.width, item.y - Math.round((scrollY * 0.6) / scale));
+      const y = phone ? spot.y - 20 + item.y * 60 : item.y * H - (scrollY * 0.6) / scale;
+      ctx.drawImage(item.image, Math.floor(x) - item.image.width, Math.round(y));
     }
 
     // One meteor at a time, on a long loop.
     const flight = tick % 130;
-    if (flight < 18) {
+    if (flight < 18 && (home || !phone)) {
       const lane = Math.floor(tick / 130) % 3;
-      const x = Math.round(W * [0.98, 0.3, 0.7][lane]) - flight * 5, y = Math.round(H * [0.12, 0.05, 0.3][lane]) + flight * 2;
+      const x = Math.round(W * [0.98, 0.3, 0.7][lane]) - flight * 5, y = Math.round(phone ? spot.y - 20 + lane * 8 : H * [0.12, 0.05, 0.3][lane]) + flight * 2;
       for (let i = 0; i < 9; i++) {
         ctx.fillStyle = tones[i < 2 ? 3 : i < 5 ? 2 : 1];
         ctx.fillRect(x + i * 3, y - Math.floor(i * 1.2), i < 2 ? 2 : 3, 1);
@@ -317,12 +334,9 @@ export function startWorld(canvas: HTMLCanvasElement) {
   build();
   draw();
   queue();
-  let width = innerWidth;
   addEventListener("resize", () => {
-    // Mobile browsers resize the viewport as their toolbars slide; only the height changes then.
-    if (innerWidth === width && Math.abs(innerHeight / scale - H) < 30) return;
-    width = innerWidth;
-    build();
+    // The stage is as tall as the largest viewport, so a sliding mobile toolbar never rebuilds it.
+    if (innerWidth !== width || stage.clientHeight !== height) build();
     redraw();
   });
   addEventListener("scroll", redraw, { passive: true });
@@ -340,7 +354,7 @@ export function startWorld(canvas: HTMLCanvasElement) {
   addEventListener("pointerdown", (event) => {
     if (!moving()) return;
     for (let i = 0; i < 14; i++) {
-      sparks.push({ x: event.clientX / scale, y: event.clientY / scale, vx: (Math.random() - 0.5) * 3, vy: -Math.random() * 2.2, life: 8 + Math.floor(Math.random() * 9) });
+      sparks.push({ x: event.clientX / scale, y: artY(event.clientY), vx: (Math.random() - 0.5) * 3, vy: -Math.random() * 2.2, life: 8 + Math.floor(Math.random() * 9) });
     }
   }, { passive: true });
 }

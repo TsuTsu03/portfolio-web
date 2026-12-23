@@ -54,7 +54,7 @@ const { entries } = Astro.props;
   .automation-media { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); margin-top: 28px; }
   .automation-media figure { min-width: 0; }
   .automation-media a { display: block; }
-  .automation-media a:hover .window-bar { color: var(--ink); background: var(--text); }
+  @media (hover: hover) { .automation-media a:hover .window-bar { color: var(--ink); background: var(--text); } }
   .automation-media img { aspect-ratio: 1.9; object-fit: cover; object-position: top left; }
   .automation-media figure:last-child img { object-fit: contain; object-position: center; background: var(--surface); }
   .automation-media figcaption { margin-top: 14px; color: var(--text-dim); }

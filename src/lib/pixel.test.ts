@@ -3,8 +3,25 @@ import { services } from "../data/site";
 import { agents } from "../data/agents";
 import { newGame, step, type Game } from "./snake";
 import { agentSprites, bitmapPath, den, forge, serviceIcons } from "./sprites";
+import { drop } from "./world";
 
 const right = { x: 1, y: 0 }, left = { x: -1, y: 0 }, up = { x: 0, y: -1 };
+
+describe("landscape", () => {
+  it("stands full height when the summits fit under the opening copy", () => {
+    expect(drop(0, 6000, 90, 0.14)).toBe(0);
+  });
+
+  it("starts lower on a short screen, so it never sits behind the copy", () => {
+    expect(drop(0, 6000, 34, 0.14)).toBe(32);
+    expect(drop(0, 6000, -40, 0.14)).toBe(71);
+  });
+
+  it("falls away while scrolling and returns at the end of the page", () => {
+    expect(drop(3000, 6000, 90, 0.14)).toBe(71);
+    expect(drop(6000, 6000, -40, 0.14)).toBe(0);
+  });
+});
 
 describe("snake", () => {
   const game: Game = { ...newGame(20, 15), food: { x: 6, y: 7 } };

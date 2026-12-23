@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
   .footer-name > span { display: block; color: var(--text-faint); font: 1rem/1.4 var(--font-sans); }
   .footer-nav { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
   .footer-nav a { padding-inline: 8px; color: var(--text-dim); }
-  .footer-nav a:hover { color: var(--ink); background: var(--text); }
-  .footer-colophon a { text-decoration: underline; }
+  @media (hover: hover) { .footer-nav a:hover { color: var(--ink); background: var(--text); } }
+  .footer-colophon a { display: inline; padding-block: 12px; text-decoration: underline; }
   .footer-colophon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; margin-top: 1.5rem; font-size: .9375rem; color: var(--text-faint); }
 </style>
