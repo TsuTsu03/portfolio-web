@@ -41,7 +41,6 @@ const jsonLd = [
           <li class="text-text" aria-current="page">Insights</li>
         </ol>
       </nav>
-      <p class="meta mb-5">Engineering notes</p>
       <h1 class="display max-w-[17ch] text-[clamp(2.75rem,7vw,5.75rem)]">
         Decisions behind the systems.
       </h1>
@@ -52,16 +51,15 @@ const jsonLd = [
 
     <ol class="shell mt-16 border-t border-line">
       {
-        entries.map((entry, index) => (
+        entries.map((entry) => (
           <li>
             <a
               href={`/insights/${entry.id}`}
-              class="group grid gap-5 border-b border-line py-8 md:grid-cols-[5rem_1fr_auto] md:items-start"
+              class="group grid gap-5 border-b border-line py-8 md:grid-cols-[1fr_auto] md:items-start"
             >
-              <span class="meta">{String(index + 1).padStart(2, "0")}</span>
               <span>
                 <span class="meta mb-3 block">{entry.data.topic}</span>
-                <span class="display-tight block text-[clamp(1.5rem,3vw,2.25rem)] transition-colors group-hover:text-accent">
+                <span class="display-tight block text-[clamp(1.9rem,3vw,2.6rem)] transition-colors group-hover:text-accent">
                   {entry.data.title}
                 </span>
                 <span class="mt-4 block max-w-[64ch] leading-relaxed text-text-dim">
@@ -70,7 +68,7 @@ const jsonLd = [
               </span>
               <span class="meta inline-flex items-center gap-2 md:mt-8">
                 Read
-                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                <Icon name="arrow-right" class="size-5" />
               </span>
             </a>
           </li>

@@ -5,37 +5,37 @@ import Icon from "./Icon.astro";
 interface Props { entries: CollectionEntry<"work">[] }
 const { entries } = Astro.props;
 const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["live", "Live"], ["source", "Source"]];
+const limit = 6;
 ---
-<section id="work" class="rule-top gallery" aria-labelledby="work-heading">
+<section id="work" class="section gallery" aria-labelledby="work-heading">
   <div class="shell">
     <div class="gallery-bar">
-      <h2 id="work-heading" class="display">
-        <svg width="34" height="30" viewBox="0 0 17 15" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M0 1h6v1h2v1h8v2H2v1h15v8H0zM2 3v1h4V3zM2 8v4h13V8z" />
-        </svg>Selected work
-      </h2>
+      <h2 id="work-heading" class="display">Selected work</h2>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
         {filters.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id === "all"}>{label}</button>)}
       </div>
     </div>
     <div id="mobile"></div>
     <p class="sr-only" role="status"></p>
-    <ul class="projects">
-      {entries.map(({id,data}) => (
-        <li data-kind={data.category === "Mobile" ? "mobile" : "web"} data-live={data.status === "Deployed"} data-source={Boolean(data.repositoryUrl)}>
+    {/* Wide screens read this as a menu with one open preview, narrow screens as a stack of cards. */}
+    <ul class="picker">
+      {entries.map(({id,data}, index) => (
+        <li data-kind={data.category === "Mobile" ? "mobile" : "web"} data-live={data.status === "Deployed"} data-source={Boolean(data.repositoryUrl)} data-active={index === 0 || undefined} class:list={{ extra: index >= limit }}>
           <a href={`/work/${id}`}>
-            <div class="project-shot">
-              <div class="window"><span aria-hidden="true"></span>{data.category === "Mobile" ? "Mobile" : "Web"} / {data.category === "Mobile" ? data.sector : data.category}</div>
-              <Image src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024]} sizes="(min-width: 1024px) 380px, (min-width: 680px) 46vw, 92vw" loading="lazy" format="webp" />
+            <div class="pick"><Icon name="play" class="pick-cursor" /><h3>{data.shortTitle}</h3><span class="pick-kind">{data.category === "Mobile" ? data.sector : data.category}</span></div>
+            <div class="preview">
+              <div class="window">
+                <div class="window-bar">{data.category === "Mobile" ? "Mobile" : "Web"} / {data.category === "Mobile" ? data.sector : data.category}</div>
+                <Image src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024, 1400]} sizes="(min-width: 1000px) 690px, 92vw" loading="lazy" format="webp" />
+              </div>
+              <p class="preview-summary">{data.summary}</p>
+              <p class="project-info">{data.status} · {data.technologies.slice(0,3).join(" / ")}</p>
             </div>
-            <h3>{data.shortTitle}<Icon name="arrow-up-right" class="size-6 shrink-0" /></h3>
-            <p>{data.summary}</p>
-            <div class="project-info">{data.status} · {data.technologies.slice(0,2).join(" / ")}</div>
           </a>
         </li>
       ))}
     </ul>
-    <button class="btn btn-ghost more" type="button" hidden>Show all projects</button>
+    <button class="btn btn-ghost more" type="button" hidden>Show all {entries.length} projects</button>
   </div>
 </section>
 
@@ -43,31 +43,63 @@ const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["live", 
   const gallery = document.querySelector<HTMLElement>(".gallery")!;
   const filters = gallery.querySelector<HTMLElement>(".filters")!;
   const buttons = filters.querySelectorAll<HTMLButtonElement>("button");
-  const projects = Array.from(gallery.querySelectorAll<HTMLElement>("[data-kind]"));
+  const picker = gallery.querySelector<HTMLElement>(".picker")!;
+  const projects = Array.from(picker.querySelectorAll<HTMLElement>("[data-kind]"));
   const more = gallery.querySelector<HTMLButtonElement>(".more")!;
   const status = gallery.querySelector<HTMLElement>("[role=status]")!;
-  const limit = 6;
+
+  function activate(project: HTMLElement) {
+    if ("active" in project.dataset) return;
+    for (const other of projects) {
+      // The last preview stays underneath while the next one dissolves in.
+      if ("active" in other.dataset) other.dataset.last = "";
+      else delete other.dataset.last;
+      delete other.dataset.active;
+    }
+    delete project.dataset.last;
+    project.dataset.active = "";
+  }
+  let intent = 0;
+  for (const project of projects) {
+    // A short pause lets the pointer cross other rows on its way to the preview.
+    project.addEventListener("pointerenter", (event) => {
+      clearTimeout(intent);
+      if (event.pointerType === "mouse") intent = window.setTimeout(() => activate(project), 70);
+    });
+    project.addEventListener("focusin", () => activate(project));
+  }
+  picker.addEventListener("pointerleave", () => clearTimeout(intent));
+  picker.addEventListener("keydown", (event) => {
+    const move = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+    if (!move) return;
+    const links = projects.filter((project) => project.offsetParent).map((project) => project.querySelector("a")!);
+    const next = links[links.indexOf(document.activeElement as HTMLAnchorElement) + move];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+  });
+
   function select(filter: string) {
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
-    let count = 0;
-    for (const project of projects) {
+    const shown = projects.filter((project) => {
       const match = filter === "all" || project.dataset.kind === filter || project.dataset[filter] === "true";
-      if (match) count++;
-      project.hidden = !match || (filter === "all" && count > limit);
-    }
-    more.hidden = filter !== "all" || count <= limit;
-    more.textContent = "Show all " + count + " projects";
-    status.textContent = (more.hidden ? count : limit + " of " + count) + " projects";
+      project.hidden = !match;
+      return match;
+    });
+    // Narrow screens hold back the extras until they are asked for.
+    picker.dataset.all = String(filter !== "all");
+    more.hidden = filter !== "all";
+    status.textContent = shown.length + " projects";
+    if (shown[0] && !shown.some((project) => "active" in project.dataset)) activate(shown[0]);
   }
   buttons.forEach(button => button.addEventListener("click", () => {
     select(button.dataset.filter!);
     if (location.hash === "#mobile") history.replaceState(null, "", "#work");
   }));
   more.addEventListener("click", () => {
-    projects.forEach(project => project.hidden = false);
+    picker.dataset.all = "true";
     more.hidden = true;
-    status.textContent = projects.length + " projects";
-    projects[limit]?.querySelector("a")?.focus();
+    picker.querySelector<HTMLAnchorElement>(".extra a")?.focus();
   });
   function followLink() {
     if (location.hash === "#mobile") select("mobile");
@@ -78,3 +110,48 @@ const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["live", 
   followLink();
   window.addEventListener("hashchange", followLink);
 </script>
+
+<style>
+  .picker { margin-top: clamp(28px, 4vw, 52px); }
+  .pick { display: flex; align-items: center; gap: 12px; }
+  .pick h3 { font: 2rem/1 var(--font-display); }
+  .pick-kind { margin-left: auto; font-size: .875rem; color: var(--text-faint); }
+  .preview-summary { margin-top: 16px; color: var(--text-dim); }
+  .project-info { margin-top: 10px; }
+  .window img { aspect-ratio: 1.7; object-fit: cover; object-position: top; }
+  .more { display: flex; margin: 36px auto 0; }
+
+  @media (min-width: 1000px) {
+    .picker { position: relative; min-height: 640px; }
+    .picker li { width: 36%; }
+    .picker a { display: block; }
+    .picker a:focus-visible { outline: 0; }
+    .picker a:focus-visible .pick { outline: 3px solid var(--text); outline-offset: 3px; }
+    .pick { height: 46px; padding-inline: 12px; }
+    .pick :global(.pick-cursor) { width: 20px; height: 20px; margin-left: -8px; opacity: 0; }
+    .picker [data-active] .pick { color: var(--ink); background: var(--text); }
+    .picker [data-active] .pick-kind { color: inherit; }
+    .picker [data-active] :global(.pick-cursor) { opacity: 1; }
+    .preview { position: absolute; top: 0; right: 0; width: 60%; visibility: hidden; }
+    .picker :is([data-active], [data-last]) .preview { visibility: visible; }
+    .picker [data-last] .preview-summary, .picker [data-last] .project-info { visibility: hidden; }
+    .picker [data-active] .preview { z-index: 1; }
+    .picker [data-active] .window { animation: dissolve .32s step-end; mask-size: 24px; }
+    .more { display: none; }
+  }
+  @media (max-width: 999.9px) {
+    .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 44px 28px; }
+    .picker[data-all="false"] .extra { display: none; }
+    .picker a { display: flex; flex-direction: column; }
+    .pick { order: 1; margin-top: 14px; }
+    .pick :global(.pick-cursor) { display: none; }
+    .preview { display: contents; }
+    .preview-summary { order: 2; margin-top: 6px; }
+    .project-info { order: 3; }
+    .pick h3 { font-size: 2.2rem; }
+  }
+  @media (max-width: 700px) {
+    .filters { width: 100%; justify-content: space-between; }
+    .filters button { padding: 0 2.4vw; }
+  }
+</style>

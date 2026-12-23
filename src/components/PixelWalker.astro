@@ -1,0 +1,62 @@
+---
+import Sprite from "./Sprite.astro";
+import { den } from "../lib/sprites";
+---
+{/* Den walks the bottom edge as the page scrolls. A click makes him jump. */}
+<div class="walk" aria-hidden="true" hidden>
+  <div class="walk-done"></div>
+  <Sprite class="walker cut" frames={[den.idle, den.stepA, den.stepB, den.jump]} scale={2} />
+</div>
+
+<script>
+  const walk = document.querySelector<HTMLElement>(".walk")!;
+  const walker = walk.querySelector<SVGSVGElement>(".walker")!;
+  const done = walk.querySelector<HTMLElement>(".walk-done")!;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let last = scrollY, stand = 0, queued = false;
+
+  function update() {
+    queued = false;
+    const end = document.documentElement.scrollHeight - innerHeight;
+    const progress = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
+    const x = Math.round((progress * (innerWidth - 60)) / 2) * 2 + 12;
+    walk.style.setProperty("--x", `${x}px`);
+    done.style.width = `${x + 18}px`;
+    if (scrollY === last) return;
+    walk.dataset.facing = scrollY < last ? "left" : "right";
+    last = scrollY;
+    if (calm.matches) return;
+    // One stride for every 26 pixels scrolled.
+    walk.dataset.step = Math.floor(scrollY / 26) % 2 ? "a" : "b";
+    clearTimeout(stand);
+    stand = window.setTimeout(() => delete walk.dataset.step, 140);
+  }
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  walker.addEventListener("click", () => {
+    if (calm.matches || walk.dataset.step === "jump") return;
+    clearTimeout(stand);
+    walk.dataset.step = "jump";
+    walker.animate({ translate: ["0 0", "0 -34px", "0 -46px", "0 -34px", "0 0"] }, { duration: 460, easing: "steps(10)" })
+      .onfinish = () => delete walk.dataset.step;
+  });
+  walk.hidden = false;
+  update();
+</script>
+
+<style>
+  .walk { position: fixed; inset: auto 0 0; z-index: 40; height: 8px; background: repeating-linear-gradient(90deg, var(--tone-1) 0 6px, transparent 6px 8px), var(--ink); box-shadow: 0 -3px var(--ink); pointer-events: none; }
+  .walk-done { height: 100%; background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 8px), var(--ink); }
+  .walk :global(.walker) { position: absolute; left: var(--x, 12px); bottom: 8px; pointer-events: auto; cursor: inherit; }
+  [data-facing="left"] :global(.walker) { transform: scaleX(-1); }
+  .walk[data-step] :global(.walker g) { opacity: 0; }
+  .walk[data-step="a"] :global(.walker g:nth-of-type(2)),
+  .walk[data-step="b"] :global(.walker g:nth-of-type(3)),
+  .walk[data-step="jump"] :global(.walker g:nth-of-type(4)) { opacity: 1; }
+  @media print { .walk { display: none; } }
+</style>

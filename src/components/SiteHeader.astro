@@ -18,7 +18,7 @@ const links = [
       {links.map(([text, href]) => <a href={href} aria-current={path === href ? "page" : undefined}>{text}</a>)}
     </nav>
     <div class="actions">
-      <button type="button" class="motion-toggle" hidden aria-label="Pause background animation">
+      <button type="button" class="motion-toggle" hidden aria-label="Pause animations">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" fill="currentColor">
           <path class="pause" d="M3 1h2v10H3zM7 1h2v10H7z" />
           <path class="play" d="M3 1h2v1h2v2h2v1h2v2H9v1H7v2H5v1H3z" />
@@ -56,7 +56,7 @@ const links = [
   const motion = document.querySelector<HTMLButtonElement>(".motion-toggle")!;
   function setSky(paused: boolean) {
     root.dataset.sky = paused ? "paused" : "running";
-    motion.title = paused ? "Resume background animation" : "Pause background animation";
+    motion.title = paused ? "Resume animations" : "Pause animations";
     motion.setAttribute("aria-label", motion.title);
   }
   let paused = false;
@@ -77,9 +77,14 @@ const links = [
   }
   syncTheme();
   toggle.hidden = false;
-  toggle.addEventListener("click", () => {
+  function switchTheme() {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     try { localStorage.setItem("theme", root.dataset.theme); } catch { /* Storage is optional. */ }
     syncTheme();
+  }
+  toggle.addEventListener("click", () => {
+    // The new theme dissolves in through the dither pattern where that is supported.
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(switchTheme);
+    else switchTheme();
   });
 </script>

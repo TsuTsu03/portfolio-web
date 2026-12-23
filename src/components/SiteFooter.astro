@@ -19,16 +19,16 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem 1.5rem; }
+  .site-footer { padding-block: 3rem 5.5rem; background: var(--ink); box-shadow: 0 -3px var(--text); }
+  /* The home page ends on the open landscape. */
+  :global(body:has(.walk)) .site-footer { padding-block: 32px 360px; background: none; box-shadow: none; }
   .footer-main { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; }
   .footer-signature { display: inline-flex; align-items: center; gap: 1.1rem; }
-  .footer-signature > span:first-child { font-family: var(--font-display); font-size: 2.5rem; font-weight: 750; letter-spacing: -.08em; line-height: 1; }
-
-  .footer-name { font-size: .85rem; font-weight: 550; }
-  .footer-name > span { display: block; margin-top: .25rem; color: var(--text-dim); font-size: .7rem; font-weight: 400; }
-  .footer-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
-  .footer-nav a { color: var(--text-dim); font-size: .75rem; transition: color 180ms ease; }
-  .footer-nav a:hover { color: var(--accent); }
-  .footer-colophon a { color: var(--text-dim); text-decoration: underline; }
-  .footer-colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .65rem; color: var(--text-faint); }
+  .footer-name { font: 1.7rem/1 var(--font-display); }
+  .footer-name > span { display: block; color: var(--text-faint); font: 1rem/1.4 var(--font-sans); }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+  .footer-nav a { padding-inline: 8px; color: var(--text-dim); }
+  .footer-nav a:hover { color: var(--ink); background: var(--text); }
+  .footer-colophon a { text-decoration: underline; }
+  .footer-colophon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; margin-top: 1.5rem; font-size: .9375rem; color: var(--text-faint); }
 </style>

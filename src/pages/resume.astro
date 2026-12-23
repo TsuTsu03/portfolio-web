@@ -57,7 +57,6 @@ const jsonLd = [
 
       <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div class="lg:col-span-8">
-          <p class="meta mb-5">Professional profile</p>
           <h1 class="display text-[clamp(3rem,8vw,6.5rem)]">{person.name}</h1>
           <p class="mt-6 text-xl leading-relaxed text-text">
             {profileRoles.join(" · ")}
@@ -90,7 +89,7 @@ const jsonLd = [
 
       <div class="resume-actions resume-screen-only mt-9 flex flex-wrap gap-3">
         <a class="btn btn-primary" href={`mailto:${person.email}`}>
-          <Icon name="mail" class="h-4 w-4" />
+          <Icon name="mail" class="size-5" />
           Email {person.shortName}
         </a>
         <a class="btn btn-ghost" href={resumePdfUrl}>View résumé (PDF)</a>
@@ -101,14 +100,13 @@ const jsonLd = [
     <div class="shell mt-14 grid gap-12 border-t border-line pt-12 lg:grid-cols-12 lg:gap-16">
       <div class="space-y-12 lg:col-span-8">
         <section aria-labelledby="experience-heading">
-          <p class="meta mb-3">Experience</p>
-          <h2 id="experience-heading" class="display-tight text-3xl">Where I have worked</h2>
+          <h2 id="experience-heading" class="display-tight text-5xl/none">Where I have worked</h2>
           <ol class="mt-7 border-t border-line">
             {
               experience.map((role) => (
                 <li class="border-b border-line py-6">
                   <div class="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 class="display-tight text-xl">{role.title}</h3>
+                    <h3 class="display-tight text-3xl/none">{role.title}</h3>
                     <span class="meta">{role.period}</span>
                   </div>
                   <p class="mt-1 text-sm text-text">{role.organization}</p>
@@ -122,14 +120,13 @@ const jsonLd = [
         </section>
 
         <section aria-labelledby="work-heading">
-          <p class="meta mb-3">Selected work</p>
-          <h2 id="work-heading" class="display-tight text-3xl">Systems I have built</h2>
+          <h2 id="work-heading" class="display-tight text-5xl/none">Systems I have built</h2>
           <ol class="mt-7 border-t border-line">
             {
               selected.map((entry) => (
                 <li class="border-b border-line py-6">
                   <div class="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 class="display-tight text-xl">{entry.data.shortTitle}</h3>
+                    <h3 class="display-tight text-3xl/none">{entry.data.shortTitle}</h3>
                     <span class="meta">{entry.data.sector} · {entry.data.category === "Mobile" ? "Android and iOS" : entry.data.category}</span>
                   </div>
                   <p class="mt-3 max-w-[65ch] leading-relaxed text-text-dim">{entry.data.summary}</p>
@@ -146,8 +143,7 @@ const jsonLd = [
         </section>
 
         <section aria-labelledby="service-heading">
-          <p class="meta mb-3">Scope</p>
-          <h2 id="service-heading" class="display-tight text-3xl">Work I can own</h2>
+          <h2 id="service-heading" class="display-tight text-5xl/none">Work I can own</h2>
           <ul class="mt-7 grid gap-5 sm:grid-cols-2">
             {
               services.map((service) => (
@@ -163,8 +159,7 @@ const jsonLd = [
 
       <aside class="space-y-10 lg:col-span-4">
         <section aria-labelledby="skills-heading" class="plate p-6 lg:p-8">
-          <p class="meta mb-3">Key competencies</p>
-          <h2 id="skills-heading" class="display-tight text-xl">Skills</h2>
+          <h2 id="skills-heading" class="display-tight text-3xl/none">Skills</h2>
           <dl class="mt-5 space-y-4">
             {
               skillGroups.map((group) => (
@@ -178,15 +173,13 @@ const jsonLd = [
         </section>
 
         <section aria-labelledby="education-heading">
-          <p class="meta mb-3">Education</p>
-          <h2 id="education-heading" class="display-tight text-xl">Degree</h2>
+          <h2 id="education-heading" class="display-tight text-3xl/none">Degree</h2>
           <p class="mt-5 text-sm font-medium text-text">{education.degree}</p>
           <p class="mt-1 text-sm text-text-dim">{education.school} · {education.period}</p>
         </section>
 
         <section aria-labelledby="cert-heading">
-          <p class="meta mb-3">Certifications</p>
-          <h2 id="cert-heading" class="display-tight text-xl">Credentials</h2>
+          <h2 id="cert-heading" class="display-tight text-3xl/none">Credentials</h2>
           <ul class="mt-5 space-y-4">
             {
               certifications.map((cert) => (
@@ -200,8 +193,7 @@ const jsonLd = [
         </section>
 
         <section aria-labelledby="contact-heading">
-          <p class="meta mb-3">Direct contact</p>
-          <h2 id="contact-heading" class="display-tight text-xl">Profiles and contact</h2>
+          <h2 id="contact-heading" class="display-tight text-3xl/none">Profiles and contact</h2>
           <ul class="mt-5 space-y-3 text-sm">
             <li><a class="link" href={`mailto:${person.email}`}>{person.email}</a></li>
             <li><a class="link" href={`tel:${person.phoneE164}`}>{person.phone}</a></li>

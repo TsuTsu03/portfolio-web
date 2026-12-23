@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
 import { agents, type Agent } from "../../data/agents";
 import { person, SITE_UPDATED, SITE_URL } from "../../data/site";
 
@@ -33,7 +34,7 @@ const jsonLd = [
         <p class="meta text-accent">{agent.role}</p>
         <h1 class="display mt-4 text-[clamp(2.7rem,7vw,5.5rem)]">{agent.name}</h1>
         <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-text-dim">{agent.summary}</p>
-        <a href="#demo" class="btn btn-primary mt-8">Use the interface <span aria-hidden="true">↓</span></a>
+        <a href="#demo" class="btn btn-primary mt-8">Use the interface <Icon name="arrow-right" class="rotate-90" /></a>
       </div>
       <div class="border-l-2 border-accent pl-6">
         <p class="meta text-accent">Project</p>
@@ -45,10 +46,10 @@ const jsonLd = [
 
     <section class="mt-12 sm:mt-16" aria-labelledby="screens-heading">
       <div class="flex flex-wrap items-end justify-between gap-3">
-        <div><p class="meta text-accent">The screens</p><h2 id="screens-heading" class="display-tight mt-3 text-[clamp(1.8rem,4vw,3rem)]">Inside {agent.name}</h2></div>
+        <div><h2 id="screens-heading" class="display-tight text-[clamp(1.8rem,4vw,3rem)]">Inside {agent.name}</h2></div>
         <p class="meta text-text-dim">Project interface / public sample data</p>
       </div>
-      <div class="mt-7 grid gap-4 lg:grid-cols-[1.55fr_0.85fr]">
+      <div class="mt-7 grid items-start gap-4 lg:grid-cols-[1.55fr_0.85fr]">
         <a href={agent.screenshot} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-line-strong bg-surface" aria-label={`Open ${agent.name} primary interface screenshot`}>
           <img src={agent.screenshot} alt={agent.screenshotAlt} class="aspect-[16/10] w-full object-cover object-top" loading="eager" />
         </a>
@@ -60,8 +61,8 @@ const jsonLd = [
 
     <section id="demo" class="mt-16 scroll-mt-24 border-t border-line-strong pt-10 sm:mt-20" aria-labelledby="demo-heading">
       <div class="flex flex-wrap items-end justify-between gap-5">
-        <div><p class="meta text-accent">Interactive demo</p><h2 id="demo-heading" class="display-tight mt-3 text-[clamp(1.8rem,4vw,3rem)]">Work in {agent.name}'s interface</h2></div>
-        <a href={agent.demoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open full screen <span aria-hidden="true">↗</span></a>
+        <div><h2 id="demo-heading" class="display-tight text-[clamp(1.8rem,4vw,3rem)]">Work in {agent.name}'s interface</h2></div>
+        <a href={agent.demoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open full screen <Icon name="arrow-up-right" /></a>
       </div>
       <p class="mt-5 max-w-[80ch] text-text-dim">{agent.demo}</p>
       <div class="mt-7 overflow-hidden border border-line-strong bg-surface">
@@ -71,7 +72,7 @@ const jsonLd = [
     </section>
 
     <section class="mt-16 border-t border-line-strong pt-9" aria-labelledby="capabilities-heading">
-      <h2 id="capabilities-heading" class="display-tight text-2xl">What the project demonstrates</h2>
+      <h2 id="capabilities-heading" class="display-tight text-4xl/none">What the project demonstrates</h2>
       <ul class="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
         {agent.capabilities.map((capability) => <li class="bg-ink p-5 text-sm text-text">{capability}</li>)}
       </ul>

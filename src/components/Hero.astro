@@ -1,4 +1,5 @@
 ---
+import computer from "../assets/brand/computer.svg?raw";
 import Icon from "./Icon.astro";
 import { person } from "../data/site";
 ---
@@ -6,15 +7,199 @@ import { person } from "../data/site";
   <div class="shell intro">
     <div>
       <p class="availability"><span aria-hidden="true"></span>{person.availability}</p>
-      <h1 id="identity-heading">Den Jansen <br />Flores<span aria-hidden="true"></span></h1>
+      <h1 id="identity-heading">Den Jansen <br />Flores<span class="cursor" aria-hidden="true"></span></h1>
       <p class="intro-copy">Full-stack developer based in the {person.country}. I build web apps, mobile products, and AI automations.</p>
       <div class="intro-actions">
         <a href="#work" class="btn btn-primary">View work <Icon name="arrow-right" class="size-5 rotate-90" /></a>
         <a href="/resume" class="btn btn-ghost">Résumé <Icon name="arrow-up-right" class="size-5" /></a>
       </div>
     </div>
-    <div class="machine" aria-hidden="true">
-      <img src="/computer.png" width="196" height="156" fetchpriority="high" alt="" />
+    <div class="machine">
+      <button type="button" class="computer" aria-label="Poke the computer" set:html={computer} />
+      <button type="button" class="btn btn-ghost play-snake" hidden>Play Snake</button>
+      <div class="arcade window" hidden>
+        <div class="window-bar">Snake</div>
+        <div class="screen">
+          <canvas width="160" height="120" tabindex="0" role="application" aria-label="Snake. Steer with the arrow keys, W A S D or a swipe. Escape quits."></canvas>
+          <p class="notice" role="status"></p>
+        </div>
+        <div class="arcade-bar">
+          <span>Score <b class="score">0</b></span><span>Best <b class="best">0</b></span>
+          <button type="button" class="quit">Quit</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { newGame, step, type Point } from "../lib/snake";
+
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const computer = document.querySelector<HTMLButtonElement>(".computer")!;
+  const eyes = computer.querySelector<SVGPathElement>(".eyes")!;
+  const keys = computer.querySelectorAll<SVGRectElement>(".keys rect");
+  const alive = () => root.dataset.sky === "running" && !calm.matches;
+
+  let calmDown = 0;
+  function mood(name: string, ms: number) {
+    computer.dataset.mood = name;
+    clearTimeout(calmDown);
+    calmDown = window.setTimeout(() => delete computer.dataset.mood, ms);
+  }
+  setInterval(() => { if (alive() && !computer.dataset.mood) mood("blink", 140); }, 3700);
+
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !alive()) return;
+    const box = computer.getBoundingClientRect();
+    const reach = (distance: number, limit: number) => Math.round(Math.max(-1, Math.min(1, distance / 320)) * limit);
+    const x = reach(event.clientX - (box.left + box.width * 0.38), 4);
+    const y = reach(event.clientY - (box.top + box.height * 0.38), 3);
+    eyes.setAttribute("transform", `translate(${x} ${y})`);
+  }, { passive: true });
+
+  let pokes = 0;
+  computer.addEventListener("click", () => {
+    mood(++pokes % 3 === 0 ? "gasp" : "glee", 900);
+    if (alive()) computer.animate({ transform: ["none", "translateY(-14px)", "translateY(-20px)", "translateY(-8px)", "none"] }, { duration: 420, easing: "steps(8)" });
+  });
+
+  // Keys on the drawn keyboard go down with the visitor's own.
+  addEventListener("keydown", (event) => {
+    if (event.repeat) return;
+    const key = keys[(event.code.charCodeAt(event.code.length - 1) * 7 + event.code.length) % keys.length];
+    key.classList.add("down");
+    setTimeout(() => key.classList.remove("down"), 130);
+  });
+
+  const play = document.querySelector<HTMLButtonElement>(".play-snake")!;
+  const arcade = document.querySelector<HTMLElement>(".arcade")!;
+  const canvas = arcade.querySelector("canvas")!;
+  const ctx = canvas.getContext("2d")!;
+  const notice = arcade.querySelector<HTMLElement>(".notice")!;
+  const CELL = 8;
+  const turns: Record<string, Point> = {
+    ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 }, KeyS: { x: 0, y: 1 },
+    ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, KeyD: { x: 1, y: 0 },
+  };
+  let game = newGame(canvas.width / CELL, canvas.height / CELL);
+  let wanted: Point[] = [];
+  let timer = 0, best = 0;
+  try { best = Number(localStorage.getItem("snake")) || 0; } catch { /* Storage is optional. */ }
+
+  const score = () => game.snake.length - 3;
+  function paint() {
+    const style = getComputedStyle(root);
+    const [ink, dark, light, paper] = ["--ink", "--tone-1", "--tone-2", "--text"].map((name) => style.getPropertyValue(name));
+    const box = (color: string, x: number, y: number, w: number, h: number) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+    box(ink, 0, 0, canvas.width, canvas.height);
+    for (let y = 0; y < game.rows; y++) for (let x = y % 2; x < game.cols; x += 2) box(dark, x * CELL + 3, y * CELL + 3, 1, 1);
+    const { x: fx, y: fy } = game.food;
+    box(light, fx * CELL + 4, fy * CELL, 2, 2);
+    box(paper, fx * CELL + 1, fy * CELL + 2, 6, 5);
+    box(paper, fx * CELL + 2, fy * CELL + 7, 4, 1);
+    box(dark, fx * CELL + 2, fy * CELL + 3, 1, 2);
+    game.snake.forEach((part, i) => {
+      const x = part.x * CELL, y = part.y * CELL;
+      box(i % 2 ? light : paper, x, y, CELL - 1, CELL - 1);
+      if (i > 0) return;
+      const { x: dx, y: dy } = game.heading;
+      box(ink, x + 3 + dx * 2 - dy * 2, y + 3 + dy * 2 - dx * 2, 1, 1);
+      box(ink, x + 3 + dx * 2 + dy * 2, y + 3 + dy * 2 + dx * 2, 1, 1);
+    });
+    arcade.querySelector(".score")!.textContent = String(score());
+    arcade.querySelector(".best")!.textContent = String(best);
+  }
+  function halt(message: string) {
+    clearTimeout(timer);
+    timer = 0;
+    notice.textContent = message;
+  }
+  function loop() {
+    game = step(game, wanted.shift() ?? game.heading);
+    if (score() > best) {
+      best = score();
+      try { localStorage.setItem("snake", String(best)); } catch { /* The score lasts for this visit. */ }
+    }
+    paint();
+    if (game.over) halt(`Game over. You scored ${score()}. Press Enter or tap to play again.`);
+    else timer = window.setTimeout(loop, Math.max(70, 150 - score() * 3));
+  }
+  function resume() {
+    if (timer) return;
+    if (game.over) game = newGame(game.cols, game.rows);
+    wanted = [];
+    notice.textContent = "";
+    timer = window.setTimeout(loop, 250);
+  }
+  function quit() {
+    halt("");
+    arcade.hidden = true;
+    computer.hidden = play.hidden = false;
+    play.focus({ preventScroll: true });
+  }
+  function turn(point: Point) {
+    // Two queued turns are enough for a quick corner.
+    if (timer && wanted.length < 2) wanted.push(point);
+  }
+
+  play.hidden = false;
+  play.addEventListener("click", () => {
+    computer.hidden = play.hidden = true;
+    arcade.hidden = false;
+    game = newGame(game.cols, game.rows);
+    paint();
+    canvas.focus({ preventScroll: true });
+    resume();
+  });
+  arcade.querySelector(".quit")!.addEventListener("click", quit);
+  canvas.addEventListener("blur", () => { if (timer) halt("Paused. Press Enter or tap to keep playing."); });
+  canvas.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.code === "Escape") quit();
+    else if (event.code === "Enter" || event.code === "Space") resume();
+    else if (turns[event.code]) turn(turns[event.code]);
+    else return;
+    event.preventDefault();
+  });
+  let from: Point | undefined;
+  canvas.addEventListener("pointerdown", (event) => {
+    from = { x: event.clientX, y: event.clientY };
+    canvas.focus({ preventScroll: true });
+    resume();
+  });
+  addEventListener("pointerup", () => { from = undefined; });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!from) return;
+    const x = event.clientX - from.x, y = event.clientY - from.y;
+    if (Math.max(Math.abs(x), Math.abs(y)) < 22) return;
+    turn(Math.abs(x) > Math.abs(y) ? { x: Math.sign(x), y: 0 } : { x: 0, y: Math.sign(y) });
+    from = { x: event.clientX, y: event.clientY };
+  });
+  new MutationObserver(paint).observe(root, { attributeFilter: ["data-theme"] });
+</script>
+
+<style>
+  .machine { position: relative; display: grid; justify-items: center; gap: 14px; }
+  .computer { width: 100%; }
+  .computer :global(svg) { display: block; width: 100%; height: auto; }
+  .computer :global(.keys .down) { fill: #aaa; transform: translateY(1px); }
+  .computer[data-mood] :global(g[display]) { display: inline; }
+  .computer :global(:is(.blink, .glee, .gasp)) { display: none; }
+  .computer[data-mood] :global(.eyes), .computer[data-mood="gasp"] :global(.smile) { display: none; }
+  .computer[data-mood="blink"] :global(.blink), .computer[data-mood="glee"] :global(.glee), .computer[data-mood="gasp"] :global(.gasp) { display: inline; }
+  .arcade { width: min(100%, 492px); animation: dissolve .36s step-end; mask-size: 24px; }
+  .screen { position: relative; }
+  .screen canvas { display: block; width: 100%; image-rendering: pixelated; touch-action: none; }
+  .screen canvas:focus-visible { outline: 0; }
+  .notice { position: absolute; inset: 0; display: grid; place-content: center; padding: 12%; text-align: center; font: 1.9rem/.95 var(--font-display); background: var(--ink); pointer-events: none; }
+  .notice:empty { display: none; }
+  .arcade-bar { display: flex; align-items: center; gap: 22px; padding: 6px 12px; border-top: 3px solid var(--text); }
+  .arcade-bar b { display: inline-block; min-width: 1.4em; font-weight: 400; }
+  .quit { margin-left: auto; min-height: 40px; padding: 0 12px; }
+  .quit:hover { color: var(--ink); background: var(--text); }
+  @media (max-width: 700px) {
+    .computer { width: min(86%, 340px); }
+  }
+</style>

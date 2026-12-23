@@ -6,7 +6,7 @@ interface Props { entries: CollectionEntry<"work">[] }
 const { entries } = Astro.props;
 ---
 
-<section id="ai-automation" class="section rule-top" aria-labelledby="automation-heading">
+<section id="ai-automation" class="section paper" aria-labelledby="automation-heading">
   <div class="shell">
     <div class="section-heading-row">
       <h2 id="automation-heading" class="display">AI Automation</h2>
@@ -25,16 +25,19 @@ const { entries } = Astro.props;
           </div>
           <div class="automation-media">
             <figure>
-              <a href={`/work/${id}#app-screenshot`} aria-label={`View the full ${data.shortTitle} screenshot`}>
+              <a class="window" href={`/work/${id}#app-screenshot`} aria-label={`View the full ${data.shortTitle} screenshot`}>
+                <div class="window-bar">Live app</div>
                 <Picture src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024]} sizes="(min-width: 1000px) 34vw, 92vw" formats={["webp"]} loading="lazy" />
               </a>
-              <figcaption>Live app</figcaption>
+              <figcaption>What the app received</figcaption>
             </figure>
+            <div class="wire" aria-hidden="true"><i class="packet"></i><i class="packet"></i><i class="packet"></i></div>
             <figure>
-              <a href={`/work/${id}#workflow-proof`} aria-label={`View ${data.shortTitle} n8n workflow proof`}>
+              <a class="window" href={`/work/${id}#workflow-proof`} aria-label={`View ${data.shortTitle} n8n workflow proof`}>
+                <div class="window-bar">n8n run {data.automationEvidence.executionId}</div>
                 <Picture src={data.automationEvidence.screenshot} alt={`Successful n8n execution ${data.automationEvidence.executionId} for ${data.shortTitle}`} widths={[400, 720, 1024]} sizes="(min-width: 1000px) 34vw, 92vw" formats={["webp"]} loading="lazy" />
               </a>
-              <figcaption>n8n run {data.automationEvidence.executionId} <span>· {data.automationEvidence.outcome}</span></figcaption>
+              <figcaption>{data.automationEvidence.outcome}</figcaption>
             </figure>
           </div>
         </li>
@@ -44,24 +47,36 @@ const { entries } = Astro.props;
 </section>
 
 <style>
-  .automation-list { padding: 0; margin: 2rem 0 0; }
-  .automation-item { list-style: none; border-top: 1px solid var(--line-strong); padding: clamp(1.5rem, 4vw, 3rem) 0; }
-  .automation-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) auto; align-items: start; gap: 1rem 1.5rem; }
-  .automation-copy h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  .automation-list { display: grid; gap: clamp(56px, 7vw, 96px); margin-top: clamp(36px, 5vw, 64px); }
+  .automation-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; align-items: start; gap: 1rem 2rem; }
   .automation-copy p { color: var(--text-dim); max-width: 54ch; }
-  .automation-links { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .automation-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
-  .automation-media figure { min-width: 0; margin: 0; }
-  .automation-media a { display: block; border: 1px solid var(--line-strong); }
-  .automation-media a:hover { border-color: var(--accent); }
-  .automation-media img { display: block; width: 100%; aspect-ratio: 2.2; object-fit: contain; background: var(--ink-deep); }
-  .automation-media figcaption { margin-top: .55rem; font-size: .9rem; color: var(--text); }
-  .automation-media figcaption span { color: var(--text-dim); }
+  .automation-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .automation-media { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); margin-top: 28px; }
+  .automation-media figure { min-width: 0; }
+  .automation-media a { display: block; }
+  .automation-media a:hover .window-bar { color: var(--ink); background: var(--text); }
+  .automation-media img { aspect-ratio: 1.9; object-fit: cover; object-position: top left; }
+  .automation-media figure:last-child img { object-fit: contain; object-position: center; background: var(--surface); }
+  .automation-media figcaption { margin-top: 14px; color: var(--text-dim); }
+
+  /* Data leaves the app and arrives at the workflow. */
+  .wire { position: relative; height: 12px; align-self: center; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px) 0 50% / 100% 3px no-repeat; overflow: hidden; }
+  .packet { position: absolute; top: 0; left: 0; width: 12px; height: 12px; background: var(--text); }
+  .packet:nth-child(2) { translate: 30px 0; }
+  .packet:nth-child(3) { translate: 60px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:root[data-sky]) .packet { animation: travel 2.4s steps(16) infinite; }
+    :global(:root[data-sky]) .packet:nth-child(2) { translate: none; animation-delay: -.8s; }
+    :global(:root[data-sky]) .packet:nth-child(3) { translate: none; animation-delay: -1.6s; }
+  }
+  @keyframes travel { from { transform: translateX(-12px); } to { transform: translateX(84px); } }
+
   @media (max-width: 1000px) {
     .automation-copy { grid-template-columns: 1fr; }
-    .automation-media img { aspect-ratio: auto; }
   }
-  @media (max-width: 640px) {
-    .automation-media { grid-template-columns: 1fr; gap: 1rem; }
+  @media (max-width: 700px) {
+    .automation-media { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .automation-media figure { width: 100%; }
+    .wire { width: 84px; margin-block: 36px; rotate: 90deg; }
   }
 </style>

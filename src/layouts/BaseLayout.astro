@@ -1,10 +1,11 @@
 ---
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource/jersey-10";
+import "@fontsource/geist-pixel";
+import "../styles/dither.css";
 import "../styles/global.css";
 
-import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
-import instrumentLatin from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url";
+import textFont from "@fontsource/geist-pixel/files/geist-pixel-latin-400-normal.woff2?url";
 
 import PixelLandscape from "../components/PixelLandscape.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -107,7 +108,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <link rel="manifest" href="/site.webmanifest" />
     {/* Tints the browser chrome to match. Kept in sync by the toggle so the
         address bar does not stay black over a paper-coloured page. */}
-    <meta name="theme-color" content="#111111" data-theme-color />
+    <meta name="theme-color" content="#0b0b0b" data-theme-color />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${person.name} engineering insights`} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable portfolio summary" />
@@ -118,14 +119,8 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <link rel="me" href={person.linkedin} />
     <link rel="me" href={person.instagram} />
 
-    <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin="anonymous" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={instrumentLatin}
-      crossorigin="anonymous"
-    />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin="anonymous" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
@@ -164,7 +159,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <PixelLandscape />
+    <PixelLandscape home={path === "/"} />
     <SiteHeader path={path} />
 
     <main id="main" class:list={["relative", { "inner-page": path !== "/" }]}>

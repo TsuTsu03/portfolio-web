@@ -4,14 +4,17 @@ import portrait from "../assets/portrait/den-jansen-flores.png";
 import pixelPortrait from "../assets/portrait/den-pixel.png";
 import { person, profileRoles, BUSINESS_URL, resumePdfUrl } from "../data/site";
 ---
-<section id="about" class="section rule-top" aria-labelledby="about-heading">
+<section id="about" class="section" aria-labelledby="about-heading">
   <div class="shell bio">
-    <div class="portrait">
+    <div class="portrait window">
+      <div class="window-bar">Den.jpg</div>
+      <div class="portrait-stage">
       <Image src={portrait} alt={person.name} width={840} quality={90} loading="eager" />
       <button type="button" aria-label="Keep 8-bit portrait visible" aria-pressed="false" hidden>
         <Image src={pixelPortrait} alt="" width={840} quality={92} loading="lazy" />
         <span aria-hidden="true">8-bit</span>
       </button>
+      </div>
     </div>
     <div>
       <h2 class="display" id="about-heading">About me</h2>
@@ -26,13 +29,44 @@ import { person, profileRoles, BUSINESS_URL, resumePdfUrl } from "../data/site";
 </section>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>(".portrait button")!;
+  const title = document.querySelector<HTMLElement>(".portrait .window-bar")!;
+  const show = () => {
+    const on = "preview" in toggle.dataset || toggle.getAttribute("aria-pressed") === "true";
+    // Set on first use only, so the page never opens on a closing dissolve.
+    if (on || toggle.dataset.pixel) toggle.dataset.pixel = String(on);
+    title.textContent = on ? "Den.8bit" : "Den.jpg";
+  };
   toggle.hidden = false;
   toggle.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse") toggle.dataset.preview = "";
+    show();
   });
-  toggle.addEventListener("pointerleave", () => delete toggle.dataset.preview);
+  toggle.addEventListener("pointerleave", () => {
+    delete toggle.dataset.preview;
+    show();
+  });
   toggle.addEventListener("click", () => {
     delete toggle.dataset.preview;
     toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
+    show();
   });
 </script>
+
+<style>
+  .bio { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: clamp(28px, 7vw, 96px); }
+  .bio .prose-body, .bio .roles { margin-block: 26px; }
+  .portrait-stage { position: relative; }
+  .portrait img { aspect-ratio: 1; object-fit: cover; }
+  .portrait button { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portrait button:focus-visible { outline-offset: -6px; }
+  .portrait button img { opacity: 0; image-rendering: pixelated; mask-size: 32px; }
+  .portrait [data-pixel="true"] img { opacity: 1; animation: dissolve .44s step-end; }
+  .portrait [data-pixel="false"] img { animation: dissolve .44s step-end reverse, hold .44s; }
+  .portrait button span { position: absolute; bottom: 14px; left: 14px; padding: 4px 10px 6px; font-size: .875rem; color: #f6f6f2; background: #0b0b0b; box-shadow: 0 -2px #f6f6f2, 0 2px #f6f6f2, -2px 0 #f6f6f2, 2px 0 #f6f6f2; }
+  .portrait button[aria-pressed="true"] span { color: #0b0b0b; background: #f6f6f2; box-shadow: 0 -2px #0b0b0b, 0 2px #0b0b0b, -2px 0 #0b0b0b, 2px 0 #0b0b0b; }
+  @keyframes hold { from, to { opacity: 1; } }
+  @media (max-width: 700px) {
+    .bio { grid-template-columns: minmax(0, 1fr); }
+    .portrait { width: min(100% - 6px, 400px); }
+  }
+</style>

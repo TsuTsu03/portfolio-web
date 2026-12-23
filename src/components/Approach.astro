@@ -3,21 +3,18 @@ import { principles } from "../data/principles";
 import Icon from "./Icon.astro";
 ---
 
-<section id="approach" class="section rule-top" aria-labelledby="approach-heading">
+<section id="approach" class="section" aria-labelledby="approach-heading">
   <div class="shell method-grid">
     <header class="method-intro">
-      <p class="meta method-label">Process</p>
       <h2 id="approach-heading" class="display">How I work</h2>
       <p class="method-description">Understand the operation. Make the rules clear. Test what happens when things go wrong.</p>
-      <p class="meta method-note">Five principles behind the work</p>
     </header>
     <div class="method-list">
       {principles.map((principle, index) => (
         <details class="disclosure method-row" open={index === 0}>
           <summary>
-            <span class="meta method-number">{String(index + 1).padStart(2, "0")}</span>
             <span class="method-title">{principle.title}</span>
-            <Icon name="plus" class="chev h-4 w-4 shrink-0 text-accent" />
+            <Icon name="plus" class="chev size-5 shrink-0 text-accent" />
           </summary>
           <div class="method-detail">
             <p class="method-claim">{principle.claim}</p>
@@ -32,18 +29,13 @@ import Icon from "./Icon.astro";
 
 <style>
   .method-grid { display: grid; gap: 2.5rem; }
-  .method-label { color: var(--accent); margin-bottom: 1.75rem; }
-  .method-intro h2 { font-size: clamp(3rem, 6vw, 5rem); line-height: .98; }
-  .method-description { color: var(--text-dim); max-width: 32ch; margin-top: 1.5rem; line-height: 1.7; }
-  .method-note { margin-top: 2rem; }
-  .method-row { border-top: 1px solid var(--line); }
-  .method-row:last-child { border-bottom: 1px solid var(--line); }
-  .method-row summary { display: flex; align-items: center; gap: 1.25rem; padding-block: 1.4rem; }
-  .method-number { color: var(--accent); }
-  .method-title { flex: 1; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.25; }
-  .method-detail { padding: 0 0 1.5rem 2.4rem; color: var(--text-dim); font-size: .9rem; line-height: 1.7; }
+  .method-description { color: var(--text-dim); max-width: 34ch; margin-top: 1.5rem; }
+  .method-row + .method-row { border-top: 3px solid var(--line); }
+  .method-row summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 18px 12px; }
+  .method-row summary:hover { color: var(--ink); background: var(--text); }
+  .method-title { font: 1.9rem/1 var(--font-display); }
+  .method-detail { padding: 6px 12px 30px; color: var(--text-dim); max-width: 68ch; }
   .method-claim { color: var(--text); margin-bottom: .75rem; }
-  .method-evidence { border-left: 2px solid var(--accent-deep); padding-left: 1rem; margin-top: 1.25rem; font-size: .8rem; }
-  .method-evidence .meta { margin-bottom: .5rem; }
+  .method-evidence { margin-top: 1.25rem; padding: 14px 18px; background: var(--surface); }
   @media (min-width: 900px) { .method-grid { grid-template-columns: 1fr 1.65fr; gap: 5rem; } }
 </style>

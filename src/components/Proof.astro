@@ -18,15 +18,15 @@ const figures = [
 ];
 ---
 
-<section id="proof" class="rule-top proof-section" aria-labelledby="proof-heading">
+<section id="proof" class="section" aria-labelledby="proof-heading">
   <div class="shell">
     <div class="proof-top">
-      <h2 id="proof-heading" class="meta">A record you can inspect</h2>
+      <h2 id="proof-heading" class="display-tight">A record you can inspect</h2>
       <a href={resumePdfUrl} class="link tap-target proof-resume" download>Download résumé (PDF)</a>
     </div>
     <dl class="proof-figures">
       {figures.map((figure) => (
-        <div><dt>{figure.label}</dt><dd class="display">{figure.value}</dd></div>
+        <div style={`--count:${parseInt(figure.value)}`}><dt>{figure.label}</dt><dd class="display">{figure.value}</dd></div>
       ))}
     </dl>
     <div class="proof-bottom">
@@ -37,19 +37,16 @@ const figures = [
 </section>
 
 <style>
-  .proof-section { padding-block: 2rem; }
   .proof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-  .proof-top h2 { color: var(--accent); }
-  .proof-resume { display: inline-flex; align-items: center; font-size: .8rem; }
-  .proof-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-block: 2rem; }
+  .proof-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 2.5rem 2rem; margin-block: 2.5rem; }
   .proof-figures > div { display: flex; flex-direction: column-reverse; align-items: flex-start; }
-  .proof-figures dt { font-size: .8rem; margin-top: .8rem; color: var(--text-dim); }
-  .proof-figures dd { font-size: clamp(2.75rem, 5vw, 4.25rem); }
-  .proof-bottom { display: grid; gap: .5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--text-faint); font-size: .7rem; line-height: 1.6; }
-  @media (min-width: 768px) {
-    .proof-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-    .proof-figures > div + div { padding-left: 2rem; border-left: 1px solid var(--line); }
-    .proof-bottom { grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .proof-bottom > :last-child { text-align: right; }
+  .proof-figures dt { color: var(--text-dim); }
+  /* One block for every unit counted. */
+  .proof-figures dt::before { content: ""; display: block; width: calc(var(--count) * 12px); height: 20px; margin-block: 16px 12px; background: repeating-linear-gradient(90deg, var(--text) 0 9px, transparent 9px 12px); }
+  .proof-bottom { display: grid; gap: .5rem 2rem; color: var(--text-faint); font-size: .9375rem; }
+  @media (max-width: 700px) {
+    .proof-figures { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
+    .proof-figures dt::before { width: calc(var(--count) * 8px); background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 8px); }
   }
+  @media (min-width: 768px) { .proof-bottom { grid-template-columns: 1fr 1fr; } }
 </style>

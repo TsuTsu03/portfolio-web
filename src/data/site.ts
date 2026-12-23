@@ -24,7 +24,7 @@ export const BUSINESS_URL = "https://stackwise-solutions.com/";
 export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
 export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
 export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
-export const SITE_UPDATED = "2026-12-21";
+export const SITE_UPDATED = "2026-12-23";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site

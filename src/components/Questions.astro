@@ -3,18 +3,17 @@ import Icon from "./Icon.astro";
 import { faqs } from "../data/site";
 ---
 
-<section id="questions" class="section rule-top" aria-labelledby="questions-heading">
+<section id="questions" class="section" aria-labelledby="questions-heading">
   <div class="shell faq-grid">
     <header>
-      <p class="meta faq-label">FAQ</p>
       <h2 id="questions-heading" class="display faq-heading">Common questions</h2>
       <p class="faq-intro">A few things worth knowing about working together.</p>
-      <a class="link tap-target faq-contact" href="#contact">Have something else in mind? <Icon name="arrow-right" class="h-4 w-4" /></a>
+      <a class="link tap-target faq-contact" href="#contact">Have something else in mind? <Icon name="arrow-right" class="size-5" /></a>
     </header>
     <div class="faq-list">
       {faqs.map((faq, i) => (
         <details class="disclosure faq-item" open={i === 0}>
-          <summary><span>{faq.question}</span><Icon name="plus" class="chev h-4 w-4 shrink-0 text-accent" /></summary>
+          <summary><span>{faq.question}</span><Icon name="plus" class="chev size-5 shrink-0 text-accent" /></summary>
           <p>{faq.answer}</p>
         </details>
       ))}
@@ -24,13 +23,10 @@ import { faqs } from "../data/site";
 
 <style>
   .faq-grid { display: grid; gap: 2.5rem; }
-  .faq-label { color: var(--accent); margin-bottom: 1.75rem; }
-  .faq-heading { font-size: clamp(3rem, 5vw, 4.75rem); line-height: .98; }
-  .faq-intro { margin-top: 1.5rem; max-width: 28ch; color: var(--text-dim); line-height: 1.7; }
-  .faq-contact { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.5rem; font-size: .8rem; }
-  .faq-item { border-top: 1px solid var(--line); }
-  .faq-item:last-child { border-bottom: 1px solid var(--line); }
-  .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.3rem; font-size: 1rem; font-weight: 550; line-height: 1.5; }
-  .faq-item > p { padding: 0 2rem 1.5rem 0; font-size: .9rem; line-height: 1.7; color: var(--text-dim); max-width: 65ch; }
+  .faq-intro { margin-block: 1.5rem 1rem; max-width: 30ch; color: var(--text-dim); }
+  .faq-item + .faq-item { border-top: 3px solid var(--line); }
+  .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 18px 12px; }
+  .faq-item summary:hover { color: var(--ink); background: var(--text); }
+  .faq-item > p { padding: 4px 12px 28px; color: var(--text-dim); max-width: 68ch; }
   @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.65fr; gap: 5rem; } }
 </style>

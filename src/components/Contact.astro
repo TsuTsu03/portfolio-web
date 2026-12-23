@@ -4,9 +4,8 @@ import Icon from "./Icon.astro";
 import { person } from "../data/site";
 ---
 
-<section id="contact" class="section rule-top contact-section" aria-labelledby="contact-heading">
+<section id="contact" class="section paper" aria-labelledby="contact-heading">
   <div class="shell">
-    <div class="contact-topline"><p class="meta">Contact</p><p class="meta">{person.locality} · Remote worldwide</p></div>
     <div class="contact-grid">
       <div>
         <h2 id="contact-heading" class="display contact-heading">Let’s talk.</h2>
@@ -16,10 +15,10 @@ import { person } from "../data/site";
         <p class="meta">Start a project or consultation</p>
         <a href={`mailto:${person.email}`} class="contact-primary">
           <span>Write to me<span class="contact-address">{person.email}</span></span>
-          <Icon name="arrow-up-right" class="h-6 w-6 shrink-0" />
+          <Icon name="arrow-up-right" class="size-5 shrink-0" />
         </a>
         <a href={`tel:${person.phoneE164}`} class="link tap-target contact-phone">Call {person.phone}</a>
-        <p class="contact-reply">Usually replies within one business day.<br />{person.timezone}</p>
+        <p class="contact-reply">{person.locality} · Remote worldwide<br />Usually replies within one business day.<br />{person.timezone}</p>
       </div>
     </div>
     <div class="contact-bottom">
@@ -34,21 +33,19 @@ import { person } from "../data/site";
 </section>
 
 <style>
-  .contact-topline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
-  .contact-topline > :first-child { color: var(--accent); }
-  .contact-grid { display: grid; gap: 2.5rem; padding-block: 3rem; align-items: center; }
-  .contact-heading { font-size: clamp(3.5rem, 8vw, 7.5rem); line-height: .95; letter-spacing: -.055em; }
-
-  .contact-description { margin-top: 1.75rem; max-width: 43ch; color: var(--text-dim); line-height: 1.7; }
+  .contact-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .contact-heading { font-size: clamp(5.6rem, 15vw, 12.5rem); line-height: .66; }
+  .contact-description { margin-top: 2.25rem; max-width: 46ch; color: var(--text-dim); }
   .contact-actions > .meta { margin-bottom: 1rem; }
-  .contact-primary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; background: var(--accent); color: var(--on-accent); padding: 1.3rem 1.5rem; font-size: 1.3rem; font-weight: 650; transition: background-color 180ms ease; }
-  .contact-primary:hover { background: var(--text); }
-  .contact-address { display: block; font-size: .75rem; margin-top: .25rem; font-weight: 500; overflow-wrap: anywhere; }
-  .contact-phone { display: inline-flex; gap: .6rem; align-items: center; margin-top: 1rem; font-size: .9rem; }
-  .contact-reply { font-size: .8rem; color: var(--text-dim); margin-top: 1rem; line-height: 1.6; }
-  .contact-bottom { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; align-items: center; }
-  .contact-fit { font-size: .85rem; color: var(--text-dim); }
+  .contact-primary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin: 3px; padding: 18px 20px 24px; color: var(--ink); background: var(--text); box-shadow: var(--notch), inset 0 -6px var(--tone-2); font: 2.4rem/.9 var(--font-display); }
+  .contact-primary:active { padding-block: 24px 18px; box-shadow: var(--notch), inset 0 6px var(--tone-2); }
+  .contact-primary :global(svg) { transition: transform .2s steps(3); }
+  .contact-primary:hover :global(svg) { transform: translate(6px, -6px); }
+  .contact-address { display: block; margin-top: .5rem; font: 1rem/1.3 var(--font-sans); overflow-wrap: anywhere; }
+  .contact-phone { margin-top: 1rem; }
+  .contact-reply { color: var(--text-dim); margin-top: .75rem; }
+  .contact-bottom { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; margin-top: 56px; align-items: center; }
+  .contact-fit { color: var(--text-dim); max-width: 60ch; }
   .contact-socials { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-  .contact-socials a { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; }
-  @media (min-width: 900px) { .contact-grid { grid-template-columns: 1.5fr 1fr; gap: 5rem; padding-block: 4rem; } }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: 1.5fr 1fr; gap: 5rem; } }
 </style>

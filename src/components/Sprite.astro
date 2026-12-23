@@ -1,0 +1,13 @@
+---
+import { bitmapPath, TONES, type Bitmap, type Tone } from "../lib/sprites";
+interface Props { frames: readonly Bitmap[]; scale?: number; class?: string }
+const { frames, scale = 4, class: className } = Astro.props;
+const width = frames[0][0].length;
+const height = frames[0].length;
+const tones = Object.entries(TONES) as [Tone, string][];
+---
+<svg class:list={["sprite", className]} width={width * scale} height={height * scale} viewBox={`0 0 ${width} ${height}`} shape-rendering="crispEdges" aria-hidden="true">
+  {frames.map((frame) => (
+    <g>{tones.map(([tone, fill]) => <path fill={fill} d={bitmapPath(frame, tone)} />)}</g>
+  ))}
+</svg>

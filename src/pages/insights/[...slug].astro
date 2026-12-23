@@ -92,8 +92,7 @@ const jsonLd = [
 
       <aside class="lg:col-span-4" aria-labelledby="evidence-heading">
         <div class="plate p-6 lg:p-8">
-          <p class="meta mb-3">Published evidence</p>
-          <h2 id="evidence-heading" class="display-tight text-xl">Related case studies</h2>
+          <h2 id="evidence-heading" class="display-tight text-3xl/none">Related case studies</h2>
           <ul class="mt-5 border-t border-line">
             {
               relatedWork.map((project) => (
@@ -103,7 +102,7 @@ const jsonLd = [
                       <span class="block font-medium text-text group-hover:text-accent">{project.data.shortTitle}</span>
                       <span class="meta mt-1 block">Case {project.data.caseNumber} · {project.data.sector}</span>
                     </span>
-                    <Icon name="arrow-right" class="h-4 w-4 shrink-0 text-text-dim" />
+                    <Icon name="arrow-right" class="size-5 shrink-0 text-text-dim" />
                   </a>
                 </li>
               ))

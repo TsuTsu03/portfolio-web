@@ -15,10 +15,8 @@ Live: https://denforge.it.com
 | Styling     | Tailwind CSS v4 + CSS custom properties, dark and light themes |
 | Content     | Astro Content Collections with a strict Zod schema             |
 | Images      | Astro `<Picture>` — AVIF and WebP, responsive `srcset`         |
-| Fonts       | Two self-hosted variable faces: Archivo and Instrument Sans    |
+| Fonts       | Two self-hosted pixel faces: Jersey 10 and Geist Pixel         |
 | Deployment  | Vercel, static                                                 |
-
-Metadata is set in a system monospace stack, so it costs no extra download.
 
 ## Commands
 
@@ -48,15 +46,17 @@ npm test
 node scripts/generate-assets.mjs
 ```
 
-Run this command to redraw the pixel computer, social preview, favicon and touch icons. The source uses an integer grid and the existing Sharp dependency.
+Run this command after editing `src/assets/brand/computer.svg`. It redraws the pixel computer, social preview, favicon and touch icons, and writes the dither patterns in `src/styles/dither.css`.
 
 ## Design system
 
-DenForge opens in dark mode. The header switch saves the chosen theme when browser storage is available. A pixel sky and mountains stay behind every page while the content scrolls. The pause button beside the theme switch stops the twinkling stars, meteors and drifting clouds. The browser saves this choice when storage is available. The sky stays still without JavaScript or when reduced motion is enabled. Card borders use a two-tone checker pattern. The colors, typography and shared controls live in `src/styles/global.css`. Full case studies keep the original product screenshots.
+DenForge opens in dark mode. The header switch saves the chosen theme when browser storage is available. Everything is drawn with four tones and a 4x4 dither pattern. `src/lib/world.ts` paints the night landscape behind every page, and `src/lib/sprites.ts` holds the characters and icons as text grids. The pause button beside the theme switch stops the looping animations. The browser saves this choice when storage is available. The loops stay off without JavaScript or when reduced motion is enabled. The colors, typography and shared controls live in `src/styles/global.css`.
 
-The project gallery renders all web and mobile projects in HTML. JavaScript adds filters and a six-project preview. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
+On the home page the computer watches the pointer and reacts to clicks and typing. Play Snake swaps it for a small game; the rules live in `src/lib/snake.ts`. A pixel Den walks along the bottom edge to show how far the page has scrolled. Full case studies keep the original product screenshots.
 
-About comes before the gallery. The original color photo appears first. Hover to preview a color pixel portrait or click, tap or use the keyboard to toggle it. Project and demo screenshots keep their original colors in both themes. The computer moves on hover only when the visitor allows motion.
+The project gallery renders all web and mobile projects in HTML. Wide screens show a list with one large preview that follows the pointer or the arrow keys. Narrow screens show cards. JavaScript adds filters and holds narrow screens to six projects until the visitor asks for the rest. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
+
+About comes before the gallery. The original color photo appears first. Hover to preview a color pixel portrait or click, tap or use the keyboard to toggle it. Project and demo screenshots keep their original colors in both themes.
 
 ## Content
 

@@ -84,7 +84,7 @@ const jsonLd = [
       <div class="mt-9 flex flex-wrap gap-3">
         <a class="btn btn-primary" href={`mailto:${person.email}?subject=${encodeURIComponent(service.shortTitle)}`}>
           Discuss the work
-          <Icon name="arrow-right" class="h-4 w-4" />
+          <Icon name="arrow-right" class="size-5" />
         </a>
         <a class="btn btn-ghost" href="#evidence">Inspect related projects</a>
       </div>
@@ -93,24 +93,22 @@ const jsonLd = [
     <section class="section mt-16 border-t border-line" aria-labelledby="scope-heading">
       <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-5">
-          <p class="meta mb-4">Scope</p>
           <h2 id="scope-heading" class="display text-[clamp(2rem,5vw,3.75rem)]">
             {service.scopeHeading}
           </h2>
           <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-text-dim">{service.scopeIntro}</p>
         </div>
         <div class="lg:col-span-7">
-          <ol class="grid gap-px border border-line bg-line sm:grid-cols-2">
+          <ul class="grid gap-px border border-line bg-line sm:grid-cols-2">
             {
-              service.scope.map((item, index) => (
+              service.scope.map((item) => (
                 <li id={item.id} class="bg-ink p-6 lg:p-8">
-                  <p class="meta mb-4">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 class="display-tight text-xl">{item.title}</h3>
+                  <h3 class="display-tight text-3xl/none">{item.title}</h3>
                   <p class="mt-3 text-sm leading-relaxed text-text-dim">{item.description}</p>
                 </li>
               ))
             }
-          </ol>
+          </ul>
         </div>
       </div>
     </section>
@@ -118,7 +116,6 @@ const jsonLd = [
     <section class="section border-t border-line" aria-labelledby="fit-heading">
       <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-5">
-          <p class="meta mb-4">Fit</p>
           <h2 id="fit-heading" class="display text-[clamp(2rem,5vw,3.75rem)]">
             {service.fitHeading}
           </h2>
@@ -138,7 +135,6 @@ const jsonLd = [
 
     <section id="evidence" class="section scroll-mt-28 border-t border-line" aria-labelledby="evidence-heading">
       <div class="shell">
-        <p class="meta mb-4">Published evidence</p>
         <h2 id="evidence-heading" class="display max-w-[18ch] text-[clamp(2rem,5vw,3.75rem)]">
           Projects connected to this service
         </h2>
@@ -152,13 +148,13 @@ const jsonLd = [
                 class="group bg-ink p-6 transition-colors hover:bg-surface lg:p-8"
               >
                 <p class="meta mb-4">Case {entry.data.caseNumber} · {entry.data.sector}</p>
-                <h3 class="display-tight text-2xl transition-colors group-hover:text-accent">
+                <h3 class="display-tight text-4xl/none transition-colors group-hover:text-accent">
                   {entry.data.shortTitle}
                 </h3>
                 <p class="mt-4 text-sm leading-relaxed text-text-dim">{entry.data.metaDescription ?? entry.data.summary}</p>
                 <span class="meta mt-5 inline-flex items-center gap-2">
                   Open the case study
-                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                  <Icon name="arrow-right" class="size-5" />
                 </span>
               </a>
             ))
@@ -172,7 +168,6 @@ const jsonLd = [
         <section class="section border-t border-line" aria-labelledby="service-insights-heading">
           <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-4">
-              <p class="meta mb-4">Engineering notes</p>
               <h2 id="service-insights-heading" class="display text-[clamp(2rem,5vw,3.5rem)]">
                 How the decisions work
               </h2>
@@ -182,7 +177,7 @@ const jsonLd = [
                 <li class="border-b border-line py-6">
                   <a class="group block" href={`/insights/${entry.id}`}>
                     <span class="meta">{entry.data.topic}</span>
-                    <span class="display-tight mt-3 block text-xl transition-colors group-hover:text-accent">
+                    <span class="display-tight mt-3 block text-3xl/none transition-colors group-hover:text-accent">
                       {entry.data.title}
                     </span>
                     <span class="mt-3 block text-sm leading-relaxed text-text-dim">
@@ -199,7 +194,6 @@ const jsonLd = [
 
     <section class="section border-t border-line" aria-labelledby="process-heading">
       <div class="shell">
-        <p class="meta mb-4">Working sequence</p>
         <h2 id="process-heading" class="display max-w-[16ch] text-[clamp(2rem,5vw,3.75rem)]">
           How the engagement moves
         </h2>
@@ -208,7 +202,7 @@ const jsonLd = [
             service.process.map((step, index) => (
               <li class="border-t border-line-strong pt-5">
                 <p class="meta mb-4">{String(index + 1).padStart(2, "0")}</p>
-                <h3 class="display-tight text-xl">{step.title}</h3>
+                <h3 class="display-tight text-3xl/none">{step.title}</h3>
                 <p class="mt-3 text-sm leading-relaxed text-text-dim">{step.description}</p>
               </li>
             ))
@@ -220,7 +214,6 @@ const jsonLd = [
     <section class="section border-t border-line" aria-labelledby="service-questions-heading">
       <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4">
-          <p class="meta mb-4">Direct answers</p>
           <h2 id="service-questions-heading" class="display text-[clamp(2rem,5vw,3.5rem)]">
             Questions before contact
           </h2>
@@ -229,7 +222,7 @@ const jsonLd = [
           {
             service.faqs.map((faq) => (
               <details class="group border-t border-line py-5 last:border-b">
-                <summary class="display-tight cursor-pointer list-none pr-8 text-lg marker:hidden">
+                <summary class="display-tight cursor-pointer list-none pr-8 text-2xl/none marker:hidden">
                   {faq.question}
                 </summary>
                 <p class="mt-4 max-w-[68ch] leading-relaxed text-text-dim">{faq.answer}</p>
@@ -241,7 +234,6 @@ const jsonLd = [
     </section>
 
     <section class="shell border-t border-line pt-12" aria-labelledby="service-contact-heading">
-      <p class="meta mb-4">Contact</p>
       <h2 id="service-contact-heading" class="display max-w-[18ch] text-[clamp(2rem,5vw,4rem)]">
         Bring the workflow that needs an owner.
       </h2>
@@ -250,7 +242,7 @@ const jsonLd = [
       </p>
       <a class="btn btn-primary mt-8" href={`mailto:${person.email}?subject=${encodeURIComponent(service.shortTitle)}`}>
         Email {person.shortName}
-        <Icon name="arrow-right" class="h-4 w-4" />
+        <Icon name="arrow-right" class="size-5" />
       </a>
     </section>
   </article>
