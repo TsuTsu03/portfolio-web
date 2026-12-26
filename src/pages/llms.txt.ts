@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
   const projects = entries
     .map((entry) => {
       const { data } = entry;
-      return `- [Case ${data.caseNumber}: ${data.title}](${SITE_URL}/work/${entry.id}): ${data.summary} Sector: ${data.sector}. Role: ${data.role}. Stack: ${data.technologies.join(", ")}. Status: ${data.status}.`;
+      return `- [Case ${data.caseNumber}: ${data.title}](${SITE_URL}/work/${entry.id}): ${data.summary}${data.productName ? ` In-app name: ${data.productName}.` : ""} Sector: ${data.sector}. Role: ${data.role}. Stack: ${data.technologies.join(", ")}. Status: ${data.status}.`;
     })
     .join("\n");
 

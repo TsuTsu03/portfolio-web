@@ -4,6 +4,8 @@ import { Picture, getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BrandIcon from "../../components/BrandIcon.astro";
 import Icon from "../../components/Icon.astro";
+import Lab from "../../components/Lab.astro";
+import { isLab } from "../../data/labs";
 import {
   breadcrumbNode,
   caseStudyArticleNode,
@@ -50,11 +52,8 @@ const { Content } = await render(entry);
 
 const path = `/work/${entry.id}`;
 const deployed = data.status === "Deployed";
-const verified = data.lastVerified.toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const longDate = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const verified = longDate(data.lastVerified);
 
 /* Search snippets are cut near 160 characters, so a long summary is trimmed
    at a word boundary rather than mid-word by the search engine. */
@@ -89,7 +88,8 @@ const jsonLd = [
 const facts = [
   { label: "Sector", value: data.sector },
   { label: "Role", value: data.role },
-  { label: "Category", value: data.category },
+  ...(data.productName ? [{ label: "In-app name", value: data.productName }] : []),
+  ...(data.checks ? [{ label: "Tests passed", value: `${data.checks.tests}, ${longDate(data.checks.date)}` }] : []),
   { label: "Status", value: data.status, accent: deployed },
   { label: "Last verified", value: verified, dateTime: data.lastVerified.toISOString().slice(0, 10) },
 ];
@@ -215,61 +215,118 @@ const facts = [
       <div class="lg:col-span-7">
         <section aria-labelledby="problem-heading" class="mb-12">
           <h2 id="problem-heading" class="display-tight mb-4 text-4xl/none">
-            What problem does {data.shortTitle} solve?
+            What problem does it solve?
           </h2>
           <p class="max-w-[64ch] text-lg leading-relaxed text-text-dim">{data.businessProblem}</p>
         </section>
 
-        <section aria-labelledby="solution-heading" class="mb-12">
+        <section aria-labelledby="solution-heading">
           <h2 id="solution-heading" class="display-tight mb-4 text-4xl/none">
-            How does {data.shortTitle} work?
+            How does it work?
           </h2>
           <p class="max-w-[64ch] text-lg leading-relaxed text-text-dim">{data.solution}</p>
         </section>
+      </div>
 
+      <section aria-labelledby="ownership-heading" class="case-summary plate self-start p-6 lg:col-span-5 lg:p-8">
+        <h2 id="ownership-heading" class="display-tight mb-5 text-3xl/none">What did Den build?</h2>
+        <ul class="space-y-3">
+          {
+            data.ownership.map((item) => (
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-text">
+                <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 bg-accent" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    {
+      data.system.length > 0 && (
+        <section class="shell mt-20" aria-labelledby="system-heading">
+          <h2 id="system-heading" class="display-tight mb-8 text-4xl/none">The path one request takes</h2>
+          <ol class="flow">
+            {data.system.map((step) => (
+              <li>
+                <h3>{step.stage}</h3>
+                <ul>{step.parts.map((part) => <li>{part}</li>)}</ul>
+                <p>{step.does}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      isLab(entry.id) && (
+        <section id="lab" class="shell mt-20 scroll-mt-24" aria-labelledby="lab-heading">
+          <h2 id="lab-heading" class="display-tight mb-8 text-4xl/none">Try to break it</h2>
+          <Lab id={entry.id} />
+        </section>
+      )
+    }
+
+    {
+      data.architecture.length > 0 && (
+        <section class="shell mt-20" aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading" class="display-tight mb-6 text-4xl/none">
+            {data.architecture.some((item) => item.cost) ? "Which decisions shaped it, and what did they cost?" : "Which decisions shaped it?"}
+          </h2>
+          <dl class="decisions">
+            {data.architecture.map((item) => (
+              <div>
+                <dt>{item.decision}</dt>
+                <dd>{item.rationale}</dd>
+                {item.cost && <dd class="cost"><strong>Trade-off</strong> {item.cost}</dd>}
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      (data.incidents.length > 0 || data.limits.length > 0) && (
+        <div class="shell mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {data.incidents.length > 0 && (
+            <section aria-labelledby="incidents-heading">
+              <h2 id="incidents-heading" class="display-tight mb-5 text-4xl/none">{data.tier === "flagship" ? "What broke on the first real deploy" : "What broke, and the fix"}</h2>
+              <ul class="ledger">
+                {data.incidents.map((item) => <li><p class="text-text">{item.broke}</p><p>{item.fix}</p></li>)}
+              </ul>
+            </section>
+          )}
+          {data.limits.length > 0 && (
+            <section aria-labelledby="limits-heading">
+              <h2 id="limits-heading" class="display-tight mb-5 text-4xl/none">What it does not do yet</h2>
+              <ul class="ledger">{data.limits.map((item) => <li><p>{item}</p></li>)}</ul>
+            </section>
+          )}
+        </div>
+      )
+    }
+
+    <div class="shell mt-20 grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <section aria-labelledby="notes-heading" class="prose-notes lg:col-span-7">
+        <h2 id="notes-heading" class="display-tight mb-4 text-4xl/none">Notes from the build</h2>
+        <Content />
+      </section>
+
+      <aside class="lg:col-span-5">
         {
-          data.architecture.length > 0 && (
-            <section aria-labelledby="architecture-heading" class="mb-12">
-              <h2 id="architecture-heading" class="display-tight mb-6 text-4xl/none">
-                Which architecture decisions shaped the build?
-              </h2>
-              <dl>
-                {data.architecture.map((item) => (
-                  <div class="border-t border-line py-5 last:border-b">
-                    <dt class="text-base font-medium text-text">{item.decision}</dt>
-                    <dd class="mt-2 max-w-[62ch] text-sm leading-relaxed text-text-dim">
-                      {item.rationale}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+          data.checks && (
+            <section aria-labelledby="checks-heading" class="mb-8">
+              <h2 id="checks-heading" class="display-tight mb-3 text-3xl/none">Recorded checks</h2>
+              <p class="text-text-dim">{data.checks.detail} Run on <time datetime={data.checks.date.toISOString().slice(0, 10)}>{longDate(data.checks.date)}</time>.</p>
             </section>
           )
         }
 
-        <section aria-labelledby="notes-heading" class="prose-notes">
-          <h2 id="notes-heading" class="display-tight mb-4 text-4xl/none">Field notes from the build</h2>
-          <Content />
-        </section>
-      </div>
-
-      <aside class="case-summary lg:col-span-5">
-        <section aria-labelledby="ownership-heading" class="plate p-6 lg:p-8">
-          <h2 id="ownership-heading" class="display-tight mb-5 text-3xl/none">What did Den build?</h2>
-          <ul class="space-y-3">
-            {
-              data.ownership.map((item) => (
-                <li class="flex items-start gap-3 text-sm leading-relaxed text-text">
-                  <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-
-        <section aria-labelledby="stack-heading" class="mt-6">
-          <h2 id="stack-heading" class="meta mb-3">Stack</h2>
+        <section aria-labelledby="stack-heading">
+          <h2 id="stack-heading" class="display-tight mb-3 text-3xl/none">Stack</h2>
           <ul class="flex flex-wrap gap-1.5">
             {
               data.technologies.map((tech) => (
@@ -281,9 +338,9 @@ const facts = [
 
         {
           data.capabilities.length > 0 && (
-            <section aria-labelledby="capabilities-heading" class="mt-6">
-              <h2 id="capabilities-heading" class="meta mb-3">
-                Verified in the build
+            <section aria-labelledby="capabilities-heading" class="mt-8">
+              <h2 id="capabilities-heading" class="display-tight mb-3 text-3xl/none">
+                What it shows
               </h2>
               <ul class="space-y-2.5">
                 {data.capabilities.map((capability) => (
@@ -386,3 +443,30 @@ const facts = [
     </nav>
   </article>
 </BaseLayout>
+
+<style>
+  /* Each stage hands over to the next through a dotted wire. */
+  .flow { display: grid; gap: 34px; }
+  .flow > li { position: relative; padding: 20px; background: var(--ink); box-shadow: var(--notch); margin: 3px; }
+  .flow h3 { font: 2.2rem/.9 var(--font-display); }
+  .flow ul { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px; }
+  .flow ul li { padding: 3px 8px; font-size: .875rem; color: var(--ink); background: var(--text); }
+  .flow p { color: var(--text-dim); font-size: .9375rem; }
+  .flow > li + li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 6px); width: 6px; height: 28px; background: repeating-linear-gradient(var(--text) 0 6px, transparent 6px 10px); }
+
+  .decisions > div { display: grid; gap: 8px 40px; padding-block: 22px; border-top: 3px solid var(--line); }
+  .decisions > div:last-child { border-bottom: 3px solid var(--line); }
+  .decisions dt { font: 1.75rem/1 var(--font-display); text-wrap: balance; }
+  .decisions dd { color: var(--text-dim); }
+  .decisions .cost { color: var(--text-faint); font-size: .9375rem; }
+  .decisions strong { display: block; font-weight: 400; color: var(--text); }
+
+  .ledger li { padding-block: 16px; border-top: 3px solid var(--line); color: var(--text-dim); }
+  .ledger p + p { margin-top: 6px; }
+
+  @media (min-width: 1000px) {
+    .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; }
+    .flow > li + li::before { left: auto; right: calc(100% + 6px); bottom: auto; top: 34px; width: 28px; height: 6px; background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 10px); }
+    .decisions > div { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
+  }
+</style>

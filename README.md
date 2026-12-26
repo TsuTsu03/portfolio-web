@@ -54,7 +54,9 @@ DenForge opens in dark mode. The header switch saves the chosen theme when brows
 
 On the home page the computer watches the pointer and reacts to clicks and typing. Play Snake swaps it for a small game; the rules live in `src/lib/snake.ts`. A pixel Den walks along the bottom edge to show how far the page has scrolled. Full case studies keep the original product screenshots.
 
-The project gallery renders all web and mobile projects in HTML. Wide screens show a list with one large preview that follows the pointer or the arrow keys. Narrow screens show cards. JavaScript adds filters and holds narrow screens to six projects until the visitor asks for the rest. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
+The work section opens with four system labs. Each one runs the central rule of a flagship backend in the browser, and a switch turns that rule off to show what it prevents. The rules are plain functions in `src/lib/labs.ts` with tests beside them, the copy is in `src/data/labs.ts`, and `src/components/Lab.astro` draws them. With reduced motion or paused animations a lab shows its final result at once. Without JavaScript the question and answer stay readable.
+
+The project gallery below groups every web and mobile project as flagship systems, products or earlier work. Wide screens show a list with one large preview that follows the pointer or the arrow keys. Narrow screens show cards. JavaScript adds filters and holds narrow screens to six projects until the visitor asks for the rest. The mobile shortcut opens the mobile filter. Automation examples have a separate section with direct links to the demos and workflow evidence.
 
 About comes before the gallery. The original color photo appears first. Hover to preview a color pixel portrait or click, tap or use the keyboard to toggle it. Project and demo screenshots keep their original colors in both themes.
 
@@ -68,6 +70,10 @@ Two rules the schema enforces:
 
 - A project marked `Deployed` must carry a `liveUrl`.
 - A project with `repositoryVisibility: public` must carry a `repositoryUrl`.
+
+`title` is always plain English. When the app itself uses another name, `productName` keeps it and the page shows it as the in-app name.
+
+`checks` holds a test count only from a run with a known date. `system` draws the path a request takes, `architecture[].cost` states the trade-off, `incidents` lists what broke on the first real deploy, and `limits` lists what is missing. Check each one against the project's code before publishing it.
 
 `lastVerified` records when the links were last checked by hand. `metaDescription`
 is optional per project: when it is missing the summary is trimmed at a word

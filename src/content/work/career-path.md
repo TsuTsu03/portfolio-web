@@ -1,27 +1,40 @@
 ---
 caseNumber: "006"
-title: "Career Path Recommender: Student Assessment Platform"
+title: "Career Path Recommender: Explainable Decision Tree"
 shortTitle: "Career Path"
-summary: "Student assessment platform that explains career recommendations and gives administrators a separate view of institutional results."
-metaDescription: "Student assessment case study with explained career recommendations, role-based access and MongoDB support for changing cohort formats."
+summary: "Student assessment platform that recommends a senior high school strand and shows the exact path that led there. The C4.5 decision tree is written from scratch in TypeScript, so every recommendation can be traced step by step."
+metaDescription: "Explainable machine learning case study: a C4.5 decision tree written from scratch, traced recommendations and role-based school dashboards."
 category: "AI Systems"
 sector: "Education"
-role: "Full-stack developer, assessment model through dashboards"
+role: "Full-stack developer, model through dashboards"
 businessProblem: "Career guidance in schools does not scale cleanly. One counsellor may cover hundreds of students, paper assessments move slowly, and results can arrive after the decision they were meant to inform."
-solution: "Career Path turns a structured assessment into recommendations with visible reasoning. Students receive a result they can question, while administrators see a separate view of cohort choices and institutional records."
+solution: "Students answer a timed aptitude assessment across six areas. A decision tree classifies the scores into one of four strands and returns the questions it asked along the way. Students see one result they can challenge, while administrators see the whole cohort."
 ownership:
-  - "Assessment flow and response model"
-  - "Recommendation output presented with supporting reasoning"
-  - "Administrator dashboards over institutional data"
-  - "Role-based authentication for students and administrators"
-  - "Express and MongoDB API layer"
+  - "C4.5 decision tree with gain ratio splits, written without a machine learning library"
+  - "Traced predictions that list each rule a student's scores passed through"
+  - "Assessment flow scored on the server, with a PDF report"
+  - "Administrator dashboards, tracks, announcements and student queries"
+  - "Email verification, password reset, role checks and rate limits"
+  - "Express and MongoDB API, with tests and a CI pipeline"
 architecture:
-  - decision: "Recommendations shown with their reasoning"
-    rationale: "A career suggestion a student cannot interrogate is not guidance. Showing what drove the result makes it something to discuss with a counsellor."
-  - decision: "Document store for assessment responses"
-    rationale: "Assessment shape changes between institutions and cohorts. A document model absorbed those revisions without a migration for each one."
-  - decision: "Institutional view kept separate from the student flow"
-    rationale: "Administrators need aggregates, students need one result. Separate surfaces kept both readable."
+  - decision: "A decision tree instead of a language model"
+    rationale: "A recommendation about a student's future has to explain itself. A tree gives the same answer every time and can show each rule it used."
+    cost: "It only knows the patterns in its training data."
+  - decision: "The algorithm is written in the project"
+    rationale: "Splitting, stopping and tracing are plain code that a teacher or panel can read. The tree is rebuilt the same way at every start."
+    cost: "It carries maintenance that a library would have covered."
+  - decision: "Answers are scored on the server"
+    rationale: "Questions arrive without their answers, and a signed token ties each attempt to the questions it was given."
+  - decision: "A document database for responses"
+    rationale: "Assessments change between school years. New shapes fit without a migration each time."
+checks:
+  date: 2026-12-26
+  tests: 68
+  detail: "19 server tests and 49 interface tests covering the assessment, security and access rules passed in a local run."
+limits:
+  - "The 320 training profiles are synthetic. The 92.2 percent holdout score shows the algorithm works, not that it predicts real students."
+  - "The site is for students and staff with accounts. Visitors see the public pages only."
+  - "Lists are capped instead of paged, which suits one school."
 technologies:
   - "React"
   - "TypeScript"
@@ -30,40 +43,32 @@ technologies:
   - "MongoDB"
   - "Vite"
 capabilities:
-  - "Structured assessment flow"
-  - "Explained recommendations"
+  - "Explainable machine learning"
+  - "Server-side assessment scoring"
   - "Administrator dashboards"
   - "Role-based access"
 screenshot: "../../assets/projects/Carpath.png"
 screenshotAlt: "Career Path Recommender interface showing an assessment result with its supporting reasoning."
-liveUrl: null
+liveUrl: "https://career-path-ecru.vercel.app/"
 repositoryUrl: "https://github.com/TsuTsu03/career-path"
 repositoryVisibility: "public"
-status: "Deployment offline"
-featured: false
-order: 13
-lastVerified: 2026-08-15
+status: "Deployed"
+tier: "product"
+order: 9
+lastVerified: 2026-12-26
 ---
 
-> **Deployment status.** The previous hosted demo returned 404 when the links on
-> this site were last checked on 15 August 2026, so no live link is offered here.
-> The source repository is public and the screenshot is from the working build.
+Career guidance gets hard when one counsellor is responsible for hundreds of students.
+The platform handles the assessment so the conversation can start with something to
+discuss.
 
-Career guidance becomes difficult when one counsellor is responsible for hundreds of
-students. The platform handles the structured assessment so the human conversation can
-begin with evidence already on the table.
+### The answer comes with its path
 
-### A recommendation must explain itself
+A result lists each question the tree asked, such as whether a score was above or below
+a threshold, and which way the student went. A counsellor can point at the step they
+disagree with.
 
-The result shows which answers influenced the recommendation. A student can examine the
-reasoning, challenge it and take a more informed conversation to a counsellor.
+### Real records would change the model
 
-### The data model accepts changing assessments
-
-Institutions revise their questions between cohorts. The document model accepts those
-changes without demanding a schema migration for every new assessment shape.
-
-### Evidence in the build
-
-An explained recommendation flow, role-based access and a clean boundary between the
-student result and the institutional view.
+The code trains on whatever labelled records it is given. Replacing the synthetic set with
+real enrolment data is the step that would make the accuracy figure mean something.

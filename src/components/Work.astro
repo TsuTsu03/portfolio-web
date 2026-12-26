@@ -2,39 +2,61 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import Icon from "./Icon.astro";
+import Labs from "./Labs.astro";
 interface Props { entries: CollectionEntry<"work">[] }
 const { entries } = Astro.props;
-const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["live", "Live"], ["source", "Source"]];
+const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["aws", "AWS"], ["live", "Live"], ["source", "Source"]];
+const tiers = [["flagship", "Flagship systems"], ["product", "Products"], ["earlier", "Earlier work"]] as const;
+const groups = tiers.map(([tier, label]) => ({ label, entries: entries.filter((entry) => entry.data.tier === tier) }));
+const first = entries[0].id;
 const limit = 6;
+const held = new Set(entries.slice(limit).map((entry) => entry.id));
+const day = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <section id="work" class="section gallery" aria-labelledby="work-heading">
   <div class="shell">
+    <div class="work-intro">
+      <h2 id="work-heading" class="display">Try to break my systems</h2>
+      <p class="section-intro">Four cloud systems, each built around one failure that costs trust or money. Run the hard part here, then switch the safeguard off and see what it was holding back.</p>
+    </div>
+    <Labs />
+
     <div class="gallery-bar">
-      <h2 id="work-heading" class="display">Selected work</h2>
+      <h3 class="display-tight">All projects</h3>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
         {filters.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id === "all"}>{label}</button>)}
       </div>
     </div>
     <div id="mobile"></div>
-    <p class="sr-only" role="status"></p>
+    <p class="sr-only" role="status" data-shown></p>
     {/* Wide screens read this as a menu with one open preview, narrow screens as a stack of cards. */}
-    <ul class="picker">
-      {entries.map(({id,data}, index) => (
-        <li data-kind={data.category === "Mobile" ? "mobile" : "web"} data-live={data.status === "Deployed"} data-source={Boolean(data.repositoryUrl)} data-active={index === 0 || undefined} class:list={{ extra: index >= limit }}>
-          <a href={`/work/${id}`}>
-            <div class="pick"><Icon name="play" class="pick-cursor" /><h3>{data.shortTitle}</h3><span class="pick-kind">{data.category === "Mobile" ? data.sector : data.category}</span></div>
-            <div class="preview">
-              <div class="window">
-                <div class="window-bar">{data.category === "Mobile" ? "Mobile" : "Web"} / {data.category === "Mobile" ? data.sector : data.category}</div>
-                <Image src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024, 1400]} sizes="(min-width: 1000px) 690px, 92vw" loading="lazy" format="webp" />
-              </div>
-              <p class="preview-summary">{data.summary}</p>
-              <p class="project-info">{data.status} · {data.technologies.slice(0,3).join(" / ")}</p>
-            </div>
-          </a>
-        </li>
+    <div class="picker">
+      {groups.map((group) => (
+        <div class:list={["tier", { extra: group.entries.every((entry) => held.has(entry.id)) }]}>
+          <h4 class="tier-name">{group.label}</h4>
+          <ul>
+            {group.entries.map(({ id, data }) => (
+              <li data-kind={data.category === "Mobile" ? "mobile" : "web"} data-aws={data.technologies.includes("AWS Lambda")} data-live={data.status === "Deployed"} data-source={Boolean(data.repositoryUrl)} data-active={id === first || undefined} class:list={{ extra: held.has(id) }}>
+                <a href={`/work/${id}`}>
+                  <div class="pick"><Icon name="play" class="pick-cursor" /><h5>{data.shortTitle}</h5></div>
+                  <div class="preview">
+                    <div class="window">
+                      <div class="window-bar">{data.sector}</div>
+                      <Image src={data.screenshot} alt={data.screenshotAlt} widths={[400, 720, 1024, 1400]} sizes="(min-width: 1000px) 690px, 92vw" loading="lazy" format="webp" />
+                    </div>
+                    <p class="preview-summary">{data.summary}</p>
+                    <p class="project-info">{data.technologies.slice(0,4).join(" / ")}</p>
+                    <p class="project-info">
+                      {data.status === "Deployed" ? "Live demo" : data.status}{data.checks && ` · ${data.checks.tests} tests passed on ${day(data.checks.date)}`}{data.productName && ` · In-app name: ${data.productName}`}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
     <button class="btn btn-ghost more" type="button" hidden>Show all {entries.length} projects</button>
   </div>
 </section>
@@ -46,7 +68,8 @@ const limit = 6;
   const picker = gallery.querySelector<HTMLElement>(".picker")!;
   const projects = Array.from(picker.querySelectorAll<HTMLElement>("[data-kind]"));
   const more = gallery.querySelector<HTMLButtonElement>(".more")!;
-  const status = gallery.querySelector<HTMLElement>("[role=status]")!;
+  const status = gallery.querySelector<HTMLElement>("[data-shown]")!;
+  const tiers = picker.querySelectorAll<HTMLElement>(".tier");
 
   function activate(project: HTMLElement) {
     if ("active" in project.dataset) return;
@@ -86,6 +109,7 @@ const limit = 6;
       project.hidden = !match;
       return match;
     });
+    for (const tier of tiers) tier.hidden = !tier.querySelector("li:not([hidden])");
     // Narrow screens hold back the extras until they are asked for.
     picker.dataset.all = String(filter !== "all");
     more.hidden = filter !== "all";
@@ -99,7 +123,7 @@ const limit = 6;
   more.addEventListener("click", () => {
     picker.dataset.all = "true";
     more.hidden = true;
-    picker.querySelector<HTMLAnchorElement>(".extra a")?.focus();
+    picker.querySelector<HTMLAnchorElement>("li.extra a")?.focus();
   });
   function followLink() {
     if (location.hash === "#mobile") select("mobile");
@@ -112,25 +136,28 @@ const limit = 6;
 </script>
 
 <style>
-  .picker { margin-top: clamp(28px, 4vw, 52px); }
+  .work-intro { display: grid; gap: 20px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .gallery-bar { margin-top: clamp(72px, 9vw, 120px); }
+  .picker { margin-top: clamp(24px, 3vw, 40px); }
   .pick { display: flex; align-items: center; gap: 12px; }
-  .pick h3 { font: 2rem/1 var(--font-display); }
-  .pick-kind { margin-left: auto; font-size: .875rem; color: var(--text-faint); }
+  .pick h5 { font: 1.9rem/1 var(--font-display); }
+  .tier-name { color: var(--text-faint); }
   .preview-summary { margin-top: 16px; color: var(--text-dim); }
-  .project-info { margin-top: 10px; }
+  .project-info { margin-top: 8px; }
   .window img { aspect-ratio: 1.7; object-fit: cover; object-position: top; }
   .more { display: flex; margin: 36px auto 0; }
 
   @media (min-width: 1000px) {
-    .picker { position: relative; min-height: 640px; }
+    .picker { position: relative; min-height: 800px; }
+    .tier + .tier { margin-top: 22px; }
+    .tier-name { padding: 0 12px 6px; }
     .picker li { width: 36%; }
     .picker a { display: block; }
     .picker a:focus-visible { outline: 0; }
     .picker a:focus-visible .pick { outline: 3px solid var(--text); outline-offset: 3px; }
-    .pick { height: 46px; padding-inline: 12px; }
+    .pick { height: 42px; padding-inline: 12px; }
     .pick :global(.pick-cursor) { width: 20px; height: 20px; margin-left: -8px; opacity: 0; }
     .picker [data-active] .pick { color: var(--ink); background: var(--text); }
-    .picker [data-active] .pick-kind { color: inherit; }
     .picker [data-active] :global(.pick-cursor) { opacity: 1; }
     .preview { position: absolute; top: 0; right: 0; width: 60%; visibility: hidden; }
     .picker :is([data-active], [data-last]) .preview { visibility: visible; }
@@ -140,7 +167,10 @@ const limit = 6;
     .more { display: none; }
   }
   @media (max-width: 999.9px) {
-    .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 44px 28px; }
+    .picker, .tier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .picker { gap: 56px; }
+    .tier-name { font: 1.75rem/1 var(--font-display); color: var(--text); }
+    .tier ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 44px 28px; }
     .picker[data-all="false"] .extra { display: none; }
     .picker a { display: flex; flex-direction: column; }
     .pick { order: 1; margin-top: 14px; }
@@ -148,10 +178,11 @@ const limit = 6;
     .preview { display: contents; }
     .preview-summary { order: 2; margin-top: 6px; }
     .project-info { order: 3; }
-    .pick h3 { font-size: 2.2rem; }
+    .pick h5 { font-size: 2.2rem; }
   }
   @media (max-width: 700px) {
     .filters { width: 100%; justify-content: space-between; }
-    .filters button { padding: 0 2.4vw; }
+    .filters { gap: 0; }
+    .filters button { padding: 0 2.1vw; font-size: .9375rem; }
   }
 </style>

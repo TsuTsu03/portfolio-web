@@ -1,0 +1,375 @@
+---
+import { labs, type LabId } from "../data/labs";
+import { canOffer, leafCases, OFFER_SECONDS, riders, stayRequests } from "../lib/labs";
+import { guest } from "../lib/sprites";
+import Icon from "./Icon.astro";
+import Sprite from "./Sprite.astro";
+
+interface Props { id: LabId; /** Shown on the home page, where the case study is a click away. */ linked?: boolean }
+const { id, linked = false } = Astro.props;
+const lab = labs[id];
+const nights = ["Thu 10", "Fri 11", "Sat 12", "Sun 13"];
+const bins = [["farmer", "Farmer sees it"], ["technician", "Technician checks"], ["retake", "Retake the photo"]];
+---
+<div class="lab" data-lab={id}>
+  <div class="lab-text">
+    <h3 class="display-tight">{lab.question}</h3>
+    <p class="lab-rule">{lab.rule}</p>
+    <div class="lab-controls" hidden>
+      <button type="button" class="btn btn-primary" data-run>{lab.run} <Icon name="play" class="size-4" /></button>
+      <button type="button" class="guard" role="switch" aria-checked="true"><span class="guard-track" aria-hidden="true"></span>{lab.guard}<span class="guard-state" aria-hidden="true">on</span></button>
+    </div>
+    <p class="lab-result" role="status">{lab.answer}</p>
+    <p class="meta">{lab.source} This is a simulation in your browser.</p>
+    {linked && <a class="link tap-target" href={`/work/${id}`}>Read how it is built <Icon name="arrow-right" class="size-5" /></a>}
+  </div>
+
+  <div class="window lab-window">
+    <div class="window-bar">{lab.name}</div>
+    <div class="stage" data-stage={id}>
+      {id === "tuloy" && (
+        <>
+          <ul class="nights">
+            {nights.map((night) => <li data-night><span>{night}</span><b data-owner>Free</b></li>)}
+          </ul>
+          <div class="guests" aria-hidden="true">
+            {stayRequests.map((request) => <span class="guest" data-guest={request.guest}><Sprite class="cut" frames={[guest]} scale={3} /><i></i></span>)}
+          </div>
+        </>
+      )}
+
+      {id === "hatid" && (
+        <>
+          <p class="clock"><span>Passenger waiting</span><b data-clock>0 s</b></p>
+          <ul class="riders">
+            {riders.map((rider) => (
+              <li data-rider={rider.name} data-out={!canOffer(rider) || undefined}>
+                <span class="rider-name">{rider.name}<span class="meta">{rider.km} km</span></span>
+                {canOffer(rider)
+                  ? <button type="button" class="reply" data-reply={rider.reply} disabled aria-label={`${rider.name} reply: ${rider.reply}. Change it.`}>{rider.reply}</button>
+                  : <span class="meta reply-none">{rider.busy ? "on another trip" : `quiet for ${rider.seenSeconds} s`}</span>}
+                <span class="bar" aria-hidden="true">{Array.from({ length: OFFER_SECONDS }, () => <i></i>)}</span>
+                <span class="outcome" data-outcome>{canOffer(rider) ? "" : "skipped"}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {id === "bantay-baha" && (
+        <>
+          <svg class="river" viewBox="0 0 300 150" shape-rendering="crispEdges" role="img" aria-label="Water level over one hour against the alert line">
+            <defs>
+              <pattern id="water" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 0h1v1H0zM2 2h1v1H2zM2 0h1v1H2zM0 2h1v1H0z" /></pattern>
+            </defs>
+            <g data-bars></g>
+            <path class="line" d="M0 60h300" />
+            <g data-flags></g>
+          </svg>
+          <p class="river-scale"><span>Alert line 450 cm</span><b data-count>0 alerts</b></p>
+          <label class="chop" hidden>Choppy water <input type="range" min="0" max="8" value="5" data-chop /></label>
+        </>
+      )}
+
+      {id === "ani" && (
+        <div class="bins">
+          {bins.map(([bin, label]) => (
+            <section aria-label={label}>
+              <h4>{label}<b data-total={bin}>0</b></h4>
+              <ul data-bin={bin}></ul>
+            </section>
+          ))}
+          <ul class="queue" data-queue aria-label="Photos waiting">
+            {leafCases.map((leaf, index) => <li data-leaf={index}><b>{leaf.crop}</b><span>{leaf.guess}</span><em></em></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { ALERT_LINE, LEVELS, alertChanges, claimStays, dispatch, leafCases, replies, riders, river, routeLeaf, shuffle, stayRequests, type Reply } from "../lib/labs";
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = () => calm.matches || document.documentElement.dataset.sky === "paused";
+  type Frame = () => void;
+  type Play = { frames: Frame[]; ms: number; result: string };
+
+  /** Each lab clears its stage and returns the frames that fill it again. */
+  const stages: Record<string, (stage: HTMLElement, guarded: boolean) => Play> = {
+    tuloy(stage, guarded) {
+      const nights = [...stage.querySelectorAll<HTMLElement>("[data-night]")];
+      const guests = new Map([...stage.querySelectorAll<HTMLElement>("[data-guest]")].map((el) => [Number(el.dataset.guest), el]));
+      const sold = nights.map(() => 0);
+      nights.forEach((night) => { delete night.dataset.state; night.querySelector("b")!.textContent = "Free"; });
+      guests.forEach((el) => delete el.dataset.state);
+      const claims = claimStays(shuffle(stayRequests), guarded);
+      const winner = claims.find((claim) => claim.won)!;
+      const frames = claims.map((claim) => () => {
+        guests.get(claim.guest)!.dataset.state = claim.won ? "won" : "lost";
+        if (!claim.won) return;
+        for (const index of claim.nights) {
+          sold[index]++;
+          nights[index].dataset.state = sold[index] > 1 ? "oversold" : "held";
+          nights[index].querySelector("b")!.textContent = sold[index] > 1 ? `Sold ${sold[index]} times` : `Guest ${claim.guest}`;
+        }
+      });
+      return {
+        frames, ms: 90,
+        result: guarded
+          ? `Guest ${winner.guest} got the stay. The other 19 were told which nights clash.`
+          : "All 20 guests were told yes. Sunday was sold 20 times, and 19 of them will arrive to a full house.",
+      };
+    },
+
+    hatid(stage, guarded) {
+      const clock = stage.querySelector<HTMLElement>("[data-clock]")!;
+      const rows = new Map([...stage.querySelectorAll<HTMLElement>("[data-rider]")].map((el) => [el.dataset.rider!, el]));
+      const chosen = riders.map((rider) => {
+        const reply = rows.get(rider.name)!.querySelector<HTMLElement>("[data-reply]")?.dataset.reply as Reply | undefined;
+        return { ...rider, reply: reply ?? rider.reply };
+      });
+      clock.textContent = "0 s";
+      rows.forEach((row) => {
+        if ("out" in row.dataset) return;
+        delete row.dataset.state;
+        row.style.setProperty("--spent", "0");
+        row.querySelector("[data-outcome]")!.textContent = "";
+      });
+      const offers = dispatch(chosen, guarded);
+      const frames = offers.flatMap((offer) => {
+        const row = rows.get(offer.rider)!;
+        // A long wait jumps ahead, so nobody watches two minutes of silence.
+        const seconds = Array.from({ length: offer.to - offer.from }, (_, i) => i + 1).filter((second) => second <= 15 || second % 15 === 0);
+        return seconds.map((second) => () => {
+          row.dataset.state = "asking";
+          row.style.setProperty("--spent", String(Math.min(second, 15)));
+          clock.textContent = `${offer.from + second} s`;
+          if (offer.from + second < offer.to) return;
+          row.dataset.state = offer.outcome === "accepted" ? "won" : "lost";
+          row.querySelector("[data-outcome]")!.textContent = offer.outcome;
+        });
+      });
+      const last = offers[offers.length - 1];
+      return {
+        frames, ms: 75,
+        result: last.outcome === "accepted" ? `${last.rider} accepted after ${last.to} seconds.`
+          : last.outcome === "waiting" ? `Two minutes later, the passenger is still waiting on ${last.rider}. Nobody else was asked.`
+          : `Nobody accepted. After ${last.to} seconds the passenger is told, instead of being left to wait.`,
+      };
+    },
+
+    "bantay-baha"(stage, guarded) {
+      const bars = stage.querySelector<SVGGElement>("[data-bars]")!;
+      const flags = stage.querySelector<SVGGElement>("[data-flags]")!;
+      const count = stage.querySelector<HTMLElement>("[data-count]")!;
+      const readings = river(Number(stage.querySelector<HTMLInputElement>("[data-chop]")!.value));
+      const changes = alertChanges(readings, guarded);
+      const say = (total: number) => `${total} ${total === 1 ? "alert" : "alerts"}`;
+      let barsDrawn = "", flagsDrawn = "", sent = 0;
+      bars.innerHTML = flags.innerHTML = "";
+      count.textContent = say(0);
+      const frames = readings.map((cm, minute) => () => {
+        const top = 60 - Math.round((cm - ALERT_LINE) * 1.2);
+        barsDrawn += `<path class="water" d="M${minute * 5} ${top}h5v${150 - top}h-5z"/><path class="surface" d="M${minute * 5} ${top}h5v3h-5z"/>`;
+        bars.innerHTML = barsDrawn;
+        const change = changes.find((item) => item.minute === minute);
+        if (!change) return;
+        sent++;
+        flagsDrawn += `<path class="flag" d="M${minute * 5 + 1} 8h2v${top - 12}h-2zM${minute * 5 + 3} 8h6v3h2v3h-2v3h-6z"/>`;
+        flags.innerHTML = flagsDrawn;
+        count.textContent = say(sent);
+      });
+      return {
+        frames, ms: 45,
+        result: guarded
+          ? `${say(changes.length)} in one hour: ${changes.map((change) => LEVELS[change.level]).join(", then ")}. Each one means something.`
+          : `${say(changes.length)} in one hour for the same river. After a night of that, people turn them off.`,
+      };
+    },
+
+    ani(stage, guarded) {
+      const queue = stage.querySelector<HTMLElement>("[data-queue]")!;
+      stage.toggleAttribute("data-unrouted", !guarded);
+      const cards = [...stage.querySelectorAll<HTMLElement>("[data-leaf]")].sort((a, b) => Number(a.dataset.leaf) - Number(b.dataset.leaf));
+      const totals = { farmer: 0, technician: 0, retake: 0 };
+      const show = () => stage.querySelectorAll<HTMLElement>("[data-total]").forEach((el) => { el.textContent = String(totals[el.dataset.total as keyof typeof totals]); });
+      cards.forEach((card) => { queue.append(card); card.querySelector("em")!.textContent = ""; delete card.dataset.harm; });
+      queue.hidden = false;
+      show();
+      const routed = leafCases.map((leaf) => routeLeaf(leaf, guarded));
+      const frames = routed.map((result, index) => () => {
+        const card = cards[index];
+        card.querySelector("em")!.textContent = result.note;
+        if (result.harm) card.dataset.harm = "";
+        stage.querySelector(`[data-bin="${result.bin}"]`)!.append(card);
+        totals[result.bin]++;
+        show();
+        queue.hidden = index === routed.length - 1;
+      });
+      const harm = routed.filter((result) => result.harm).length;
+      return {
+        frames, ms: 320,
+        result: guarded
+          ? "Three clear answers reached the farmer, one with a pesticide dose removed. Three went to a technician first, and two photos need a retake."
+          : `All 8 went straight to the farmer. ${harm} of them should not have.`,
+      };
+    },
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-lab]").forEach((lab) => {
+    const stage = lab.querySelector<HTMLElement>("[data-stage]")!;
+    const result = lab.querySelector<HTMLElement>(".lab-result")!;
+    const guard = lab.querySelector<HTMLButtonElement>("[role=switch]")!;
+    let timer = 0;
+
+    function run() {
+      clearTimeout(timer);
+      lab.dataset.ran = "";
+      const { frames, ms, result: outcome } = stages[lab.dataset.lab!](stage, guard.getAttribute("aria-checked") === "true");
+      const finish = () => { result.textContent = outcome; };
+      if (still()) {
+        frames.forEach((frame) => frame());
+        return finish();
+      }
+      result.textContent = "Running…";
+      let at = 0;
+      const tick = () => {
+        frames[at++]();
+        if (at < frames.length) timer = window.setTimeout(tick, ms);
+        else finish();
+      };
+      tick();
+    }
+
+    lab.querySelectorAll<HTMLElement>(".lab-controls, .chop").forEach((el) => { el.hidden = false; });
+    lab.querySelector("[data-run]")!.addEventListener("click", run);
+    guard.addEventListener("click", () => {
+      const on = guard.getAttribute("aria-checked") !== "true";
+      guard.setAttribute("aria-checked", String(on));
+      guard.querySelector(".guard-state")!.textContent = on ? "on" : "off";
+      run();
+    });
+    lab.querySelector("[data-chop]")?.addEventListener("input", run);
+    lab.querySelectorAll<HTMLButtonElement>("[data-reply]").forEach((button) => {
+      button.disabled = false;
+      button.addEventListener("click", () => {
+        const next = replies[(replies.indexOf(button.dataset.reply as Reply) + 1) % replies.length];
+        button.dataset.reply = button.textContent = next;
+        button.setAttribute("aria-label", `${button.closest<HTMLElement>("[data-rider]")!.dataset.rider} reply: ${next}. Change it.`);
+        run();
+      });
+    });
+
+    // The first run starts by itself, once most of the stage is on screen.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!("ran" in lab.dataset)) run();
+    }, { threshold: 0.6 }).observe(stage);
+  });
+</script>
+
+<style>
+  .lab { display: grid; gap: 28px 48px; align-items: start; }
+  .lab-text { display: grid; gap: 16px; justify-items: start; }
+  .lab-rule { color: var(--text-dim); }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 4px; }
+  .lab-result { min-height: 4.8em; font-size: 1.125rem; }
+  .guard { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+  .guard-track { position: relative; width: 48px; height: 24px; box-shadow: var(--notch); background: var(--ink); }
+  .guard-track::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; background: var(--tone-2); transition: translate .12s steps(3); }
+  .guard[aria-checked="true"] .guard-track { background: var(--text); }
+  .guard[aria-checked="true"] .guard-track::before { translate: 24px 0; background: var(--ink); }
+  .guard-state { min-width: 2.2em; color: var(--text-faint); }
+  .stage { display: grid; align-content: center; gap: 22px; min-height: 400px; padding: 22px; }
+
+  .nights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .nights li { display: grid; gap: 8px; padding: 12px 10px; border: 3px solid var(--line-strong); }
+  .nights b { font: 1.5rem/.9 var(--font-display); min-height: 1.8em; }
+  .nights [data-state="held"] { border-color: var(--text); background: var(--text); color: var(--ink); }
+  .nights [data-state="oversold"] { border-color: var(--text); background: var(--checker); }
+  .nights [data-state="oversold"] :is(b, span) { width: fit-content; padding: 2px 4px; background: var(--ink); }
+  .guests { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 14px 6px; justify-items: center; }
+  .guest { position: relative; }
+  .guest :global(svg) { display: block; max-width: 100%; height: auto; }
+  .guest[data-state="lost"] :global(svg) { opacity: .28; }
+  .guest[data-state="won"] { translate: 0 -8px; }
+  .guest[data-state="won"] i { position: absolute; inset: auto -4px -10px; height: 4px; background: var(--text); }
+
+  .clock { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--line); padding-bottom: 12px; }
+  .clock b { font: 2.6rem/.8 var(--font-display); }
+  .riders { display: grid; gap: 14px; }
+  .riders li { display: grid; grid-template-columns: 8.4rem 6rem minmax(0, 1fr) 5.6rem; align-items: center; gap: 12px; }
+  .riders [data-out] { color: var(--text-faint); }
+  .riders [data-out] .reply-none { grid-column: 2 / 4; }
+  .riders [data-out] .bar { display: none; }
+  .rider-name { display: flex; justify-content: space-between; gap: 8px; }
+  .reply { min-height: 36px; padding: 2px 8px; border: 3px solid var(--line-strong); text-align: left; }
+  @media (hover: hover) { .reply:hover:not(:disabled) { border-color: var(--text); background: var(--surface-raised); } }
+  .bar { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; height: 14px; }
+  .riders li { --spent: 0; }
+  .bar { background: linear-gradient(var(--text), var(--text)) 0 0 / calc(var(--spent) / 15 * 100%) 100% no-repeat, var(--surface-raised); }
+  .bar i { border-right: 2px solid var(--ink); }
+  .riders [data-state="lost"] .bar { opacity: .45; }
+  .riders [data-state="won"] .outcome { padding: 2px 6px; color: var(--ink); background: var(--text); width: fit-content; }
+
+  .river { display: block; width: 100%; height: auto; color: var(--tone-2); border-bottom: 3px solid var(--text); }
+  .river :global(.water) { fill: url(#water); }
+  .river :global(.surface), .river :global(.flag) { fill: var(--text); }
+  .river .line { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; }
+  .river-scale { display: flex; justify-content: space-between; align-items: baseline; }
+  .river-scale b { font: 2rem/.8 var(--font-display); }
+  .chop { display: flex; align-items: center; gap: 16px; min-height: 44px; }
+  .chop input { flex: 1; min-width: 0; height: 24px; appearance: none; background: linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 3px no-repeat; }
+  .chop input::-webkit-slider-thumb { appearance: none; width: 18px; height: 24px; background: var(--text); border: 0; border-radius: 0; }
+  .chop input::-moz-range-thumb { width: 18px; height: 24px; background: var(--text); border: 0; border-radius: 0; }
+
+  .bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-content: start; }
+  .bins h4 { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 3px solid var(--text); font-size: .9375rem; }
+  .bins h4 b { font: 1.6rem/.9 var(--font-display); }
+  .bins section ul { display: grid; gap: 8px; margin-top: 10px; }
+  /* With no rules there is only one place to go. */
+  .stage[data-unrouted] .bins section:first-child { grid-column: 1 / -1; }
+  .stage[data-unrouted] .bins section:first-child ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .stage[data-unrouted] .bins section:not(:first-child) { display: none; }
+  .queue { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .bins li { display: grid; gap: 1px; padding: 7px 9px; font-size: .875rem; line-height: 1.35; background: var(--surface); }
+  .bins li span, .bins li em { color: var(--text-dim); font-style: normal; }
+  .bins li em:empty { display: none; }
+  .bins [data-harm] { color: var(--ink); background: var(--text); }
+  .bins [data-harm] :is(span, em) { color: inherit; }
+
+  @media (min-width: 1000px) {
+    .lab { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .stage { min-height: 450px; }
+  }
+  /* On narrow screens the stage sits right under its controls. */
+  @media (max-width: 999.9px) {
+    .lab { gap: 16px; }
+    .lab-text { display: contents; }
+    .lab-window { order: 1; min-width: 0; }
+    .lab-result { order: 2; min-height: 3.2em; }
+    .lab-text > .meta { order: 3; }
+    .lab-text > .link { order: 4; justify-self: start; }
+  }
+  @media (max-width: 620px) {
+    .stage { padding: 16px 12px; min-height: 0; }
+    .nights { gap: 6px; }
+    .nights li { padding: 8px 6px; font-size: .875rem; }
+    .nights b { font-size: 1.25rem; }
+    .guests { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .riders li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+    .riders .bar { grid-row: 2; }
+    .riders [data-out] .reply-none { grid-column: auto; text-align: right; }
+    .riders [data-out] .outcome { display: none; }
+    .rider-name { justify-content: start; }
+    .outcome { min-width: 5.4rem; }
+    .bins { grid-template-columns: minmax(0, 1fr); }
+    .queue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (forced-colors: active) {
+    .guard-track::before, .bar { forced-color-adjust: none; }
+  }
+</style>

@@ -19,7 +19,7 @@ import { breadcrumbNode, personNode, resumeWebPageNode, websiteNode } from "../l
 const entries = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 /* Featured web builds plus every mobile build, so the résumé shows both kinds of work. */
 const selected = [
-  ...entries.filter((entry) => entry.data.featured && entry.data.category !== "Mobile").slice(0, 4),
+  ...entries.filter((entry) => entry.data.tier !== "earlier" && !["Mobile", "AI Automation"].includes(entry.data.category)).slice(0, 4),
   ...entries.filter((entry) => entry.data.category === "Mobile"),
   ...entries.filter((entry) => entry.data.category === "AI Automation"),
 ];

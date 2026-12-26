@@ -1,7 +1,8 @@
 ---
 caseNumber: "009"
-title: "Kwagi: Offline Study App for College Students"
-shortTitle: "Kwagi"
+title: "Offline Study App: Spaced Repetition Without an Account"
+shortTitle: "Offline Study App"
+productName: "Kwagi"
 summary: "Android and iOS study app where notes become flashcards, reviews are scheduled by a spaced repetition system, and everything works with the phone offline."
 metaDescription: "React Native and Expo study app case study: notes to flashcards, spaced repetition review, quizzes and local progress, all stored on the device."
 category: "Mobile"
@@ -24,6 +25,13 @@ architecture:
     rationale: "Students do not want to write their material twice. Deriving cards from notes they already wrote keeps one source and removes the dullest part of the work."
   - decision: "Schema versions recorded and kept backward compatible"
     rationale: "A store update cannot ask a phone to downgrade. Migrations that only move forward protect study history that exists nowhere else."
+checks:
+  date: 2026-12-26
+  tests: 28
+  detail: "28 tests covering scheduling, card generation, quizzes, backups and the database schema passed in a local run."
+limits:
+  - "It is not in an app store yet."
+  - "Progress lives on one device. Moving phones means exporting a backup."
 technologies:
   - "React Native"
   - "Expo"
@@ -42,12 +50,12 @@ liveUrl: null
 repositoryUrl: "https://github.com/TsuTsu03/kwagi-app"
 repositoryVisibility: "public"
 status: "In development"
-featured: false
-order: 6
-lastVerified: 2026-10-16
+tier: "product"
+order: 10
+lastVerified: 2026-12-26
 ---
 
-Revision happens in the gaps. Ten minutes before a class, a jeepney ride, a corridor
+The app is called Kwagi. Revision happens in the gaps. Ten minutes before a class, a jeepney ride, a corridor
 with one bar of signal. An app that needs to sign in and fetch before showing a card has
 already lost that window.
 

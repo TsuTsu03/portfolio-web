@@ -62,9 +62,9 @@ export const servicePages: ServicePage[] = [
       "An existing app is slow, fragile or hard to change, and the team needs to know whether to repair or rebuild.",
       "Leadership wants to use AI but needs a grounded plan instead of a demo.",
     ],
-    evidenceIds: ["clinicflow", "biyahero-express", "shiftdesk", "data-analysis-platform"],
+    evidenceIds: ["tuloy", "smiley", "biyahero-express", "invoice-review"],
     proofIntro:
-      "The advice comes from systems he has built and shipped himself: clinic scheduling, courier dispatch with cash-on-delivery reconciliation, workforce coordination and AI-assisted business analysis. Each case study names the problem, the architecture and what is verified.",
+      "The advice comes from systems he has built himself: stay booking with payments, multi-clinic records, courier dispatch with cash reconciliation, and invoice review. Each case study names the problem, the decisions, what each decision cost and what is still missing.",
     process: [
       {
         title: "Listen to the business",
@@ -160,9 +160,9 @@ export const servicePages: ServicePage[] = [
       "An existing React or Next.js system needs a careful audit, stabilization or feature build.",
       "A team needs an evidence-backed prototype without pretending it is already production-ready.",
     ],
-    evidenceIds: ["clinicflow", "smiley", "biyahero-express", "shiftdesk"],
+    evidenceIds: ["tuloy", "bantay-baha", "smiley", "clinicflow"],
     proofIntro:
-      "The portfolio contains shipped systems for healthcare operations, dental records, courier dispatch and workforce coordination. Each case study names the problem, architecture, ownership, deployment status and source visibility.",
+      "The portfolio covers booking, flood monitoring, dental records and clinic scheduling. Each case study names the problem, the decisions behind the design, the tests that ran, and whether the live link uses sample data.",
     process: [
       {
         title: "Map the operation",
@@ -263,9 +263,9 @@ export const servicePages: ServicePage[] = [
       "A human needs evidence, approval or recovery controls around automated work.",
       "The business can measure success, latency and cost per completed task.",
     ],
-    evidenceIds: ["lead-crm", "support-desk", "invoice-review", "data-analysis-platform"],
+    evidenceIds: ["ani", "lead-crm", "support-desk", "invoice-review"],
     proofIntro:
-      "Try the Lead CRM, Support Desk, and Invoice Review demos. Their case studies pair app screenshots with successful n8n runs, so you can see what happened before a person reviewed the result.",
+      "The crop diagnosis app shows how a model is kept inside rules it cannot skip. The Lead CRM, Support Desk, and Invoice Review case studies pair app screenshots with successful n8n runs, so you can see what happened before a person reviewed the result.",
     process: [
       {
         title: "Define the bounded job",
@@ -361,9 +361,9 @@ export const servicePages: ServicePage[] = [
       "One codebase has to serve Android and iOS without funding two separate teams.",
       "An existing React Native or Flutter app needs an audit, a data model it can migrate safely, or release checks it can trust.",
     ],
-    evidenceIds: ["kwagi", "tuklas"],
+    evidenceIds: ["hatid", "ani", "kwagi", "tuklas"],
     proofIntro:
-      "Two mobile case studies are published here: a React Native study app that keeps its whole loop on the device, and a Flutter camera field guide that keeps provider keys off it. Both are in development, neither is on the App Store or Google Play, and each case study says so alongside its source visibility and the date its status was last checked.",
+      "Four mobile case studies are published here: a ride dispatch platform, a crop diagnosis app, an offline study app and a species identification app. None is on the App Store or Google Play yet. Each case study says so and gives the date its status was last checked.",
     process: [
       {
         title: "Decide what the phone owns",
@@ -390,22 +390,22 @@ export const servicePages: ServicePage[] = [
       {
         question: "Is Den Jansen Flores a mobile app developer?",
         answer:
-          "Yes. Den is a full-stack and mobile app developer based in Muntinlupa City, Metro Manila. He builds Android and iOS apps with React Native and Expo, and with Flutter and Dart, and has published two mobile case studies: Kwagi and Tuklas.",
+          "Yes. Den is a full-stack and mobile app developer based in Muntinlupa City, Metro Manila. He builds Android and iOS apps with React Native and Expo, and with Flutter and Dart, and has published four mobile case studies: a ride dispatch platform, a crop diagnosis app, an offline study app and a species identification app.",
       },
       {
         question: "Does he build with React Native or with Flutter?",
         answer:
-          "Both, and the portfolio shows one of each. Kwagi is React Native with Expo, TypeScript, SQLite, NativeWind and Zustand. Tuklas is Flutter with Dart, Riverpod, go_router and a Supabase Edge Function. The choice follows what the app needs from the device and who will maintain it afterwards.",
+          "Both, and the portfolio shows each. The ride dispatch, crop diagnosis and offline study apps use React Native with Expo and TypeScript. The species identification app uses Flutter with Dart, Riverpod and go_router. The choice follows what the app needs from the device and who will maintain it afterwards.",
       },
       {
         question: "Are his mobile apps on the App Store or Google Play?",
         answer:
-          "Not yet. Kwagi and Tuklas are both marked in development. Kwagi has a public repository and a pipeline that produces clean Android, iOS and web exports, but a local build is not store availability and this site does not claim it.",
+          "Not yet, and this site does not claim it. The offline study app has a public repository and a pipeline that produces clean Android, iOS and web exports. The ride dispatch and crop diagnosis apps can be tried in a browser with sample data.",
       },
       {
         question: "Can he make an app work without a network?",
         answer:
-          "Yes, where the data allows it. Kwagi keeps notes, flashcards, review scheduling and progress in one local SQLite database with versioned migrations, so the app opens and works in airplane mode and sync stays a later decision rather than an early dependency.",
+          "Yes, where the data allows it. The offline study app keeps notes, flashcards, review scheduling and progress in one local SQLite database, so it works in airplane mode. The crop diagnosis app queues photos on the phone and sends them when signal returns.",
       },
     ],
     keywords: [

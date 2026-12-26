@@ -2,33 +2,40 @@
 caseNumber: "004"
 title: "ShiftDesk: Workforce Ticketing and Shift Tracking"
 shortTitle: "ShiftDesk"
-summary: "Workforce platform combining GPS-verified clock-ins, threaded support tickets and role-specific dashboards for employees and managers."
-metaDescription: "Workforce SaaS case study with GPS-verified clock-ins, threaded ticket lifecycles and role-separated employee and admin views."
+summary: "Workforce platform that records where each shift starts and ends, keeps every support conversation on its ticket and gives employees, admins and super admins their own view."
+metaDescription: "Workforce SaaS case study with location-stamped shifts, threaded support tickets, organization roles and exportable records."
 category: "SaaS"
 sector: "HR and internal operations"
 role: "Full-stack developer, schema through role dashboards"
 businessProblem: "Distributed teams often track attendance in one tool, raise IT problems in another and escalate through a group chat where requests disappear. Managers cannot see who is on shift and what is blocking them from the same place."
-solution: "ShiftDesk puts attendance and support inside one operating picture. Clock-ins carry location evidence, tickets move through named states with their history attached, and each role sees the decisions it is responsible for."
+solution: "ShiftDesk puts attendance and support in one picture. A clock-in stores the location the phone reported, tickets move through named states with their conversation attached, and each role sees the decisions it is responsible for."
 ownership:
-  - "Shift and attendance data model with location capture"
-  - "Ticket lifecycle and assignment logic"
-  - "Chat-first support thread per ticket"
-  - "Role-separated dashboards for employees, managers and administrators"
-  - "Authentication and access boundaries"
+  - "Shift model that stores the start and end location"
+  - "Ticket lifecycle with priority, assignment and comments"
+  - "Chat-style assistant for raising a ticket"
+  - "Separate dashboards for employees, admins and super admins"
+  - "Organizations, invitations and access checks on each route"
+  - "CSV export for shifts and tickets"
 architecture:
-  - decision: "Clock-in stores the captured coordinates with the shift record"
-    rationale: "Attendance disputes are settled against the record that created them rather than a separate location log that may not line up."
+  - decision: "The location is stored on the shift"
+    rationale: "An attendance question is settled against the record that created it, not a separate log that may not line up."
+    cost: "The coordinates come from the employee's device, so they are evidence and not proof."
   - decision: "The conversation belongs to the ticket"
     rationale: "Context and resolution live together, so reassigning a ticket carries its history."
-  - decision: "Dashboards derived per role from shared tables"
-    rationale: "One source of attendance and ticket data, three read models, no synchronisation between them."
+  - decision: "Routes act as the signed-in user"
+    rationale: "Queries run with the person's own session, so database policies still apply behind the route."
+limits:
+  - "A clock-in is not checked against a work site boundary."
+  - "It has no automated tests yet."
 technologies:
   - "Next.js"
+  - "TypeScript"
   - "Supabase"
   - "PostgreSQL"
+  - "Zod"
   - "Tailwind CSS"
 capabilities:
-  - "GPS-verified clock-in"
+  - "Location-stamped attendance"
   - "Ticket lifecycle management"
   - "Threaded support conversations"
   - "Role-based dashboards"
@@ -38,27 +45,20 @@ liveUrl: "https://employee-system-nine-rosy.vercel.app/"
 repositoryUrl: "https://github.com/TsuTsu03/employee-ticketing-system"
 repositoryVisibility: "public"
 status: "Deployed"
-featured: true
-order: 11
-lastVerified: 2026-08-15
+tier: "earlier"
+order: 14
+lastVerified: 2026-12-26
 ---
 
 A manager needs two answers at the start of a shift: who is working, and what is keeping
-them from working. ShiftDesk keeps both answers in the same operating picture.
+them from working. ShiftDesk keeps both in one place.
 
 ### Attendance keeps the evidence beside the claim
 
-A clock-in stores its captured location on the shift record. If attendance is questioned
-weeks later, the evidence is already attached to the event instead of waiting in another
-log to be matched by timestamp.
+If attendance is questioned weeks later, the reported location is already on the shift
+record instead of in another log that has to be matched by time.
 
 ### A ticket never loses its history
 
-The support thread belongs to the ticket. Reassignment carries the history with it, so the
-next person continues the diagnosis. Named states make progress visible without guessing
-from the age of the latest reply.
-
-### Evidence in the build
-
-Two related workflows sharing one source of truth, role-separated employee and manager
-surfaces, and evidence stored beside the event it may need to defend.
+Reassignment carries the conversation with it, so the next person continues the diagnosis
+instead of starting again.

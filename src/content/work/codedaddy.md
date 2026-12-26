@@ -1,8 +1,8 @@
 ---
 caseNumber: "008"
-title: "CodeDaddy: Browser-Based Web Development Learning Platform"
+title: "CodeDaddy: In-Browser Coding Platform with Sandboxed Grading"
 shortTitle: "CodeDaddy"
-summary: "Free, project-led learning platform that teaches front-end development through small browser-based coding tasks, live previews and deterministic checks."
+summary: "Free learning platform that runs and grades HTML, CSS, JavaScript, React and TypeScript entirely in the browser. Learner code runs in locked-down frames, and 2,760 guided steps are typed data that automated checks can reject before release."
 metaDescription: "CodeDaddy case study: a free, Philippines-first front-end learning platform with in-browser coding, deterministic checks and offline access."
 category: "SaaS"
 sector: "Education technology"
@@ -16,15 +16,32 @@ ownership:
   - "Deterministic grading, curriculum integrity checks and real-browser regression harnesses"
   - "Local-first progress, offline course access and phone-sized learning workflows"
   - "Supabase authentication, persistence routes, row-level access policies and certificate gates"
+system:
+  - stage: "Write"
+    parts: ["Browser editor", "Typed lesson data"]
+    does: "The task, the starting code and its checks come from one lesson model."
+  - stage: "Run"
+    parts: ["Sandboxed frame", "Compiler in the browser"]
+    does: "Learner code runs without access to the site around it."
+  - stage: "Grade"
+    parts: ["Separate grading frame", "Deterministic checks"]
+    does: "The same code always gets the same result and a specific reason."
+  - stage: "Keep"
+    parts: ["Local progress", "Optional sync"]
+    does: "Progress is saved on the device first. An account adds sync."
 architecture:
   - decision: "Deterministic checks before model-generated feedback"
     rationale: "A learner gets a repeatable pass or a specific requirement to inspect. Core grading does not depend on a probabilistic answer or a paid model call."
+    cost: "Feedback covers only the mistakes someone wrote a check for."
   - decision: "Purpose-specific sandboxed frames"
     rationale: "Learner code, previews and graders run in separate frames with only the browser capabilities each task needs, keeping authored content and application state outside the execution boundary."
+    cost: "Frames cannot share state, so every result crosses over as a plain message."
   - decision: "Curriculum authored as typed data"
     rationale: "Courses, projects, steps and assertions share one closed model, so automated gates can catch broken starts, unreachable solutions and malformed teaching content before release."
+    cost: "Authors write structured data instead of free text."
   - decision: "Useful without an account"
     rationale: "Progress is saved in the browser first. Signing in adds explicit cross-device sync without making authentication a gate to the free learning path."
+    cost: "Progress stays on one device until the learner signs in."
 technologies:
   - "Next.js 16"
   - "React 19"
@@ -32,6 +49,9 @@ technologies:
   - "Tailwind CSS 4"
   - "Supabase"
   - "PostgreSQL"
+limits:
+  - "Checks run on real browsers, but there is no unit test suite."
+  - "Database and computer courses are still in development."
 capabilities:
   - "Ten-course front-end learning path"
   - "In-browser editor and live preview"
@@ -45,9 +65,9 @@ liveUrl: "https://www.codedaddy.online/"
 repositoryUrl: "https://github.com/TsuTsu03/interactive-career-academy"
 repositoryVisibility: "public"
 status: "Deployed"
-featured: true
+tier: "flagship"
 order: 5
-lastVerified: 2026-09-09
+lastVerified: 2026-12-26
 ---
 
 CodeDaddy begins with a practical constraint: a new learner should be able to write code

@@ -20,6 +20,8 @@ const work = defineCollection({
         title: z.string().min(3),
         /** Short form used in dense UI (cards, breadcrumbs, nav). */
         shortTitle: z.string().min(2),
+        /** The name shown inside the app, when it differs from the title. */
+        productName: z.string().min(2).optional(),
         summary: z.string().min(40),
         /**
          * Search-result description. Optional: when absent the summary is
@@ -36,8 +38,20 @@ const work = defineCollection({
         /** What Den personally built. Never inferred — stated per entry. */
         ownership: z.array(z.string().min(4)).min(2),
         architecture: z
-          .array(z.object({ decision: z.string(), rationale: z.string() }))
+          .array(z.object({ decision: z.string(), rationale: z.string(), cost: z.string().optional() }))
           .default([]),
+        /** The path one request takes, in order. */
+        system: z
+          .array(z.object({ stage: z.string(), parts: z.array(z.string()).min(1), does: z.string() }))
+          .default([]),
+        /** Automated tests that passed in a recorded run on this date. */
+        checks: z
+          .object({ date: z.coerce.date(), tests: z.number().int().positive(), detail: z.string().min(20) })
+          .optional(),
+        /** What broke, and the fix. */
+        incidents: z.array(z.object({ broke: z.string(), fix: z.string() })).default([]),
+        /** What it does not do yet. */
+        limits: z.array(z.string()).default([]),
         technologies: z.array(z.string()).min(2),
         /** Capabilities demonstrably present in the shipped build. */
         capabilities: z.array(z.string()).default([]),
@@ -57,7 +71,8 @@ const work = defineCollection({
 
         /** Verified deployment state, checked on `lastVerified`. */
         status: z.enum(["Deployed", "Deployment offline", "In development"]),
-        featured: z.boolean().default(false),
+        /** Gallery group. Flagships lead the site and the résumé. */
+        tier: z.enum(["flagship", "product", "earlier"]),
         order: z.number().int().positive(),
         lastVerified: z.coerce.date(),
         /**

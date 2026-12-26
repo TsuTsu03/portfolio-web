@@ -1,7 +1,8 @@
 ---
 caseNumber: "010"
-title: "Tuklas: Camera Field Guide for Android and iOS"
-shortTitle: "Tuklas"
+title: "Species Identification App: On-Device Photo Checks"
+shortTitle: "Species Identification App"
+productName: "Tuklas"
 summary: "Flutter field guide that turns a phone camera into a way to identify plants, animals and everyday objects, then keeps every scan in a local discovery journal."
 metaDescription: "Flutter case study: a camera field guide with photo validation, a discovery journal, collections, narration and an honest demo mode when no backend is set."
 category: "Mobile"
@@ -27,6 +28,9 @@ architecture:
     rationale: "A build with no backend configured cannot analyse a photo. It offers labelled sample discoveries instead, never presents the user's own photo as the subject, and never saves that photo with a sample."
   - decision: "Journal and photos stay on the device"
     rationale: "The first release has no account. Keeping personal records local means there is no server copy to protect, and sync can arrive later as an explicit choice."
+limits:
+  - "The identification service is written but not deployed, so live identification is not claimed."
+  - "The app has not been checked on a physical phone."
 technologies:
   - "Flutter"
   - "Dart"
@@ -45,12 +49,12 @@ liveUrl: null
 repositoryUrl: null
 repositoryVisibility: "private"
 status: "In development"
-featured: false
-order: 7
-lastVerified: 2026-10-16
+tier: "product"
+order: 11
+lastVerified: 2026-12-26
 ---
 
-The question is always the same shape. What is this plant, this bird, this insect on the
+The app is called Tuklas, Filipino for discover. The question is always the same shape. What is this plant, this bird, this insect on the
 wall. Tuklas answers it with the camera already in hand, and then keeps the answer.
 
 ### The phone filters before the server pays

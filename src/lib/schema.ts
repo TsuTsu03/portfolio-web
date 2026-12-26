@@ -458,7 +458,7 @@ export function projectNode(
   const base = {
     "@id": `${url}#project`,
     name: data.title,
-    alternateName: data.shortTitle,
+    alternateName: data.productName ? [data.shortTitle, data.productName] : data.shortTitle,
     description: data.summary,
     url,
     image: imageUrl,

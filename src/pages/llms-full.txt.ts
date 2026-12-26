@@ -33,12 +33,12 @@ export const GET: APIRoute = async () => {
     .map((entry) => {
       const { data } = entry;
       const architecture = data.architecture
-        .map((item) => `- **${item.decision}**: ${item.rationale}`)
+        .map((item) => `- **${item.decision}**: ${item.rationale}${item.cost ? ` Trade-off: ${item.cost}` : ""}`)
         .join("\n");
 
       return `## ${data.title}
 
-Canonical case study: ${SITE_URL}/work/${entry.id}
+Canonical case study: ${SITE_URL}/work/${entry.id}${data.productName ? `\nIn-app name: ${data.productName}` : ""}
 
 ${data.summary}
 
@@ -53,6 +53,11 @@ ${data.ownership.map((item) => `- ${item}`).join("\n")}
 
 **Architecture decisions**:
 ${architecture || "- No architecture notes published."}
+
+**Recorded checks**: ${data.checks ? `${data.checks.detail} Date: ${data.checks.date.toISOString().slice(0, 10)}.` : "None published."}
+
+**Known limits**:
+${data.limits.map((item) => `- ${item}`).join("\n") || "- None listed."}
 
 **Technology**: ${data.technologies.join(", ")}
 

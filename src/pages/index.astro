@@ -30,6 +30,7 @@ const projects = entries.filter((entry) => entry.data.category !== "AI Automatio
 const insights = sortInsights(await getCollection("insights"));
 
 const liveCount = entries.filter((entry) => entry.data.status === "Deployed").length;
+const testCount = entries.reduce((total, entry) => total + (entry.data.checks?.tests ?? 0), 0);
 const repoCount = entries.filter((entry) => entry.data.repositoryUrl !== null).length;
 
 /** The most recent verification date across the collection, stated once. */
@@ -71,6 +72,7 @@ const jsonLd = [
     projectCount={entries.length}
     liveCount={liveCount}
     repoCount={repoCount}
+    testCount={testCount}
     verified={verified}
     verifiedIso={verifiedIso}
   />

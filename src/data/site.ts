@@ -24,7 +24,7 @@ export const BUSINESS_URL = "https://stackwise-solutions.com/";
 export const BUSINESS_ID = "https://stackwise-solutions.com/#organization";
 export const BUSINESS_LOGO = "https://stackwise-solutions.com/icon.svg";
 export const BUSINESS_EMAIL = "hello@stackwise-solutions.com";
-export const SITE_UPDATED = "2026-12-23";
+export const SITE_UPDATED = "2026-12-26";
 
 /**
  * Retired hosts, kept so redirects and machine feeds can state where the site
@@ -303,7 +303,7 @@ export const faqs = [
   {
     question: "What does Den Jansen Flores do?",
     answer:
-      "Den Jansen Flores helps businesses run better with software. He builds custom web platforms, mobile apps and AI-assisted tools for work that has outgrown spreadsheets, chat threads and disconnected apps, and he offers technology consulting before and during the build. His documented work covers clinic management, dental records, courier logistics, workforce operations, short-stay booking, flood monitoring, ride-hailing, crop health and AI-assisted business analysis. He owns the system from database to screen, so a business deals with one accountable person.",
+      "Den Jansen Flores helps businesses run better with software. He builds custom web platforms, mobile apps and AI-assisted tools for work that has outgrown spreadsheets, chat threads and disconnected apps, and he offers technology consulting before and during the build. His documented work covers stay booking, ride dispatch, flood monitoring, crop diagnosis, dental records, clinic scheduling, courier logistics, workforce operations and data analysis. He owns the system from database to screen, so a business deals with one accountable person.",
   },
   {
     question: "What services does he offer businesses?",
@@ -318,7 +318,7 @@ export const faqs = [
   {
     question: "What is his primary stack?",
     answer:
-      "His core stack is React, Next.js and TypeScript on the front end, with Supabase, PostgreSQL and Node.js behind it. He uses Tailwind CSS for interface systems. On mobile he builds for Android and iOS with React Native and Expo, and with Flutter and Dart. His AI work uses OpenAI and Claude APIs with tool calling, retrieval and schema-constrained output rather than a chat box added at the end.",
+      "His core stack is React, Next.js and TypeScript on the front end, with Supabase, PostgreSQL and Node.js behind it. For cloud systems he uses AWS serverless services defined in Terraform. On mobile he builds for Android and iOS with React Native and Expo, and with Flutter and Dart. His AI work uses OpenAI and Claude APIs with tool calling, retrieval and schema-constrained output rather than a chat box added at the end.",
   },
   {
     question: "What does he mean by agentic AI engineering?",
@@ -328,7 +328,7 @@ export const faqs = [
   {
     question: "Is Den Jansen Flores a mobile app developer?",
     answer:
-      "Yes. Den Jansen Flores builds Android and iOS apps with React Native and Expo, and with Flutter and Dart. His mobile work covers on-device data, camera and media pipelines, offline behaviour and release checks. Four mobile case studies are published on this site: Hatid, a ride-hailing app with a serverless AWS backend; Ani, a crop health app with an Amazon Bedrock diagnosis pipeline; Kwagi, a React Native study app; and Tuklas, a Flutter camera field guide.",
+      "Yes. Den Jansen Flores builds Android and iOS apps with React Native and Expo, and with Flutter and Dart. His mobile work covers on-device data, camera and media pipelines, offline behaviour and release checks. Four mobile case studies are published on this site: a ride dispatch platform with a serverless AWS backend, a crop diagnosis app with an Amazon Bedrock pipeline, an offline study app in React Native, and a species identification app in Flutter.",
   },
   {
     question: "What is his professional background?",

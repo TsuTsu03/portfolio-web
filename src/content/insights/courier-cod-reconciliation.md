@@ -4,7 +4,7 @@ description: "A field-oriented explanation of shipment lifecycle data, proof of 
 summary: "COD reconciliation becomes easier to inspect when the cash obligation stays attached to the shipment that created it."
 topic: "Logistics operations software"
 published: 2026-09-09
-updated: 2026-09-09
+updated: 2026-12-26
 relatedWork:
   - "biyahero-express"
 keywords:
@@ -26,7 +26,7 @@ assignment becomes a delivery attempt and a completed delivery can create proof 
 cash obligation. Splitting those stages into disconnected records makes reconciliation
 a manual matching exercise.
 
-In Biyahero Express, lifecycle stages stay attached to one shipment. That gives dispatch
+In the courier operations platform, lifecycle stages stay attached to one shipment. That gives dispatch
 and finance the same account of what happened instead of separate versions that need to
 be compared later.
 
@@ -42,7 +42,7 @@ shipment, driver activity and delivery proof that produced it.
 ## Dashboards should read the working data
 
 An operational dashboard loses value when it reports from a copied dataset that lags
-behind dispatch. Biyahero Express builds its status and reconciliation views from the
+behind dispatch. The courier platform builds its status and reconciliation views from the
 same records used by the workflow.
 
 That choice keeps the interface honest. A late remittance remains visible as an open
@@ -53,4 +53,5 @@ one.
 
 Before drawing the dashboard, I trace what must remain accountable after each handoff.
 For courier COD, the answer is the shipment, its status, its evidence and the money it
-created. The related case study documents the implementation and the exact parts I owned.
+created. The related case study lists the parts I built and says which of them still run on
+sample data.

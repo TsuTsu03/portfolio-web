@@ -6,7 +6,7 @@ export const agents = [
     title: "Mara | Sales and Marketing AI Agent",
     description: "Explore Mara's sample prospect research, evidence review, outreach approval and reply routing. This public demo uses fictional data and sends no email.",
     summary: "Mara researches prospects, keeps evidence beside each lead, prepares outreach for review and pauses follow-up when someone replies.",
-    built: "A private Google Apps Script workspace with lead qualification, draft review, approval and reply-aware workflows.",
+    built: "A private TypeScript app that finds businesses, keeps a quotation for every fact, and sends nothing until a person approves the exact text. It honors unsubscribe requests, stays inside a monthly model budget, and passed 653 automated tests on 26 December 2026.",
     demo: "Mara's StackWise workspace interface with browser-only fictional prospects. No web research, mailbox access or email sending occurs here.",
     demoUrl: "/agent-demos/mara/index.html",
     screenshot: "/agent-demos/mara-workspace.png",

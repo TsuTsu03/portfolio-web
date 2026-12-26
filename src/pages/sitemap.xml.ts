@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
          site-wide date across every URL tells a crawler nothing about which
          page is worth fetching again. */
       lastmod: entry.data.lastVerified.toISOString().slice(0, 10),
-      priority: entry.data.featured ? "0.9" : "0.8",
+      priority: entry.data.tier === "flagship" ? "0.9" : "0.8",
     })),
     ...servicePages.map((service) => ({
       path: `/services/${service.slug}`,

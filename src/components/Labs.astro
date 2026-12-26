@@ -1,0 +1,49 @@
+---
+import { labIds, labs } from "../data/labs";
+import { bitmapPath, labIcons } from "../lib/sprites";
+import Lab from "./Lab.astro";
+---
+{/* Without scripts every system stays on the page, one after another. */}
+<div class="labs">
+  <div class="cartridges" role="group" aria-label="Choose a system" hidden>
+    {labIds.map((id, index) => (
+      <button type="button" data-cartridge={id} aria-pressed={index === 0} aria-controls={`lab-${id}`}>
+        <svg viewBox="0 0 16 16" width="48" height="48" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d={bitmapPath(labIcons[id])} /></svg>
+        <span>{labs[id].name}</span>
+      </button>
+    ))}
+  </div>
+  {labIds.map((id) => <div class="lab-panel" id={`lab-${id}`}><Lab id={id} linked /></div>)}
+</div>
+<script is:inline>
+  // Runs in place, so the page never paints four panels and then folds them.
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const buttons = root.querySelectorAll("[data-cartridge]");
+    const choose = (id) => {
+      root.querySelectorAll(".lab-panel").forEach((panel) => { panel.hidden = panel.id !== `lab-${id}`; });
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.cartridge === id)));
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.cartridge)));
+    root.querySelector(".cartridges").hidden = false;
+    choose(buttons[0].dataset.cartridge);
+  })();
+</script>
+
+<style>
+  .labs { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .cartridges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 3px; }
+  .cartridges button { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 14px 18px; text-align: left; font: 1.75rem/.9 var(--font-display); background: var(--ink); box-shadow: var(--notch), inset 0 -6px var(--tone-1); }
+  .cartridges svg { flex: none; }
+  @media (hover: hover) { .cartridges button:hover { background: var(--surface-raised); } }
+  .cartridges [aria-pressed="true"], .cartridges [aria-pressed="true"]:hover { color: var(--ink); background: var(--text); box-shadow: var(--notch), inset 0 6px var(--tone-2); }
+  @media (max-width: 1000px) {
+    .cartridges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .cartridges { gap: 12px; }
+    .cartridges button { min-height: 64px; padding: 10px; gap: 10px; font-size: 1.4rem; }
+    .cartridges svg { width: 32px; height: 32px; }
+  }
+  @media (forced-colors: active) { .cartridges [aria-pressed="true"] { outline: 2px solid; } }
+</style>

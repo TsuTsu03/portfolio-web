@@ -5,14 +5,17 @@ interface Props {
   projectCount: number;
   liveCount: number;
   repoCount: number;
+  /** Tests that passed in the dated runs the case studies cite. */
+  testCount: number;
   /** Date every deployment link was last checked. */
   verified: string;
   verifiedIso: string;
 }
-const { projectCount, liveCount, repoCount, verified, verifiedIso } = Astro.props;
-const figures = [
+const { projectCount, liveCount, repoCount, testCount, verified, verifiedIso } = Astro.props;
+const figures: { value: string; label: string; blocks?: number }[] = [
   { value: person.yearsActive, label: "Years building web systems" },
   { value: String(projectCount), label: "Documented builds" },
+  { value: testCount.toLocaleString("en-US"), label: "Tests passed in dated runs. One block per 100.", blocks: Math.round(testCount / 100) },
   { value: String(liveCount), label: "Linked live deployments" },
   { value: String(repoCount), label: "Public repositories" },
 ];
@@ -26,26 +29,26 @@ const figures = [
     </div>
     <dl class="proof-figures">
       {figures.map((figure) => (
-        <div style={`--count:${parseInt(figure.value)}`}><dt>{figure.label}</dt><dd class="display">{figure.value}</dd></div>
+        <div style={`--count:${figure.blocks ?? parseInt(figure.value)}`}><dt>{figure.label}</dt><dd class="display">{figure.value}</dd></div>
       ))}
     </dl>
     <div class="proof-bottom">
       <p>Independent and client work. Each case study names my contribution.</p>
-      <p>Deployment links checked <time datetime={verifiedIso}>{verified}</time>. Career Path is no longer hosted.</p>
+      <p>Deployment links checked <time datetime={verifiedIso}>{verified}</time>.</p>
     </div>
   </div>
 </section>
 
 <style>
   .proof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-  .proof-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 2.5rem 2rem; margin-block: 2.5rem; }
+  .proof-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 2.5rem 2rem; margin-block: 2.5rem; }
   .proof-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; }
   .proof-figures dt { color: var(--text-dim); }
   /* One block for every unit counted. */
-  .proof-figures dt::before { content: ""; display: block; width: calc(var(--count) * 12px); height: 20px; margin-block: 16px 12px; background: repeating-linear-gradient(90deg, var(--text) 0 9px, transparent 9px 12px); }
+  .proof-figures dt::before { content: ""; display: block; width: calc(var(--count) * 12px); max-width: 100%; height: 20px; margin-block: 16px 12px; background: repeating-linear-gradient(90deg, var(--text) 0 9px, transparent 9px 12px); }
   .proof-bottom { display: grid; gap: .5rem 2rem; color: var(--text-faint); font-size: .9375rem; }
   @media (max-width: 700px) {
-    .proof-figures { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
+    .proof-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1rem; }
     .proof-figures dt::before { width: calc(var(--count) * 8px); background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 8px); }
   }
   @media (min-width: 768px) { .proof-bottom { grid-template-columns: 1fr 1fr; } }

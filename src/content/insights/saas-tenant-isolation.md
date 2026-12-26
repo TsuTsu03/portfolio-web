@@ -1,13 +1,13 @@
 ---
 title: "How I design tenant isolation for operational SaaS"
-description: "A practical account of tenant identity, database access boundaries and role-specific interfaces, drawn from two documented SaaS builds."
-summary: "Tenant isolation works when the application establishes identity once, carries it through the request and lets the data layer enforce the boundary."
+description: "A practical account of tenant identity, database access rules and the mistake a first version makes, drawn from a public dental SaaS build."
+summary: "Tenant isolation works when the database looks up who is asking and decides what they can read, so no screen or route has to remember a filter."
 topic: "Multi-tenant SaaS architecture"
 published: 2026-09-09
-updated: 2026-09-09
+updated: 2026-12-26
 relatedWork:
-  - "clinicflow"
   - "smiley"
+  - "biyahero-express"
 keywords:
   - "multi-tenant SaaS"
   - "row-level security"
@@ -17,42 +17,46 @@ keywords:
 ---
 
 The short answer is that tenant isolation cannot depend on every screen remembering to
-add the correct filter. I establish the tenant or user boundary at the start of the
-request, carry it through the session and enforce it again beside the data.
+add the correct filter. The database should look up who is asking, find their company and
+role, and return only the rows they may see.
 
-## Start with the boundary, not the dashboard
+## Start with the person, not the address bar
 
-In Smiley, a clinic is resolved from its subdomain. That tenant identity belongs to the
-request before the application reads patient or appointment data. The same scope then
-follows every query through policy.
+In Smiley, a dental platform, the clinic comes from the signed-in person's profile. Two
+small database functions return the caller's clinic and role, and every policy uses them.
 
-ClinicFlow uses a related rule for roles. Patients, practitioners and administrators do
-not receive one large dashboard with hidden controls. They receive separate surfaces for
-their work, while row-level policies decide which records each session can read.
+A clinic name in a web address is useful for branding. It should never be the thing that
+grants access, because anyone can type a different one.
+
+## The first version was too open
+
+Smiley's starting schema let any signed-in person read every clinic's patients. That is a
+common way to begin, because it makes the screens work. It is also a disclosure waiting
+for a second customer.
+
+The next migration drops those policies and replaces them with rules tied to the caller's
+clinic and role. PostgreSQL combines permissive policies with "or", so leaving one open
+rule in place would have undone all the strict ones. Dropping the old rules matters as
+much as writing the new ones.
 
 ## Keep authorization close to the records
 
 An interface check helps people understand what they can do, but it is not the final
-access boundary. A route can be called directly. A component can be changed. Data rules
-need to survive both cases.
+boundary. A route can be called directly. A component can be changed. Rules beside the
+data survive both.
 
-For these builds, PostgreSQL and Supabase policies hold the decisive checks. That makes a
-missed interface condition less likely to expose another clinic's or patient's records.
+The cost is concentration. If every policy depends on two functions, a mistake there
+reaches every table, so those functions deserve the closest review in the project.
 
-## Make the safe path the default
+## Child records need the same rule
 
-A useful tenancy model should reduce the number of places where a developer has to
-remember the tenant. Smiley stores clinic branding in the tenant record and uses one
-shared schema with tenant-scoped policies. Adding a clinic is a data operation, not a
-fork of the application.
-
-The same principle applies to roles. ClinicFlow keeps appointment status on one record
-and gives each role a focused view over that shared source. The data stays consistent
-while the interface stays specific to the job.
+Order events, route stops and invoice lines often have no company column of their own.
+The courier platform's schema checks them through the parent record. Without that, a
+person could read another company's invoice lines by guessing an identifier.
 
 ## What I verify before calling it isolated
 
-I look for three things: identity is established before protected reads, direct data
-access is constrained by policy and ordinary product flows do not require callers to
-restate the boundary manually. The related case studies show where those decisions sit
-in the two builds.
+I look for three things: no open policy left over from an earlier version, a rule on every
+table including the child tables, and a test that signs in as one company and asks for
+another's record. Smiley's policies are written and public. That last test still needs a
+live database, and I would not take a paying clinic without it.
