@@ -54,7 +54,7 @@ repositoryUrl: "https://github.com/TsuTsu03/thrift-store"
 repositoryVisibility: "public"
 status: "Deployed"
 tier: "earlier"
-order: 13
+order: 14
 lastVerified: 2026-12-26
 ---
 

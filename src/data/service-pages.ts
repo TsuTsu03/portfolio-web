@@ -263,9 +263,9 @@ export const servicePages: ServicePage[] = [
       "A human needs evidence, approval or recovery controls around automated work.",
       "The business can measure success, latency and cost per completed task.",
     ],
-    evidenceIds: ["ani", "lead-crm", "support-desk", "invoice-review"],
+    evidenceIds: ["prior-auth", "ani", "lead-crm", "support-desk", "invoice-review"],
     proofIntro:
-      "The crop diagnosis app shows how a model is kept inside rules it cannot skip. The Lead CRM, Support Desk, and Invoice Review case studies pair app screenshots with successful n8n runs, so you can see what happened before a person reviewed the result.",
+      "The prior authorization project and the crop diagnosis app show how a model is kept inside rules it cannot skip. The Lead CRM, Support Desk, and Invoice Review case studies pair app screenshots with successful n8n runs, so you can see what happened before a person reviewed the result.",
     process: [
       {
         title: "Define the bounded job",

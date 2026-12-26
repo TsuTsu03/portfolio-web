@@ -73,7 +73,7 @@ repositoryUrl: "https://github.com/TsuTsu03/saas-data-analysis-platform"
 repositoryVisibility: "public"
 status: "Deployed"
 tier: "product"
-order: 8
+order: 9
 lastVerified: 2026-12-26
 ---
 

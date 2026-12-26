@@ -51,7 +51,7 @@ repositoryUrl: "https://github.com/TsuTsu03/kwagi-app"
 repositoryVisibility: "public"
 status: "In development"
 tier: "product"
-order: 10
+order: 11
 lastVerified: 2026-12-26
 ---
 

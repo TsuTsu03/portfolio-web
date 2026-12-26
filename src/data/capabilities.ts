@@ -123,7 +123,17 @@ export const capabilityGroups: CapabilityGroup[] = [
       {
         name: "AI evaluation",
         proof: "Recorded cases replay on every change, and the build fails if a dose or an unsourced step gets through.",
-        provenBy: ["Crop Diagnosis AI"],
+        provenBy: ["Crop Diagnosis AI", "Prior Authorization AI"],
+      },
+      {
+        name: "Verified evidence for AI output",
+        proof: "Every fact needs an exact quote with the right label and unit. Code applies the policy, so the model never decides.",
+        provenBy: ["Prior Authorization AI"],
+      },
+      {
+        name: "Retrieval in Python with pgvector",
+        proof: "Word and meaning search on PostgreSQL, measured on held-out charts and compared with reranking and with reading everything.",
+        provenBy: ["Prior Authorization AI"],
       },
       {
         name: "Structured model output",

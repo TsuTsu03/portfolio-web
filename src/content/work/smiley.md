@@ -70,7 +70,7 @@ repositoryUrl: "https://github.com/TsuTsu03/smiley-app"
 repositoryVisibility: "public"
 status: "Deployed"
 tier: "product"
-order: 6
+order: 7
 lastVerified: 2026-12-26
 ---
 

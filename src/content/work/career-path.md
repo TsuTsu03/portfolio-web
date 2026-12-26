@@ -54,7 +54,7 @@ repositoryUrl: "https://github.com/TsuTsu03/career-path"
 repositoryVisibility: "public"
 status: "Deployed"
 tier: "product"
-order: 9
+order: 10
 lastVerified: 2026-12-26
 ---
 

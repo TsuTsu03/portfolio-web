@@ -293,7 +293,7 @@ const facts = [
         <div class="shell mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {data.incidents.length > 0 && (
             <section aria-labelledby="incidents-heading">
-              <h2 id="incidents-heading" class="display-tight mb-5 text-4xl/none">{data.tier === "flagship" ? "What broke on the first real deploy" : "What broke, and the fix"}</h2>
+              <h2 id="incidents-heading" class="display-tight mb-5 text-4xl/none">{data.tier === "flagship" && data.technologies.includes("AWS Lambda") ? "What broke on the first real deploy" : "What broke, and the fix"}</h2>
               <ul class="ledger">
                 {data.incidents.map((item) => <li><p class="text-text">{item.broke}</p><p>{item.fix}</p></li>)}
               </ul>
