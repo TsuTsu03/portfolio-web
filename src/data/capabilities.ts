@@ -71,7 +71,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       {
         name: "Multi-tenant isolation with row-level security",
         proof: "PostgreSQL policies read the caller's clinic and role, so no screen has to remember a filter.",
-        provenBy: ["Smiley", "Courier Operations"],
+        provenBy: ["Smiley", "ShiftDesk", "Courier Operations"],
       },
       {
         name: "Payment and webhook security",
@@ -226,7 +226,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       {
         name: "CI pipelines",
         proof: "GitHub Actions run lint, type checks and tests on each push. The cloud systems add Terraform validation and policy scans, and deploy with short-lived roles instead of stored AWS keys.",
-        provenBy: ["Stay Booking Platform", "Ride Dispatch Platform", "Flood Monitoring Platform", "Crop Diagnosis AI", "ClinicFlow", "Data Analysis Platform", "Career Path"],
+        provenBy: ["Stay Booking Platform", "Ride Dispatch Platform", "Flood Monitoring Platform", "Crop Diagnosis AI", "ClinicFlow", "Data Analysis Platform", "ShiftDesk", "Career Path"],
       },
       {
         name: "Cost design",

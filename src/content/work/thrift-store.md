@@ -53,8 +53,8 @@ liveUrl: "https://thrift-store-beige.vercel.app/"
 repositoryUrl: "https://github.com/TsuTsu03/thrift-store"
 repositoryVisibility: "public"
 status: "Deployed"
-tier: "earlier"
-order: 14
+tier: "product"
+order: 15
 lastVerified: 2026-12-26
 ---
 

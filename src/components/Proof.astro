@@ -43,7 +43,7 @@ const figures: { value: string; label: string; blocks?: number }[] = [
   .proof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
   .proof-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 2.5rem 2rem; margin-block: 2.5rem; }
   .proof-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; }
-  .proof-figures dt { color: var(--text-dim); }
+  .proof-figures dt { max-width: 100%; color: var(--text-dim); }
   /* One block for every unit counted. */
   .proof-figures dt::before { content: ""; display: block; width: calc(var(--count) * 12px); max-width: 100%; height: 20px; margin-block: 16px 12px; background: repeating-linear-gradient(90deg, var(--text) 0 9px, transparent 9px 12px); }
   .proof-bottom { display: grid; gap: .5rem 2rem; color: var(--text-faint); font-size: .9375rem; }

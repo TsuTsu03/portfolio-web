@@ -1,0 +1,137 @@
+---
+import { labIds, labs, type LabId } from "../data/labs";
+import { bitmapPath, labIcons } from "../lib/sprites";
+import Icon from "./Icon.astro";
+
+interface Props { /** The live demo of each system. */ demos: Record<LabId, string> }
+const { demos } = Astro.props;
+---
+{/* Without scripts every system stays on the page, one after another. */}
+<div class="labs">
+  <div class="cartridges" role="group" aria-label="Choose a system" hidden>
+    {labIds.map((id, index) => (
+      <button type="button" data-cartridge={id} aria-pressed={index === 0} aria-controls={`lab-${id}`}>
+        <svg viewBox="0 0 16 16" width="48" height="48" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d={bitmapPath(labIcons[id])} /></svg>
+        <span>{labs[id].name}</span>
+      </button>
+    ))}
+  </div>
+  {labIds.map((id) => (
+    <div class="lab-panel" id={`lab-${id}`}>
+      <figure>
+        <div class="window">
+          <div class="window-bar">{labs[id].name}</div>
+          <div class="reel" data-reel={id}>
+            <picture>
+              <source media="(max-width: 700px)" srcset={`/demos/${id}-narrow.webp`} />
+              <img src={`/demos/${id}-wide.webp`} alt={labs[id].alt} width="1000" height="750" loading="lazy" decoding="async" />
+            </picture>
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+          </div>
+        </div>
+        <figcaption class="meta">
+          <button type="button" class="tap-target" data-reel-toggle={id} hidden>Play</button>
+          Recorded from the real app with sample data, slightly sped up. The app is in Filipino.
+        </figcaption>
+      </figure>
+      <div class="reel-text">
+        <h3 class="display-tight">{labs[id].title}</h3>
+        <p>{labs[id].shows}</p>
+        <div class="reel-links">
+          <a class="btn btn-primary" href={demos[id]} target="_blank" rel="noopener noreferrer">Open the demo<span class="sr-only"> of {labs[id].name}, opens in a new tab</span> <Icon name="arrow-up-right" class="size-5" /></a>
+          <a class="btn btn-ghost" href={`/work/${id}#lab`}>Try to break it<span class="sr-only">: {labs[id].name}</span></a>
+        </div>
+        <a class="link tap-target" href={`/work/${id}`}>Read how it is built<span class="sr-only">: {labs[id].name}</span> <Icon name="arrow-right" class="size-5" /></a>
+      </div>
+    </div>
+  ))}
+</div>
+<script is:inline>
+  // Runs in place, so the page never paints four panels and then folds them.
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const buttons = root.querySelectorAll("[data-cartridge]");
+    const choose = (id) => {
+      root.querySelectorAll(".lab-panel").forEach((panel) => { panel.hidden = panel.id !== `lab-${id}`; });
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.cartridge === id)));
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.cartridge)));
+    root.querySelector(".cartridges").hidden = false;
+    choose(buttons[0].dataset.cartridge);
+  })();
+</script>
+
+<script>
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 700px)");
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const still = () => calm.matches || saver || document.documentElement.dataset.sky === "paused";
+
+  document.querySelectorAll<HTMLElement>("[data-reel]").forEach((reel) => {
+    const video = reel.querySelector("video")!;
+    const button = document.querySelector<HTMLButtonElement>(`[data-reel-toggle="${reel.dataset.reel}"]`)!;
+    let stopped = false;
+
+    async function play() {
+      const file = `/demos/${reel.dataset.reel}-${narrow.matches ? "narrow" : "wide"}.mp4`;
+      if (!video.src.endsWith(file)) video.src = file;
+      // The still picture stays underneath until the first frame is ready.
+      await video.play().then(() => { video.hidden = false; }, () => {});
+    }
+    const label = () => {
+      button.textContent = video.paused ? "Play" : "Pause";
+      button.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} the recording`);
+    };
+    video.addEventListener("play", label);
+    video.addEventListener("pause", label);
+    label();
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      stopped = !video.paused;
+      if (stopped) video.pause();
+      else play();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!stopped && !still()) play();
+    }, { threshold: 0.4 }).observe(reel);
+    // The pause button in the header stops the recordings too.
+    new MutationObserver(() => { if (still()) video.pause(); }).observe(document.documentElement, { attributeFilter: ["data-sky"] });
+  });
+</script>
+
+<style>
+  .lab-panel { display: grid; gap: 28px 48px; align-items: center; }
+  .reel-text { display: grid; gap: 18px; justify-items: start; }
+  .reel-text p { color: var(--text-dim); font-size: 1.125rem; max-width: 52ch; }
+  .reel-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  figure { min-width: 0; }
+  figcaption { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  figcaption button { flex: none; margin: 3px; min-width: 84px; padding: 4px 14px; color: var(--text); background: var(--ink); box-shadow: var(--notch); }
+  @media (hover: hover) { figcaption button:hover { color: var(--ink); background: var(--text); } }
+  .reel { position: relative; aspect-ratio: 4 / 3; background: #1b1b1b; }
+  .reel :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 1000px) {
+    .lab-panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+  @media (max-width: 700px) {
+    [data-reel="tuloy"], [data-reel="bantay-baha"] { aspect-ratio: 3 / 4; }
+    [data-reel="hatid"], [data-reel="ani"] { aspect-ratio: 430 / 704; }
+  }
+  .labs { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .cartridges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 3px; }
+  .cartridges button { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 14px 18px; text-align: left; font: 1.75rem/.9 var(--font-display); background: var(--ink); box-shadow: var(--notch), inset 0 -6px var(--tone-1); }
+  .cartridges svg { flex: none; }
+  @media (hover: hover) { .cartridges button:hover { background: var(--surface-raised); } }
+  .cartridges [aria-pressed="true"], .cartridges [aria-pressed="true"]:hover { color: var(--ink); background: var(--text); box-shadow: var(--notch), inset 0 6px var(--tone-2); }
+  @media (max-width: 1000px) {
+    .cartridges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .cartridges { gap: 12px; }
+    .cartridges button { min-height: 64px; padding: 10px; gap: 10px; font-size: 1.4rem; }
+    .cartridges svg { width: 32px; height: 32px; }
+  }
+  @media (forced-colors: active) { .cartridges [aria-pressed="true"] { outline: 2px solid; } }
+</style>

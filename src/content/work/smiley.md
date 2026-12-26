@@ -65,7 +65,7 @@ capabilities:
   - "Appointment scheduling"
 screenshot: "../../assets/projects/smiley.png"
 screenshotAlt: "Smiley dental platform interface showing the clinic portal and appointment view."
-liveUrl: "https://smiley-app-tau.vercel.app/"
+liveUrl: "https://smileyhq.it.com/"
 repositoryUrl: "https://github.com/TsuTsu03/smiley-app"
 repositoryVisibility: "public"
 status: "Deployed"

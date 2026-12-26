@@ -1,9 +1,9 @@
 ---
 caseNumber: "004"
-title: "ShiftDesk: Workforce Ticketing and Shift Tracking"
+title: "ShiftDesk: Workforce Platform with Tested Access Rules"
 shortTitle: "ShiftDesk"
-summary: "Workforce platform that records where each shift starts and ends, keeps every support conversation on its ticket and gives employees, admins and super admins their own view."
-metaDescription: "Workforce SaaS case study with location-stamped shifts, threaded support tickets, organization roles and exportable records."
+summary: "Workforce platform for shifts and support tickets across several organizations. Every permission is one small tested function, the database repeats the same rules, and three clock-ins at the same moment create one shift."
+metaDescription: "Workforce SaaS case study: tested access rules for three roles, database policies, race-safe clock-ins, support tickets and safe CSV exports."
 category: "SaaS"
 sector: "HR and internal operations"
 role: "Full-stack developer, schema through role dashboards"
@@ -14,19 +14,45 @@ ownership:
   - "Ticket lifecycle with priority, assignment and comments"
   - "Chat-style assistant for raising a ticket"
   - "Separate dashboards for employees, admins and super admins"
-  - "Organizations, invitations and access checks on each route"
-  - "CSV export for shifts and tickets"
+  - "Permission rules for three roles, repeated as 14 database policies on seven tables"
+  - "Invitations, role changes that protect the last super admin, and safe CSV exports"
+system:
+  - stage: "Ask"
+    parts: ["Browser", "Session"]
+    does: "Every request carries the person's own session. Signed-out visitors go to the login page."
+  - stage: "Check"
+    parts: ["Memberships", "Access rules"]
+    does: "The role comes from the membership table, never from profile data a person can edit."
+  - stage: "Write"
+    parts: ["PostgreSQL policies", "Unique index"]
+    does: "The database applies the same rules again and allows one open shift per person."
+  - stage: "Answer"
+    parts: ["Plain messages", "Server log"]
+    does: "Visitors see a clear reason. Technical details stay on the server."
 architecture:
+  - decision: "Permissions are plain functions"
+    rationale: "Who may do what lives in one file with no database calls, so each refusal has its own test."
+    cost: "The database repeats the rules, so a change has to be made in both places."
+  - decision: "The database has the last word"
+    rationale: "The browser can reach the database directly, so a check in the app is not enough. The policies were tested as a visitor, an employee, two admins and a super admin."
+  - decision: "A second clock-in is refused"
+    rationale: "Closing the first shift quietly hides a mistake. Now the person is told, and a database index stops a double tap."
+    cost: "A forgotten shift has to be closed before a new one starts."
   - decision: "The location is stored on the shift"
     rationale: "An attendance question is settled against the record that created it, not a separate log that may not line up."
     cost: "The coordinates come from the employee's device, so they are evidence and not proof."
-  - decision: "The conversation belongs to the ticket"
-    rationale: "Context and resolution live together, so reassigning a ticket carries its history."
-  - decision: "Routes act as the signed-in user"
-    rationale: "Queries run with the person's own session, so database policies still apply behind the route."
+checks:
+  date: 2026-12-26
+  tests: 68
+  detail: "68 tests passed in GitHub Actions, including the real request handlers running against an in-memory PostgreSQL."
+incidents:
+  - broke: "Roles could be read from profile data that a signed-in person can edit."
+    fix: "Roles now come only from the membership table, and the last super admin cannot be removed."
+  - broke: "Shift times near midnight used the wrong day for Manila."
+    fix: "Dates now follow the local calendar."
 limits:
   - "A clock-in is not checked against a work site boundary."
-  - "It has no automated tests yet."
+  - "Forgotten shifts have to be closed by hand."
 technologies:
   - "Next.js"
   - "TypeScript"
@@ -35,18 +61,20 @@ technologies:
   - "Zod"
   - "Tailwind CSS"
 capabilities:
-  - "Location-stamped attendance"
+  - "Role-based access control"
+  - "Row-level security"
+  - "Race-safe clock-in"
   - "Ticket lifecycle management"
   - "Threaded support conversations"
-  - "Role-based dashboards"
+  - "Location-stamped attendance"
 screenshot: "../../assets/projects/Employee.png"
 screenshotAlt: "ShiftDesk dashboard showing the shift roster alongside the open ticket queue."
 liveUrl: "https://employee-system-nine-rosy.vercel.app/"
 repositoryUrl: "https://github.com/TsuTsu03/employee-ticketing-system"
 repositoryVisibility: "public"
 status: "Deployed"
-tier: "earlier"
-order: 15
+tier: "product"
+order: 14
 lastVerified: 2026-12-26
 ---
 

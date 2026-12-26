@@ -5,8 +5,8 @@ import { guest } from "../lib/sprites";
 import Icon from "./Icon.astro";
 import Sprite from "./Sprite.astro";
 
-interface Props { id: LabId; /** Shown on the home page, where the case study is a click away. */ linked?: boolean }
-const { id, linked = false } = Astro.props;
+interface Props { id: LabId }
+const { id } = Astro.props;
 const lab = labs[id];
 const nights = ["Thu 10", "Fri 11", "Sat 12", "Sun 13"];
 const bins = [["farmer", "Farmer sees it"], ["technician", "Technician checks"], ["retake", "Retake the photo"]];
@@ -21,7 +21,6 @@ const bins = [["farmer", "Farmer sees it"], ["technician", "Technician checks"],
     </div>
     <p class="lab-result" role="status">{lab.answer}</p>
     <p class="meta">{lab.source} This is a simulation in your browser.</p>
-    {linked && <a class="link tap-target" href={`/work/${id}`}>Read how it is built <Icon name="arrow-right" class="size-5" /></a>}
   </div>
 
   <div class="window lab-window">
@@ -352,7 +351,6 @@ const bins = [["farmer", "Farmer sees it"], ["technician", "Technician checks"],
     .lab-window { order: 1; min-width: 0; }
     .lab-result { order: 2; min-height: 3.2em; }
     .lab-text > .meta { order: 3; }
-    .lab-text > .link { order: 4; justify-self: start; }
   }
   @media (max-width: 620px) {
     .stage { padding: 16px 12px; min-height: 0; }

@@ -2,13 +2,15 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import Icon from "./Icon.astro";
-import Labs from "./Labs.astro";
+import Systems from "./Systems.astro";
+import { labIds, type LabId } from "../data/labs";
 interface Props { entries: CollectionEntry<"work">[] }
 const { entries } = Astro.props;
 const filters = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["aws", "AWS"], ["live", "Live"], ["source", "Source"]];
-const tiers = [["flagship", "Flagship systems"], ["product", "Products"], ["earlier", "Earlier work"]] as const;
+const tiers = [["flagship", "Flagship systems"], ["product", "Products"]] as const;
 const groups = tiers.map(([tier, label]) => ({ label, entries: entries.filter((entry) => entry.data.tier === tier) }));
 const first = entries[0].id;
+const demos = Object.fromEntries(labIds.map((id) => [id, entries.find((entry) => entry.id === id)!.data.liveUrl!])) as Record<LabId, string>;
 const limit = 6;
 const held = new Set(entries.slice(limit).map((entry) => entry.id));
 const day = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -16,10 +18,10 @@ const day = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", m
 <section id="work" class="section gallery" aria-labelledby="work-heading">
   <div class="shell">
     <div class="work-intro">
-      <h2 id="work-heading" class="display">Try to break my systems</h2>
-      <p class="section-intro">Four cloud systems, each built around one failure that costs trust or money. Run the hard part here, then switch the safeguard off and see what it was holding back.</p>
+      <h2 id="work-heading" class="display">See the systems run</h2>
+      <p class="section-intro">Four cloud systems, recorded from the real apps. Open any of them yourself, or try to break one by switching off the rule that protects it.</p>
     </div>
-    <Labs />
+    <Systems demos={demos} />
 
     <div class="gallery-bar">
       <h3 class="display-tight">All projects</h3>

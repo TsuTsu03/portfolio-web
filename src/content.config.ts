@@ -72,7 +72,7 @@ const work = defineCollection({
         /** Verified deployment state, checked on `lastVerified`. */
         status: z.enum(["Deployed", "Deployment offline", "In development"]),
         /** Gallery group. Flagships lead the site and the résumé. */
-        tier: z.enum(["flagship", "product", "earlier"]),
+        tier: z.enum(["flagship", "product"]),
         order: z.number().int().positive(),
         lastVerified: z.coerce.date(),
         /**
